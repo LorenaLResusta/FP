@@ -88,7 +88,10 @@ CICLOS = [
 # Relación de conceptos: cada concepto, con dónde se trabaja en cada asignatura (clave, ruta dentro de su web, texto)
 CONCEPTOS = [
     ("Bases de datos relacionales y SQL", "Se diseñan y consultan en los ciclos; en la nube se administran y en contenedores se mantienen en producción.", [
-        ("gbd", "", "Temas 1-5"), ("bbdd", "", "UD01-UD07"),
+        ("gbd", "tema2-diseno-logico/", "Tema 2 · Diseño lógico"), ("gbd", "tema3-diseno-fisico/", "Tema 3 · DDL en Oracle"),
+        ("gbd", "tema4-consultas/", "Tema 4 · Consultas"), ("gbd", "tema5-modificacion/", "Tema 5 · Modificación de la información"),
+        ("bbdd", "ud03-modelo-relacional/", "UD03 · Modelo relacional"), ("bbdd", "ud05-ddl-dcl/", "UD05 · DDL y DCL en Oracle"),
+        ("bbdd", "ud06-consultas/", "UD06 · Consultas"), ("bbdd", "ud07-dml-transacciones/", "UD07 · DML y transacciones"),
         ("iaw", "ud03-php-bases-datos/ud03-teoria/#5-obtener-información-ce-ra6e", "UD03 · SQL desde PHP con PDO"),
         ("iaw", "ud03-php-bases-datos/ud03-practicas/", "UD03 · La aplicación de socios: CRUD en MariaDB"), ("bbdd-nube", "ud04-bases-datos/", "UD04 · Bases de datos administradas"),
         ("despliegue", "ud03-kubernetes/ud03-teoria/#62-statefulset", "UD03 · PostgreSQL como StatefulSet")]),
