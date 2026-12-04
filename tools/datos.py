@@ -194,6 +194,12 @@ CONCEPTOS = [
         ("iaw", "ud07-ofimatica-web/ud07-teoria/#2-clasificación-de-las-aplicaciones-ce-ra4b", "UD07 · Soberanía de los datos: SaaS o autoalojado"),
         ("mantenimiento", "ud05-terminacion/ud05-teoria/#3-borrar-datos-personales-en-una-base-de-datos", "UD05 · Borrado de datos personales")]),
     ("Nube e infraestructura híbrida", "Servicios gestionados y su combinación con la infraestructura propia.", [
-        ("bbdd-nube", "ud06-nube-hibrida/", "UD06 · Nube híbrida"), ("digitalizacion", "", "Tecnologías habilitadoras"),
+        ("bbdd-nube", "ud06-nube-hibrida/", "UD06 · Nube híbrida"), ("digitalizacion", "ud03/", "UD03 · Computación en la nube"),
         ("iaw", "ud07-ofimatica-web/ud07-teoria/#2-clasificación-de-las-aplicaciones-ce-ra4b", "UD07 · Ofimática en la nube frente a Nextcloud propio")]),
+    ("Big data y analítica de datos", "De qué es el big data y para qué sirve a montar un almacén analítico en la nube.", [
+        ("digitalizacion", "ud05/", "UD05 · Big data"), ("bbdd", "ud09-nosql/", "UD09 · Bases de datos NoSQL con MongoDB"),
+        ("bbdd-nube", "ud07-analitica-olap/", "UD07 · Analítica OLAP: Parquet, Athena y Redshift")]),
+    ("Ciberseguridad: amenazas y protección", "Las amenazas a una organización digital y cómo se protege un sistema real.", [
+        ("digitalizacion", "ud06/", "UD06 · Ciberseguridad"), ("sad", "ud01/", "UD01 · Riesgos, amenazas y marco legal"),
+        ("sad", "ud04/", "UD04 · Fortificación de hosts"), ("despliegue", "ud05-seguridad-monitorizacion/", "UD05 · Seguridad de contenedores")]),
 ]

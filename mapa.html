@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal FP común</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: a calm study guide for students
+   IDEA a school wall chart: concepts down the side, subjects across the top, a dot wherever a subject teaches the concept
+   PICTURE the concept × subject matrix, with the chosen concept's route (base, refuerza, amplía) beside it
+   COLOUR white / night #0e0e0e, black ink; blue = base (1.º), orange = refuerza (2.º ASIR), green = amplía (especialización); red focus
+   TYPE Archivo wide 800 for titles, Archivo for text
+   LAYOUT title + search; matrix left, route panel right (stacked under 980px); itinerarios as line rows; subject cards with "conecta con" */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#eceae6);--mute:light-dark(#5b5b5b,#a5a39e);--line:light-dark(#dedede,#2c2c2c);--soft:light-dark(#f4f4f2,#191919);--red:light-dark(#e4002b,#ff5a6e);
+--l1:light-dark(#2f6fb2,#6ea5e6);--l2:light-dark(#c4600f,#f0a05a);--l3:light-dark(#1f8a70,#4fc4a3);--l0:light-dark(#6b6b6b,#9a9a9a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{border-top:8px solid var(--ink);padding-bottom:16px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:20px 48px;align-items:end}
+h1{font-size:clamp(36px,5vw,52px);line-height:1.05;letter-spacing:-.02em;font-weight:800;font-stretch:115%;margin:0;text-wrap:balance}
+h2{font-size:clamp(26px,3vw,34px);line-height:1.1;letter-spacing:-.015em;font-weight:800;font-stretch:110%;margin:0 0 6px}
+.lead{margin:12px 0 0;color:var(--mute);max-width:62ch}
+.sub{margin:0 0 20px;color:var(--mute);max-width:70ch}
+.srch{position:relative}
+.srch svg{position:absolute;left:14px;top:50%;translate:0 -50%;width:20px;height:20px;stroke:var(--mute);fill:none;stroke-width:2}
+#q{width:100%;font:inherit;font-size:17px;padding:12px 16px 12px 44px;border:2px solid var(--ink);border-radius:0;background:var(--bg);color:var(--ink);min-height:50px}
+#q:focus{outline:3px solid var(--red);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-top:14px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.atlas{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:28px;align-items:start}
+.scroll{overflow-x:auto}
+table.mx{border-collapse:collapse;width:100%;min-width:640px;font-size:15px}
+.mx th,.mx td{padding:0;border-bottom:1px solid var(--line)}
+.mx thead th{vertical-align:bottom;font-weight:600;font-size:13px;height:118px;border-bottom:2px solid var(--ink)}
+.mx thead th a{display:block;writing-mode:vertical-rl;rotate:180deg;text-align:start;padding:6px 0;margin:0 auto;text-decoration:none;line-height:1.2;max-height:112px}
+.mx thead th a:hover{color:var(--red)}
+.mx thead th.stage{height:auto;border-bottom:0;font-size:13px;text-align:start;padding:0 4px 4px;color:var(--c);white-space:nowrap}
+.mx thead th.stage b{display:block;border-top:4px solid var(--c);padding-top:4px}
+.mx tbody th{text-align:start;font-weight:500}
+.mx tbody th button{all:unset;box-sizing:border-box;display:block;width:100%;padding:9px 10px 9px 4px;cursor:pointer;min-height:40px;line-height:1.3}
+.mx tbody tr:hover{background:var(--soft)}
+.mx tbody tr.on{background:var(--soft)}
+.mx tbody tr.on th button{font-weight:750;box-shadow:inset 4px 0 0 var(--red);padding-left:12px}
+.mx th button:focus-visible,.mx td a:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
+.mx td{text-align:center;width:52px}
+.mx td a{display:grid;place-items:center;height:40px;text-decoration:none}
+.mx td a span{display:block;border-radius:50%;background:var(--c);width:var(--s);height:var(--s)}
+.mx td a:hover span{outline:2px solid var(--ink);outline-offset:2px}
+.mx .dim{opacity:.18}
+.mx .cnt{color:var(--mute);font-size:13px;text-align:end;padding-right:6px;width:2.5em}
+.panel{border:2px solid var(--ink);padding:20px;position:sticky;top:12px}
+.panel h3{font-size:24px;line-height:1.12;letter-spacing:-.01em;font-weight:800;font-stretch:108%;margin:0 0 6px}
+.panel>p{margin:0 0 14px;color:var(--mute)}
+.step{border-left:4px solid var(--c);padding:2px 0 2px 14px;margin:0 0 14px}
+.step h4{margin:0 0 4px;font-size:15px;color:var(--c);font-weight:750}
+.step h4 small{font-weight:500;color:var(--mute);font-size:13px}
+.step ul{list-style:none;margin:0;padding:0}
+.step a{display:block;padding:5px 0;text-decoration:none;line-height:1.35}
+.step a b{font-weight:650}
+.step a span{display:block;color:var(--mute);font-size:14px}
+.step a:hover b{text-decoration:underline}
+.step a:focus-visible{outline:3px solid var(--red)}
+.alt{background:var(--soft)}
+.routes{display:grid;gap:22px}
+.route h3{margin:0 0 2px;font-size:20px;font-weight:750;font-stretch:105%}
+.route p{margin:0 0 10px;color:var(--mute);font-size:15px}
+.track{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,1fr);gap:0;overflow-x:auto;padding-bottom:6px}
+.stop{position:relative;padding:28px 12px 0 0;text-decoration:none;display:block;min-height:44px}
+.stop::before{content:"";position:absolute;left:0;right:0;top:9px;height:6px;background:var(--c)}
+.stop:last-child::before{right:auto;width:14px}
+.stop::after{content:"";position:absolute;left:0;top:2px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:4px solid var(--c)}
+.stop b{display:block;font-size:15px;line-height:1.25}
+.stop span{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.stop:hover b{color:var(--red)}
+.stop:focus-visible{outline:3px solid var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}
+.chip{font:inherit;font-size:14px;min-height:38px;padding:4px 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip:focus-visible{outline:3px solid var(--red)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:20px}
+.card{border:1px solid var(--line);background:var(--bg);display:flex;flex-direction:column;scroll-margin-top:16px}
+.card.flash{outline:3px solid var(--red);outline-offset:2px}
+.ch{padding:18px 18px 12px;border-top:6px solid var(--c)}
+.meta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px;color:var(--mute);margin-bottom:6px}
+.meta b{color:var(--c)}
+.card h3{font-size:21px;line-height:1.15;letter-spacing:-.01em;font-weight:750;font-stretch:108%;margin:0 0 6px}
+.card p{margin:0;font-size:15px;color:var(--mute)}
+.open{display:inline-flex;align-items:center;gap:8px;margin-top:12px;min-height:44px;padding:0 16px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:650}
+.open:hover{background:var(--red);color:#fff}
+.open:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+details.uds{border-top:1px solid var(--line);padding:0 18px}
+details.uds summary{cursor:pointer;padding:10px 0;font-size:14px;font-weight:600;min-height:44px;display:flex;align-items:center}
+details.uds ol{margin:0 0 12px;padding-left:1.3em;font-size:14px}
+details.uds li{padding:2px 0}
+.rel{border-top:1px solid var(--line);padding:12px 18px 16px;margin-top:auto}
+.rel h4{margin:0 0 6px;font-size:14px}
+.rel ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.rel li{font-size:14px;line-height:1.35}
+.rel em{font-style:normal;font-weight:700;color:var(--c);margin-right:6px}
+.rel a{font-weight:600}
+.rel small{display:block;color:var(--mute);font-size:13px}
+.rel small a{font-weight:400}
+mark{background:color-mix(in srgb,var(--red) 22%,transparent);color:inherit;border-radius:2px}
+.empty{padding:28px 0;color:var(--mute)}
+.reset{font:inherit;min-height:44px;padding:0 18px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+footer{font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+footer p{margin:0 0 6px;max-width:80ch}
+@media(max-width:980px){.atlas{grid-template-columns:minmax(0,1fr)}.panel{position:static}}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.card{transition:outline-color .3s}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap top">
+  <div>
+   <h1>Portal FP común</h1>
+   <p class="lead">Todos los apuntes de FP de informática en un mapa: qué se estudia en cada asignatura, qué conceptos comparten y por dónde seguir para asegurar lo aprendido o ir más allá.</p>
+  </div>
+  <form class="srch" id="f" role="search">
+   <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+   <label for="q" style="position:absolute;left:-9999px">Buscar en el portal</label>
+   <input id="q" type="search" placeholder="Busca un concepto: SQL, copias, HTTPS, Docker…" autocomplete="off">
+  </form>
+ </div>
+</header>
+
+<section class="band" style="padding-top:12px" id="mapa">
+ <div class="wrap">
+  <h2>Mapa de conocimientos</h2>
+  <p class="sub">Cada fila es un concepto que aparece en varias asignaturas. Dentro de los apuntes de cada asignatura encontrarás este mismo recorrido al final de cada unidad. Elige uno para ver su recorrido: dónde se aprende la base, dónde se refuerza aplicándolo y dónde se amplía. Cada punto lleva directo a ese apartado de los apuntes.</p>
+  <div class="legend"><span style="--c:var(--l1)"><i></i>Base · 1.º curso</span><span style="--c:var(--l2)"><i></i>Refuerza · 2.º ASIR</span><span style="--c:var(--l3)"><i></i>Amplía · cursos de especialización</span><span style="color:var(--mute)">Punto mayor: más apartados</span></div>
+  <div class="atlas" style="margin-top:18px">
+   <div class="scroll"><table class="mx" id="mx"></table><div class="empty" id="mxe" hidden><p>Ningún concepto coincide con la búsqueda.</p><button type="button" class="reset">Borrar la búsqueda</button></div></div>
+   <aside class="panel" id="panel" aria-live="polite"></aside>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="itinerarios">
+ <div class="wrap">
+  <h2>Itinerarios</h2>
+  <p class="sub">Cuatro caminos que cruzan asignaturas, de lo básico a lo avanzado. Sirven para repasar antes de un módulo nuevo o para profundizar en lo que más te interesa.</p>
+  <div class="routes" id="routes"></div>
+ </div>
+</section>
+
+<section class="band" id="asignaturas">
+ <div class="wrap">
+  <h2>Asignaturas</h2>
+  <p class="sub">Los apuntes completos de cada módulo, sus unidades y con qué otras asignaturas conectan.</p>
+  <div class="chips" id="fc"></div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="ge" hidden><p>Ninguna asignatura coincide con la búsqueda o el filtro.</p><button type="button" class="reset">Quitar filtros</button></div>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap">
+  <p>Todos los enlaces llevan a las webs públicas de apuntes: no hace falta cuenta ni acceso a ningún repositorio.</p>
+  <p>Curso 2026/27 · Apuntes de Lorena López Resusta · <a href="https://lorenalresusta.github.io/FP/">Apuntes por ciclo</a> · <a href="https://lorenalresusta.github.io/FP/conceptos.html">Relación entre asignaturas</a></p>
+ </div>
+</footer>
+
+<script>
+{
+const GH='https://lorenalresusta.github.io/';
+const LV={1:{n:'Base',w:'1.º curso',c:'var(--l1)'},2:{n:'Refuerza',w:'2.º ASIR',c:'var(--l2)'},3:{n:'Amplía',w:'Especialización',c:'var(--l3)'},0:{n:'Profesorado',w:'Máster',c:'var(--l0)'}};
+const CICLOS=[['','Todas'],['asir','ASIR'],['dam','DAM'],['daw','DAW'],['esp','Especialización'],['mas','Máster de Profesorado']];
+const S=[
+ {id:'gbd',n:'Gestión de bases de datos',k:'GBD',cod:'0372',curso:'1.º ASIR',h:'160 h',lv:1,c:['asir'],w:GH+'GBD/',
+  r:'Diseño lógico y físico, SQL en Oracle (DDL, consultas, modificación) y aseguramiento de la información.',
+  u:[['Sistemas de almacenamiento y SGBD','tema1-introduccion/'],['Diseño lógico','tema2-diseno-logico/'],['Diseño físico: DDL en Oracle','tema3-diseno-fisico/'],['Consultas','tema4-consultas/'],['Modificación de la información','tema5-modificacion/'],['Aseguramiento de la información','tema6-aseguramiento/']]},
+ {id:'bbdd',n:'Bases de datos',k:'BBDD',cod:'0484',curso:'1.º DAM y DAW',h:'',lv:1,c:['dam','daw'],w:GH+'BBDD/',
+  r:'Modelo entidad/relación, modelo relacional, normalización, SQL, transacciones, PL/SQL y NoSQL con MongoDB.',
+  u:[['Sistemas de almacenamiento y SGBD','ud01-introduccion/'],['Modelo entidad/relación','ud02-modelo-er/'],['Modelo relacional','ud03-modelo-relacional/'],['Normalización','ud04-normalizacion/'],['DDL y DCL en Oracle','ud05-ddl-dcl/'],['Consultas','ud06-consultas/'],['DML, transacciones y concurrencia','ud07-dml-transacciones/'],['PL/SQL','ud08-plsql/'],['NoSQL con MongoDB','ud09-nosql/']]},
+ {id:'dig',n:'Digitalización aplicada a los sectores productivos',k:'Digitalización',cod:'1665',curso:'Ciclos de grado superior',h:'',lv:1,c:['asir','dam','daw'],w:GH+'Digitalizacion/',
+  r:'Transformación digital y tecnologías habilitadoras: nube, inteligencia artificial, big data y ciberseguridad, con el proyecto Moda Urbana LARA.',
+  u:[['Digitalización en los sistemas productivos','ud01/'],['Tecnologías habilitadoras','ud02/'],['Computación en la nube','ud03/'],['Inteligencia artificial','ud04/'],['Big data','ud05/'],['Ciberseguridad','ud06/'],['Proyecto de transformación digital','ud07/']]},
+ {id:'iaw',n:'Implantación de aplicaciones web',k:'IAW',cod:'0376',curso:'2.º ASIR',h:'133 h',lv:2,c:['asir'],w:GH+'IAW/',
+  r:'Servidores web y de aplicaciones, PHP con bases de datos, WordPress y Nextcloud. En castellano y valenciano.',
+  u:[['Servidores web','ud01-servidores-web/'],['PHP','ud02-php/'],['PHP y bases de datos','ud03-php-bases-datos/'],['Implantación de gestores de contenidos','ud04-implantacion-cms/'],['Administración de gestores de contenidos','ud05-administracion-cms/'],['Adaptación de gestores de contenidos','ud06-adaptacion-cms/'],['Ofimática web: Nextcloud','ud07-ofimatica-web/']]},
+ {id:'sad',n:'Seguridad y alta disponibilidad',k:'SAD',cod:'0378',curso:'2.º ASIR',h:'133 h',lv:2,c:['asir'],w:GH+'Seguridad-y-Alta-Disponibilidad/',
+  r:'Riesgos y marco legal, copias, criptografía, fortificación, seguridad en redes y perimetral, y alta disponibilidad.',
+  u:[['Riesgos y marco legal','ud01/'],['Seguridad pasiva y copias','ud02/'],['Criptografía','ud03/'],['Fortificación de hosts','ud04/'],['Seguridad en redes','ud05/'],['Seguridad perimetral','ud06/'],['Alta disponibilidad','ud07/']]},
+ {id:'des',n:'Despliegue de plataformas de ejecución de contenedores',k:'Despliegue',cod:'5166',curso:'Curso de especialización',h:'120 h',lv:3,c:['esp'],w:GH+'Despliegue-Contenedores/',
+  r:'Virtualización ligera, Docker y Podman, Kubernetes, redes y almacenamiento, seguridad y monitorización.',
+  u:[['Virtualización ligera','ud01-virtualizacion-ligera/'],['Motores de contenedores','ud02-motores-contenedores/'],['Kubernetes','ud03-kubernetes/'],['Redes y almacenamiento','ud04-redes-almacenamiento/'],['Seguridad y monitorización','ud05-seguridad-monitorizacion/']]},
+ {id:'man',n:'Mantenimiento del sistema de contenedores desplegado',k:'Mantenimiento',cod:'5169',curso:'Curso de especialización',h:'45 h',lv:3,c:['esp'],w:GH+'Mantenimiento-Contenedores/',
+  r:'Monitorización y alarmas, validación, extracción de datos, copias y actualizaciones, y baja segura del servicio BiciAlacant.',
+  u:[['Monitorización y alarmas','ud01-monitorizacion-alarmas/'],['Validación del sistema','ud02-validacion-sistema/'],['Extracción de datos','ud03-extraccion-datos/'],['Copias y actualizaciones','ud04-backup-actualizaciones/'],['Terminación del servicio','ud05-terminacion/']]},
+ {id:'nub',n:'Administración de bases de datos y almacenamiento en la nube',k:'BBDD nube',cod:'5162',curso:'Curso de especialización',h:'100 h',lv:3,c:['esp'],w:GH+'BBDD-Nube/',
+  r:'Almacenamiento de objetos, bloques y ficheros, bases de datos administradas, transferencia, nube híbrida y analítica.',
+  u:[['Selección del almacenamiento','ud01-seleccion-almacenamiento/'],['Almacenamiento de objetos','ud02-almacenamiento-objetos/'],['Bloques y ficheros','ud03-bloques-ficheros/'],['Bases de datos administradas','ud04-bases-datos/'],['Transferencia y sincronización','ud05-transferencia-sincronizacion/'],['Nube híbrida','ud06-nube-hibrida/'],['Analítica OLAP','ud07-analitica-olap/']]},
+ {id:'aei',n:'Aprendizaje y enseñanza de la informática',k:'AEI',cod:'Bloque II',curso:'Máster de Profesorado · UA',h:'',lv:0,c:['mas'],w:GH+'AEI/',
+  r:'Para el profesorado: la programación didáctica en FP de informática, con calendario por sesiones y rúbricas.',u:[]}
+];
+const SN=Object.fromEntries(S.map(s=>[s.id,s]));
+const MS=S.filter(s=>s.lv>0);
+const C=[
+ ['Bases de datos relacionales y SQL','Se diseñan y consultan en los ciclos; en la nube se administran y en contenedores se mantienen en producción.',[['gbd','','Temas 1-5'],['bbdd','','UD01-UD07'],['iaw','ud03-php-bases-datos/ud03-teoria/#5-obtener-información-ce-ra6e','UD03 · SQL desde PHP con PDO'],['iaw','ud03-php-bases-datos/ud03-practicas/','UD03 · La aplicación de socios: CRUD en MariaDB'],['nub','ud04-bases-datos/','UD04 · Bases de datos administradas'],['des','ud03-kubernetes/ud03-teoria/#62-statefulset','UD03 · PostgreSQL como StatefulSet']]],
+ ['Programar en el servidor','El código que se ejecuta junto a los datos: bloques PL/SQL dentro del SGBD y PHP en el servidor web.',[['gbd','tema5-modificacion/guiones-teoria/#1-programar-dentro-del-servidor','Tema 5 · Guiones dentro del servidor'],['bbdd','ud08-plsql/','UD08 · PL/SQL'],['iaw','ud02-php/ud02-teoria/#1-lenguajes-de-guiones-de-servidor-ce-ra5a','UD02 · Lenguajes de guiones de servidor'],['iaw','ud02-php/ud02-teoria/#4-estructuras-de-control-ce-ra5d','UD02 · Estructuras de control y funciones en PHP']]],
+ ['Transacciones e integridad de los datos','Todo o nada: ACID en el SGBD y transacciones desde una aplicación web.',[['gbd','tema5-modificacion/dml-teoria/#6-transacciones-y-propiedades-acid','Tema 5 · Transacciones y ACID'],['bbdd','ud07-dml-transacciones/ud07-teoria/#6-transacciones-y-propiedades-acid','UD07 · Transacciones y ACID'],['iaw','ud03-php-bases-datos/ud03-teoria/#6-modificar-información-y-transacciones-ce-ra6e','UD03 · beginTransaction, commit y rollBack con PDO'],['iaw','ud03-php-bases-datos/ud03-practicas/#práctica-35--cobro-de-cuotas-con-transacciones','UD03 · Cobro de cuotas atómico']]],
+ ['Usuarios y privilegios en la base de datos','Una cuenta por aplicación y solo los permisos que necesita.',[['gbd','tema3-diseno-fisico/teoria/#14-usuario-y-esquema','Tema 3 · Usuario y esquema'],['bbdd','ud05-ddl-dcl/ud05-teoria/#10-control-de-datos-usuarios-privilegios-y-roles','UD05 · Usuarios, privilegios y roles'],['iaw','ud01-servidores-web/ud01-teoria/#7-mariadb-ce-ra1c-ra1f','UD01 · Un usuario de MariaDB por aplicación'],['iaw','ud03-php-bases-datos/ud03-teoria/#92-las-demás-capas','UD03 · Mínimo privilegio frente a la inyección SQL']]],
+ ['Índices y rendimiento','Por qué una consulta tarda y cómo medirlo antes y después de cada cambio.',[['gbd','tema3-diseno-fisico/teoria/#8-índices','Tema 3 · Índices'],['bbdd','ud05-ddl-dcl/ud05-teoria/#8-índices','UD05 · Índices'],['iaw','ud03-php-bases-datos/ud03-teoria/#10-funcionamiento-y-rendimiento-ce-ra6g','UD03 · EXPLAIN, N+1 y pruebas con ab'],['iaw','ud04-implantacion-cms/ud04-teoria/#8-pruebas-de-funcionamiento-y-rendimiento-ce-ra2g','UD04 · Cachés y Lighthouse en WordPress'],['man','ud02-validacion-sistema/ud02-teoria/#61-pruebas-de-rendimiento-con-k6','UD02 · Pruebas de rendimiento con k6']]],
+ ['Contraseñas: hash y sal','Las contraseñas nunca se guardan: se guarda un resumen lento con sal.',[['gbd','tema1-introduccion/teoria/#72-gestión-segura-de-las-contraseñas-hashing-y-sal','Tema 1 · Hashing y sal'],['sad','ud03/ud03-teoria/#45-almacenamiento-seguro-de-contraseñas','UD03 · Almacenamiento seguro de contraseñas'],['iaw','ud02-php/ud02-teoria/#9-autenticación-y-control-de-acceso-ce-ra5h','UD02 · password_hash y password_verify en PHP'],['iaw','ud03-php-bases-datos/ud03-practicas/#práctica-36--usuarios-de-la-aplicación-en-la-base-de-datos','UD03 · Usuarios de la aplicación en MariaDB']]],
+ ['Seguridad de aplicaciones web','XSS, CSRF e inyección SQL: cómo se atacan y cómo se prueban.',[['iaw','ud02-php/ud02-teoria/#71-las-tres-reglas-de-los-datos-de-entrada','UD02 · Validar, escapar y XSS'],['iaw','ud02-php/ud02-teoria/#72-patrón-prg-y-protección-csrf','UD02 · Tokens CSRF'],['iaw','ud03-php-bases-datos/ud03-practicas/#práctica-34--inyección-sql-ataque-y-defensa','UD03 · Inyección SQL: ataque y defensa'],['sad','ud06/ud06-teoria/#78-waf-cortafuegos-de-aplicación-web','UD06 · WAF'],['man','ud02-validacion-sistema/ud02-teoria/#63-pruebas-de-seguridad-con-owasp-zap','UD02 · Pruebas con OWASP ZAP']]],
+ ['Servidores web, HTTPS y proxy inverso','Un punto de entrada con TLS que reparte las peticiones entre aplicaciones.',[['sad','ud03/ud03-teoria/#7-protocolos-seguros-tls-https-y-acme','UD03 · TLS, HTTPS y ACME'],['iaw','ud01-servidores-web/ud01-teoria/#5-apache-en-debian-ce-ra1c','UD01 · Apache y hosts virtuales'],['iaw','ud04-implantacion-cms/ud04-teoria/#9-publicación-ce-ra2h','UD04 · Apache como proxy inverso de WordPress'],['iaw','ud07-ofimatica-web/ud07-practicas/#práctica-73--collabora-y-edición-conjunta','UD07 · Proxy con WebSocket para Collabora'],['sad','ud06/ud06-teoria/#77-proxy-inverso-con-nginx-ra5h','UD06 · Proxy inverso con Nginx'],['des','ud04-redes-almacenamiento/ud04-teoria/#4-entrada-http-ingress-y-gateway-api','UD04 · Ingress y Gateway API'],['des','ud04-redes-almacenamiento/ud04-practicas/#práctica-45--gateway-api-con-traefik-y-https','UD04 · Traefik y HTTPS']]],
+ ['Docker Compose','Una aplicación con varios servicios descrita en un fichero y reproducible en cualquier equipo.',[['gbd','guia/entorno/#2-oracle-ai-database-26ai-free-en-un-contenedor','Entorno · Oracle en un contenedor'],['iaw','ud04-implantacion-cms/ud04-practicas/#práctica-42--wordpress-con-docker-compose-y-wp-cli','UD04 · WordPress y MariaDB con Compose'],['iaw','ud07-ofimatica-web/ud07-practicas/#práctica-71--nextcloud-tras-el-proxy','UD07 · Nextcloud, Redis y Collabora con Compose'],['des','ud02-motores-contenedores/ud02-teoria/#6-docker-compose','UD02 · Docker Compose'],['des','ud02-motores-contenedores/ud02-teoria/#7-configuración-y-secretos','UD02 · Configuración y secretos']]],
+ ['Actualizaciones y vulnerabilidades','Actualizar con copia previa, en pruebas y con vuelta atrás.',[['sad','ud04/ud04-teoria/#6-actualizaciones-origen-del-software-y-gestión-de-vulnerabilidades','UD04 · Actualizaciones y vulnerabilidades'],['iaw','ud05-administracion-cms/ud05-teoria/#7-actualizaciones-ce-ra3h','UD05 · Actualizar WordPress, plugins y temas'],['iaw','ud05-administracion-cms/ud05-teoria/#2-módulos-y-plugins-ce-ra3a-ra3c','UD05 · Elegir plugins mantenidos'],['des','ud03-kubernetes/ud03-teoria/#9-actualizaciones-y-vuelta-atrás','UD03 · Actualizaciones y vuelta atrás'],['man','ud04-backup-actualizaciones/ud04-teoria/#8-actualizar-sin-perder-datos','UD04 · Actualizar sin perder datos']]],
+ ['Copias de seguridad y recuperación','De la copia de una base de datos a la política 3-2-1 de un servicio en producción.',[['gbd','tema6-aseguramiento/','Tema 6 · Aseguramiento'],['sad','ud02/','UD02 · Seguridad pasiva y copias'],['iaw','ud05-administracion-cms/ud05-teoria/#4-copias-de-seguridad-ce-ra3d','UD05 · Copias de WordPress: base de datos y wp-content'],['iaw','ud05-administracion-cms/ud05-practicas/#práctica-54--copias-de-seguridad-y-restauración','UD05 · Script con WP-CLI, cron y prueba de restauración'],['iaw','ud07-ofimatica-web/ud07-practicas/#práctica-74--seguridad-del-acceso-y-de-las-comparticiones','UD07 · Copia de Nextcloud en modo mantenimiento'],['man','ud04-backup-actualizaciones/ud04-teoria/#1-rpo-rto-y-política-de-copias','UD04 · RPO, RTO, pg_dump y Velero']]],
+ ['Almacenamiento de objetos (S3)','El almacén donde se guardan copias, registros y datos en la nube.',[['nub','ud02-almacenamiento-objetos/','UD02 · Almacenamiento de objetos'],['man','ud04-backup-actualizaciones/ud04-teoria/#4-el-medio-externo-almacenamiento-de-objetos','UD04 · Copias en Garage']]],
+ ['Volúmenes, bloques y ficheros','Dónde viven los datos persistentes y qué pasa con ellos al borrar.',[['nub','ud03-bloques-ficheros/','UD03 · Bloques y ficheros en red'],['des','ud04-redes-almacenamiento/ud04-teoria/#6-almacenamiento-en-kubernetes','UD04 · PV, PVC y StorageClass'],['man','ud05-terminacion/ud05-teoria/#2-lo-que-sobrevive-a-kubectl-delete','UD05 · Lo que sobrevive a un borrado']]],
+ ['Criptografía y borrado seguro','Cifrar para proteger y destruir la clave para borrar.',[['sad','ud03/','UD03 · Criptografía'],['iaw','ud01-servidores-web/ud01-teoria/#82-https','UD01 · HTTPS con mkcert y Let\'s Encrypt'],['iaw','ud01-servidores-web/ud01-practicas/#práctica-14--https-y-endurecimiento','UD01 · Certificados en Apache y cabeceras HSTS'],['man','ud05-terminacion/ud05-teoria/#4-borrado-seguro-y-sus-límites','UD05 · Borrado seguro y criptográfico']]],
+ ['Fortificación y control de acceso','Mínimo privilegio en el sistema operativo, en el contenedor y en el clúster.',[['sad','ud04/','UD04 · Fortificación de hosts'],['iaw','ud01-servidores-web/ud01-teoria/#81-permisos-de-ficheros','UD01 · Permisos del servidor web, nunca 777'],['iaw','ud01-servidores-web/ud01-practicas/#práctica-12--php-fpm-con-un-pool-por-aplicación','UD01 · Un pool de PHP-FPM por aplicación'],['iaw','ud05-administracion-cms/ud05-teoria/#1-usuarios-roles-y-capacidades-ce-ra3b','UD05 · Roles y capacidades de WordPress'],['iaw','ud07-ofimatica-web/ud07-teoria/#7-seguridad-en-el-acceso-ce-ra4f','UD07 · 2FA obligatorio en Nextcloud'],['des','ud05-seguridad-monitorizacion/ud05-teoria/#3-endurecimiento-de-contenedores','UD05 · Endurecimiento y RBAC'],['man','ud03-extraccion-datos/ud03-teoria/#4-accesos-al-sistema','UD03 · Accesos fallidos y fail2ban']]],
+ ['Monitorización, detección y respuesta','Observar el sistema, detectar lo anormal y actuar.',[['sad','ud05/','UD05 · Monitorización y detección'],['iaw','ud05-administracion-cms/ud05-teoria/#8-informes-de-acceso-ce-ra3i','UD05 · Registros de Apache e informes con GoAccess'],['iaw','ud07-ofimatica-web/ud07-practicas/#práctica-74--seguridad-del-acceso-y-de-las-comparticiones','UD07 · Registro de auditoría de Nextcloud'],['des','ud05-seguridad-monitorizacion/ud05-teoria/#8-observabilidad','UD05 · Observabilidad'],['man','ud01-monitorizacion-alarmas/ud01-teoria/','UD01 · Prometheus y Alertmanager'],['man','ud03-extraccion-datos/ud03-teoria/','UD03 · Registros con Loki']]],
+ ['Cortafuegos y segmentación de red','Del cortafuegos perimetral a las políticas de red entre contenedores.',[['sad','ud06/','UD06 · Seguridad perimetral'],['iaw','ud01-servidores-web/ud01-practicas/#práctica-14--https-y-endurecimiento','UD01 · ufw y acceso solo desde la red del laboratorio'],['des','ud05-seguridad-monitorizacion/ud05-teoria/#6-políticas-de-red','UD05 · NetworkPolicy'],['man','ud01-monitorizacion-alarmas/ud01-teoria/#7-seguridad-de-la-monitorización','UD01 · Proteger la monitorización']]],
+ ['Virtualización y alta disponibilidad','Máquinas virtuales, contenedores y réplicas para que el servicio no se detenga.',[['sad','ud07/','UD07 · Alta disponibilidad y continuidad'],['iaw','ud01-servidores-web/ud01-teoria/#9-plataformas-integradas-de-desarrollo-y-prueba-ce-ra1h','UD01 · XAMPP, servidor de PHP y pilas en contenedores'],['des','ud01-virtualizacion-ligera/ud01-teoria/#2-tipos-de-virtualización','UD01 · Tipos de virtualización'],['des','ud05-seguridad-monitorizacion/ud05-teoria/#9-alta-disponibilidad-y-tolerancia-a-fallos','UD05 · Alta disponibilidad'],['man','ud02-validacion-sistema/ud02-teoria/#3-del-acuerdo-de-nivel-de-servicio-a-los-indicadores','UD02 · SLA, SLO y disponibilidad']]],
+ ['Riesgos, marco legal y protección de datos','Qué obliga la ley y cómo se cumple al operar y al dar de baja un servicio.',[['sad','ud01/','UD01 · Riesgos y marco legal'],['iaw','ud05-administracion-cms/ud05-teoria/#8-informes-de-acceso-ce-ra3i','UD05 · Las IP de los registros son datos personales'],['iaw','ud07-ofimatica-web/ud07-teoria/#2-clasificación-de-las-aplicaciones-ce-ra4b','UD07 · Soberanía de los datos: SaaS o autoalojado'],['man','ud05-terminacion/ud05-teoria/#3-borrar-datos-personales-en-una-base-de-datos','UD05 · Borrado de datos personales']]],
+ ['Big data y analítica de datos','De qué es el big data y para qué sirve a montar un almacén analítico en la nube.',[['dig','ud05/','UD05 · Big data'],['bbdd','ud09-nosql/','UD09 · Bases de datos NoSQL con MongoDB'],['nub','ud07-analitica-olap/','UD07 · Analítica OLAP: Parquet, Athena y Redshift']]],
+ ['Ciberseguridad: amenazas y protección','Las amenazas a una organización digital y cómo se protege un sistema real.',[['dig','ud06/','UD06 · Ciberseguridad'],['sad','ud01/','UD01 · Riesgos, amenazas y marco legal'],['sad','ud04/','UD04 · Fortificación de hosts'],['des','ud05-seguridad-monitorizacion/','UD05 · Seguridad de contenedores']]],
+ ['Nube e infraestructura híbrida','Servicios gestionados y su combinación con la infraestructura propia.',[['dig','ud03/','UD03 · Computación en la nube'],['iaw','ud07-ofimatica-web/ud07-teoria/#2-clasificación-de-las-aplicaciones-ce-ra4b','UD07 · Ofimática en la nube frente a Nextcloud propio'],['nub','ud06-nube-hibrida/','UD06 · Nube híbrida']]]
+].map(([n,d,l])=>({n,d,l,id:'c-'+n.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}));
+const R=[
+ {n:'Datos',d:'Del diseño de una base de datos a operarla en la nube y en producción.',s:[['gbd','','Diseño y SQL','GBD o BBDD'],['bbdd','ud08-plsql/','PL/SQL y transacciones','BBDD · UD07-UD08'],['iaw','ud03-php-bases-datos/','Una aplicación web sobre la base de datos','IAW · UD03'],['nub','ud04-bases-datos/','Bases de datos administradas','BBDD nube · UD04'],['man','ud04-backup-actualizaciones/','Copias y restauración en producción','Mantenimiento · UD04'],['nub','ud07-analitica-olap/','Analítica de datos','BBDD nube · UD07']]},
+ {n:'Seguridad',d:'De qué proteger y por qué, a proteger un sistema desplegado.',s:[['sad','ud01/','Riesgos y marco legal','SAD · UD01'],['sad','ud03/','Criptografía y TLS','SAD · UD03'],['iaw','ud02-php/ud02-teoria/#71-las-tres-reglas-de-los-datos-de-entrada','Seguridad de aplicaciones web','IAW · UD02-UD03'],['sad','ud06/','Seguridad perimetral','SAD · UD06'],['des','ud05-seguridad-monitorizacion/','Endurecer contenedores y clúster','Despliegue · UD05'],['man','ud03-extraccion-datos/','Registros y accesos','Mantenimiento · UD03']]},
+ {n:'Contenedores',d:'Del primer contenedor para practicar a mantener un clúster en marcha.',s:[['gbd','guia/entorno/','Oracle en un contenedor','GBD · Entorno'],['iaw','ud04-implantacion-cms/','WordPress con Docker Compose','IAW · UD04'],['des','ud02-motores-contenedores/','Motores de contenedores','Despliegue · UD02'],['des','ud03-kubernetes/','Kubernetes','Despliegue · UD03'],['des','ud04-redes-almacenamiento/','Redes y almacenamiento','Despliegue · UD04'],['man','ud01-monitorizacion-alarmas/','Monitorización y alarmas','Mantenimiento · UD01']]},
+ {n:'Nube',d:'De entender qué es la nube a combinarla con la infraestructura propia.',s:[['dig','ud03/','Computación en la nube','Digitalización · UD03'],['nub','ud01-seleccion-almacenamiento/','Elegir el almacenamiento','BBDD nube · UD01'],['nub','ud02-almacenamiento-objetos/','Almacenamiento de objetos','BBDD nube · UD02'],['nub','ud06-nube-hibrida/','Nube híbrida','BBDD nube · UD06'],['man','ud04-backup-actualizaciones/ud04-teoria/#4-el-medio-externo-almacenamiento-de-objetos','Copias en almacenamiento de objetos','Mantenimiento · UD04']]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const norm=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const url=(sid,p)=>SN[sid].w+p;
+const hl=(s,terms)=>{if(!terms.length)return esc(s);const n=norm(s),m=[];for(const t of terms){let i=n.indexOf(t);while(i>-1){m.push([i,i+t.length]);i=n.indexOf(t,i+1)}}m.sort((a,b)=>a[0]-b[0]);let r='',p=0;for(const [a,b] of m){if(a<p)continue;r+=esc(s.slice(p,a))+'<mark>'+esc(s.slice(a,b))+'</mark>';p=b}return r+esc(s.slice(p))};
+let st={q:'',c:'',sel:'c-copias-de-seguridad-y-recuperacion'};
+const terms=()=>norm(st.q).split(/\s+/).filter(Boolean);
+const cText=c=>norm(c.n+' '+c.d+' '+c.l.map(l=>l[2]+' '+SN[l[0]].n+' '+SN[l[0]].k).join(' '));
+const q=document.getElementById('q');
+
+/* matrix */
+const mx=document.getElementById('mx'),panel=document.getElementById('panel');
+const groups=[1,2,3].map(lv=>({lv,s:MS.filter(s=>s.lv===lv)}));
+const dim=s=>st.c&&!s.c.includes(st.c)?'dim':'';
+const drawMx=()=>{
+ const T=terms();
+ const rows=C.filter(c=>!T.length||T.every(t=>cText(c).includes(t)));
+ document.getElementById('mxe').hidden=rows.length>0;mx.hidden=!rows.length;
+ const head1=`<tr><th></th>${groups.map(g=>`<th class="stage" colspan="${g.s.length}" style="--c:${LV[g.lv].c}"><b>${LV[g.lv].n}</b></th>`).join('')}<th></th></tr>`;
+ const head2=`<tr><th style="text-align:start;font-size:14px;padding-bottom:8px">Concepto</th>${MS.map(s=>`<th class="${dim(s)}"><a href="#a-${s.id}" data-go="${s.id}" title="${esc(s.n)}">${esc(s.k)}</a></th>`).join('')}<th class="cnt" style="vertical-align:bottom;padding-bottom:8px">Asig.</th></tr>`;
+ const body=rows.map(c=>{
+  const by={};for(const l of c.l)(by[l[0]]=by[l[0]]||[]).push(l);
+  const cells=MS.map(s=>{const ls=by[s.id];if(!ls)return `<td class="${dim(s)}"></td>`;const sz=Math.min(10+ls.length*5,24);return `<td class="${dim(s)}"><a href="${esc(url(s.id,ls[0][1]))}" target="_blank" rel="noopener" title="${esc(s.k+': '+ls.map(l=>l[2]).join(' / '))}" style="--c:${LV[s.lv].c};--s:${sz}px"><span></span></a></td>`}).join('');
+  return `<tr class="${c.id===st.sel?'on':''}"><th><button type="button" data-c="${c.id}" aria-pressed="${c.id===st.sel}">${hl(c.n,T)}</button></th>${cells}<td class="cnt">${Object.keys(by).length}</td></tr>`}).join('');
+ mx.innerHTML=`<thead>${head1}${head2}</thead><tbody>${body}</tbody>`;
+};
+const TIP={1:'Empieza aquí: la base del concepto.',2:'Repásalo aplicándolo a un caso real.',3:'Llévalo a producción y a la nube.'};
+const drawPanel=()=>{
+ const c=C.find(x=>x.id===st.sel)||C[0];const T=terms();
+ const steps=[1,2,3].map(lv=>{const ls=c.l.filter(l=>SN[l[0]].lv===lv);if(!ls.length)return'';
+  return `<div class="step" style="--c:${LV[lv].c}"><h4>${LV[lv].n} <small>· ${LV[lv].w} · ${TIP[lv]}</small></h4><ul>${ls.map(l=>`<li><a href="${esc(url(l[0],l[1]))}" target="_blank" rel="noopener"><b>${esc(SN[l[0]].k)}</b><span>${hl(l[2],T)}</span></a></li>`).join('')}</ul></div>`}).join('');
+ const lvls=new Set(c.l.map(l=>SN[l[0]].lv));
+ const note=lvls.size===1?'<p style="margin:0;font-size:14px;color:var(--mute)">Este concepto se trabaja en un solo nivel: úsalo para comparar enfoques entre asignaturas.</p>':'';
+ panel.innerHTML=`<h3>${esc(c.n)}</h3><p>${esc(c.d)}</p>${steps}${note}`;
+};
+const selC=id=>{st.sel=id;history.replaceState(null,'','#'+id);drawMx();drawPanel();if(matchMedia('(max-width:980px)').matches)panel.scrollIntoView({block:'nearest'})};
+
+/* routes */
+document.getElementById('routes').innerHTML=R.map(r=>`<div class="route"><h3>${esc(r.n)}</h3><p>${esc(r.d)}</p><div class="track">${r.s.map(([sid,p,t,w])=>`<a class="stop" style="--c:${LV[SN[sid].lv].c}" href="${esc(url(sid,p))}" target="_blank" rel="noopener"><b>${esc(t)}</b><span>${esc(w)}</span></a>`).join('')}</div></div>`).join('');
+
+/* subjects */
+const rel=s=>{const out=[];for(const o of MS){if(o.id===s.id)continue;const sh=C.filter(c=>c.l.some(l=>l[0]===s.id)&&c.l.some(l=>l[0]===o.id));if(!sh.length)continue;
+  const k=o.lv<s.lv?'Base previa':o.lv>s.lv?'Para ampliar':'Refuerza';out.push({o,sh,k,ord:o.lv<s.lv?0:o.lv===s.lv?1:2})}
+ return out.sort((a,b)=>a.ord-b.ord||b.sh.length-a.sh.length)};
+const fc=document.getElementById('fc'),grid=document.getElementById('grid');
+fc.innerHTML=CICLOS.map(([id,n])=>`<button class="chip" type="button" data-f="${id}">${esc(n)}</button>`).join('');
+const sText=s=>norm(s.n+' '+s.k+' '+s.cod+' '+s.curso+' '+s.r+' '+s.u.map(u=>u[0]).join(' ')+' '+C.filter(c=>c.l.some(l=>l[0]===s.id)).map(c=>c.n).join(' '));
+const drawGrid=()=>{
+ for(const b of fc.querySelectorAll('.chip'))b.setAttribute('aria-pressed',b.dataset.f===st.c);
+ const T=terms();
+ const list=S.filter(s=>(!st.c||s.c.includes(st.c))&&(!T.length||T.every(t=>sText(s).includes(t))));
+ document.getElementById('ge').hidden=list.length>0;
+ grid.innerHTML=list.map(s=>{const L=LV[s.lv],rs=rel(s);
+  return `<article class="card" id="a-${s.id}" style="--c:${L.c}"><div class="ch"><div class="meta"><b>${esc(L.n)}</b><span>${esc(s.curso)}</span><span>${esc(s.cod)}</span>${s.h?`<span>${esc(s.h)}</span>`:''}</div>
+  <h3>${hl(s.n,T)}</h3><p>${hl(s.r,T)}</p><a class="open" href="${esc(s.w)}" target="_blank" rel="noopener">Abrir los apuntes</a></div>
+  ${s.u.length?`<details class="uds"${T.length?' open':''}><summary>${s.u.length} unidades</summary><ol>${s.u.map(u=>`<li><a href="${esc(s.w+u[1])}" target="_blank" rel="noopener">${hl(u[0],T)}</a></li>`).join('')}</ol></details>`:''}
+  ${rs.length?`<div class="rel"><h4>Conecta con</h4><ul>${rs.slice(0,5).map(x=>`<li style="--c:${LV[x.o.lv].c}"><em>${x.k}</em><a href="#a-${x.o.id}" data-go="${x.o.id}">${esc(x.o.k)}</a><small>${x.sh.length} ${x.sh.length===1?'concepto':'conceptos'} en común: ${x.sh.slice(0,3).map(c=>`<a href="#${c.id}" data-c="${c.id}">${esc(c.n)}</a>`).join(', ')}${x.sh.length>3?'…':''}</small></li>`).join('')}</ul></div>`:''}
+  </article>`}).join('');
+};
+const goS=id=>{if(st.c&&!SN[id].c.includes(st.c))st.c='';if(st.q){st.q='';q.value=''}drawAll();const el=document.getElementById('a-'+id);if(!el)return;history.replaceState(null,'','#a-'+id);el.scrollIntoView({block:'start'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)};
+const drawAll=()=>{drawMx();drawPanel();drawGrid()};
+
+mx.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();goS(g.dataset.go);return}const b=e.target.closest('[data-c]');if(b)selC(b.dataset.c)});
+fc.addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){st.c=b.dataset.f;drawAll()}});
+grid.addEventListener('click',e=>{const g=e.target.closest('[data-go]'),c=e.target.closest('[data-c]');if(g){e.preventDefault();goS(g.dataset.go)}else if(c){e.preventDefault();selC(c.dataset.c);document.getElementById('mapa').scrollIntoView()}});
+let tm;
+q.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{st.q=q.value.trim();const T=terms();const first=C.find(c=>T.length&&T.every(t=>cText(c).includes(t)));if(first)st.sel=first.id;drawAll()},100)});
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();document.getElementById('mapa').scrollIntoView()});
+for(const b of document.querySelectorAll('.reset'))b.addEventListener('click',()=>{st.q='';st.c='';q.value='';drawAll()});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();q.focus()}});
+const fromHash=()=>{const h=decodeURIComponent(location.hash.slice(1));if(C.some(c=>c.id===h))st.sel=h;drawAll();if(h.startsWith('a-')&&SN[h.slice(2)])document.getElementById(h)?.scrollIntoView()};
+window.addEventListener('hashchange',fromHash);
+fromHash();
+}
+</script>
+</body>
+</html>

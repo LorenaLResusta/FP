@@ -1,0 +1,30 @@
+"""Genera tools/fp_red.json, los datos de la navegación entre asignaturas que muestra cada web de apuntes
+(mapa de asignaturas en el menú y bloque «Conecta con otras asignaturas» al final de cada página).
+
+    python3 tools/red.py
+
+Copia el fichero resultante como data/fp_red.json en cada repositorio de asignatura.
+"""
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+from datos import ASIGNATURAS, CONCEPTOS  # noqa: E402
+
+# Nivel de cada asignatura en el recorrido: 1 base (1.º curso), 2 refuerzo (2.º ASIR), 3 ampliación (especialización)
+NIVEL = {"gbd": 1, "bbdd": 1, "digitalizacion": 1, "iaw": 2, "sad": 2, "despliegue": 3, "mantenimiento": 3, "bbdd-nube": 3}
+CORTO = {"gbd": "GBD", "bbdd": "BBDD", "digitalizacion": "Digitalización", "iaw": "IAW", "sad": "SAD",
+         "despliegue": "Despliegue", "mantenimiento": "Mantenimiento", "bbdd-nube": "BBDD nube"}
+
+datos = {
+    "portal": "https://lorenalresusta.github.io/FP/mapa.html",
+    "asignaturas": [{"id": k, "corto": CORTO[k], "nombre": ASIGNATURAS[k]["nombre"], "curso": ASIGNATURAS[k]["curso"],
+                     "url": ASIGNATURAS[k]["web"], "nivel": n} for k, n in NIVEL.items()],
+    "conceptos": [{"nombre": n, "desc": d, "enlaces": [{"a": k, "ruta": r, "texto": t, "nivel": NIVEL[k]}
+                                                      for k, r, t in enlaces if k in NIVEL]}
+                  for n, d, enlaces in CONCEPTOS],
+}
+salida = Path(__file__).parent / "fp_red.json"
+salida.write_text(json.dumps(datos, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+print("Generado", salida)
