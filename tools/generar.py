@@ -62,12 +62,14 @@ def tarjeta_asignatura(clave):
 def inicio():
     tarjetas = []
     for c in CICLOS:
-        n = len({k for _, ks in c["grupos"] for k in ks})
+        claves = {k for _, ks in c["grupos"] for k in ks}
+        n = len([k for k in claves if ASIGNATURAS[k]["codigo"] != "Curso de apoyo"])
+        cursos = len(claves) - n
         tarjetas.append(f"""    <a class="ciclo" href="{c['id']}.html" style="--c:{c['color']}">
       <span class="icono" aria-hidden="true">{c['icono']}</span>
       <h2>{e(c['sigla'])}</h2>
       <p class="nombre">{e(c['nombre'])}</p>
-      <p class="tipo">{e(c['tipo'])} · {n} asignatura{'s' if n != 1 else ''}</p>
+      <p class="tipo">{e(c['tipo'])} · {n} asignatura{'s' if n != 1 else ''}{f" + {cursos} curso{'s' if cursos != 1 else ''} de apoyo" if cursos else ''}</p>
     </a>""")
     cuerpo = f"""<header class="portada">
   <h1>Formación Profesional de Informática</h1>
