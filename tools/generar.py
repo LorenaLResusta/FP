@@ -15,31 +15,46 @@ from datos import ASIGNATURAS, CICLOS, CONCEPTOS  # noqa: E402
 RAIZ = Path(__file__).resolve().parent.parent
 
 
-def pagina(titulo, activo, cuerpo, descripcion):
-    enlaces = [("index.html", "Inicio", "inicio")] + [(f"{c['id']}.html", c["sigla"], c["id"]) for c in CICLOS] \
+def secuencia():
+    return [("index.html", "Inicio", "inicio")] + [(f"{c['id']}.html", c["sigla"], c["id"]) for c in CICLOS] \
         + [("conceptos.html", "Relación entre asignaturas", "conceptos"), ("mapa.html", "Mapa de conocimientos", "mapa")]
+
+
+def anterior_siguiente(activo):
+    """Botones Anterior / Siguiente en el orden del menú."""
+    s = secuencia()
+    i = [k for _, _, k in s].index(activo)
+    ant = f'<a class="pn-a" rel="prev" href="{s[i-1][0]}"><small>← Anterior</small><span>{e(s[i-1][1])}</span></a>' if i > 0 else "<span></span>"
+    sig = f'<a class="pn-s" rel="next" href="{s[i+1][0]}"><small>Siguiente →</small><span>{e(s[i+1][1])}</span></a>' if i < len(s) - 1 else ""
+    return f'<nav class="pn" aria-label="Navegación entre páginas">{ant}{sig}</nav>'
+
+
+def pagina(titulo, activo, cuerpo, descripcion):
     menu = "\n".join(
-        f'    <a href="{h}"{" aria-current=\"page\"" if k == activo else ""}>{e(t)}</a>' for h, t, k in enlaces)
+        f'    <a href="{h}"{" aria-current=\"page\"" if k == activo else ""}>{e(t)}</a>' for h, t, k in secuencia())
     return f"""<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{e(titulo)} · LorenaLResusta FP</title>
+<title>{e(titulo)} · Apuntes de FP de Informática</title>
 <meta name="description" content="{e(descripcion)}">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
 <nav class="menu" aria-label="Principal">
-  <a class="marca" href="index.html">LorenaLResusta <b>FP</b></a>
+  <a class="marca" href="index.html">FP <b>Informática</b></a>
   <div class="enlaces">
 {menu}
   </div>
 </nav>
+<div id="contenido">
 {cuerpo}
+</div>
+<div class="pie-nav">{anterior_siguiente(activo)}</div>
 <footer>
-  <p>© Lorena López Resusta · Materiales de Formación Profesional de Informática · Curso 2026/27</p>
-  <p><a href="https://github.com/LorenaLResusta">github.com/LorenaLResusta</a></p>
+  <p>Lorena López Resusta · Apuntes de Formación Profesional de Informática · Curso 2026/27</p>
 </footer>
 </body>
 </html>
@@ -55,7 +70,7 @@ def tarjeta_asignatura(clave):
         <h3><a href="{a['web']}">{e(a['nombre'])}</a></h3>
         <p>{e(a['resumen'])}</p>
         <ul class="etiquetas">{temas}</ul>
-        <p class="acciones"><a class="boton" href="{a['web']}">Abrir los apuntes</a> <a href="{a['repo']}">Repositorio</a></p>
+        <p class="acciones"><a class="boton" href="{a['web']}">Abrir los apuntes</a></p>
       </article>"""
 
 
@@ -65,8 +80,7 @@ def inicio():
         claves = {k for _, ks in c["grupos"] for k in ks}
         n = len([k for k in claves if ASIGNATURAS[k]["codigo"] != "Curso de apoyo"])
         cursos = len(claves) - n
-        tarjetas.append(f"""    <a class="ciclo" href="{c['id']}.html" style="--c:{c['color']}">
-      <span class="icono" aria-hidden="true">{c['icono']}</span>
+        tarjetas.append(f"""    <a class="ciclo" href="{c['id']}.html">
       <h2>{e(c['sigla'])}</h2>
       <p class="nombre">{e(c['nombre'])}</p>
       <p class="tipo">{e(c['tipo'])} · {n} asignatura{'s' if n != 1 else ''}{f" + {cursos} curso{'s' if cursos != 1 else ''} de apoyo" if cursos else ''}</p>
@@ -99,9 +113,9 @@ def ciclo(c):
   </section>""")
     relacionados = [con for con in CONCEPTOS if any(k in {x for _, ks in c["grupos"] for x in ks} for k, _, _ in con[2])]
     lista = "".join(f'<li><a href="conceptos.html#{slug(t)}">{e(t)}</a></li>' for t, _, _ in relacionados)
-    cuerpo = f"""<header class="portada" style="--c:{c['color']}">
+    cuerpo = f"""<header class="portada">
   <p class="migas"><a href="index.html">Inicio</a> › {e(c['sigla'])}</p>
-  <h1><span aria-hidden="true">{c['icono']}</span> {e(c['sigla'])}</h1>
+  <h1>{e(c['sigla'])}</h1>
   <p>{e(c['nombre'])} · {e(c['tipo'])}</p>
 </header>
 <main>
