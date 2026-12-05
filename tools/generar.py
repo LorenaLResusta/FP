@@ -17,7 +17,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 
 def pagina(titulo, activo, cuerpo, descripcion):
     enlaces = [("index.html", "Inicio", "inicio")] + [(f"{c['id']}.html", c["sigla"], c["id"]) for c in CICLOS] \
-        + [("conceptos.html", "Relación entre asignaturas", "conceptos")]
+        + [("conceptos.html", "Relación entre asignaturas", "conceptos"), ("mapa.html", "Mapa de conocimientos", "mapa")]
     menu = "\n".join(
         f'    <a href="{h}"{" aria-current=\"page\"" if k == activo else ""}>{e(t)}</a>' for h, t, k in enlaces)
     return f"""<!DOCTYPE html>
@@ -80,7 +80,7 @@ def inicio():
   <section class="aviso">
     <h2>Conceptos que conectan las asignaturas</h2>
     <p>Las copias de seguridad, la monitorización o el almacenamiento aparecen en varias asignaturas desde ángulos distintos.
-    La página <a href="conceptos.html">Relación entre asignaturas</a> enlaza cada concepto con el apartado donde se trabaja en cada una.</p>
+    La página <a href="conceptos.html">Relación entre asignaturas</a> enlaza cada concepto con el apartado donde se trabaja en cada una, y el <a href="mapa.html">mapa de conocimientos</a> muestra el recorrido de cada concepto (base, refuerzo y ampliación) e itinerarios entre asignaturas.</p>
   </section>
 </main>"""
     return pagina("Inicio", "inicio", cuerpo, "Portal de apuntes de Formación Profesional de Informática por ciclos y asignaturas.")

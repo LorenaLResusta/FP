@@ -88,7 +88,10 @@ CICLOS = [
 # Relación de conceptos: cada concepto, con dónde se trabaja en cada asignatura (clave, ruta dentro de su web, texto)
 CONCEPTOS = [
     ("Bases de datos relacionales y SQL", "Se diseñan y consultan en los ciclos; en la nube se administran y en contenedores se mantienen en producción.", [
-        ("gbd", "", "Temas 1-5"), ("bbdd", "", "UD01-UD07"),
+        ("gbd", "tema2-diseno-logico/", "Tema 2 · Diseño lógico"), ("gbd", "tema3-diseno-fisico/", "Tema 3 · DDL en Oracle"),
+        ("gbd", "tema4-consultas/", "Tema 4 · Consultas"), ("gbd", "tema5-modificacion/", "Tema 5 · Modificación de la información"),
+        ("bbdd", "ud03-modelo-relacional/", "UD03 · Modelo relacional"), ("bbdd", "ud05-ddl-dcl/", "UD05 · DDL y DCL en Oracle"),
+        ("bbdd", "ud06-consultas/", "UD06 · Consultas"), ("bbdd", "ud07-dml-transacciones/", "UD07 · DML y transacciones"),
         ("iaw", "ud03-php-bases-datos/ud03-teoria/#5-obtener-información-ce-ra6e", "UD03 · SQL desde PHP con PDO"),
         ("iaw", "ud03-php-bases-datos/ud03-practicas/", "UD03 · La aplicación de socios: CRUD en MariaDB"), ("bbdd-nube", "ud04-bases-datos/", "UD04 · Bases de datos administradas"),
         ("despliegue", "ud03-kubernetes/ud03-teoria/#62-statefulset", "UD03 · PostgreSQL como StatefulSet")]),
@@ -194,6 +197,12 @@ CONCEPTOS = [
         ("iaw", "ud07-ofimatica-web/ud07-teoria/#2-clasificación-de-las-aplicaciones-ce-ra4b", "UD07 · Soberanía de los datos: SaaS o autoalojado"),
         ("mantenimiento", "ud05-terminacion/ud05-teoria/#3-borrar-datos-personales-en-una-base-de-datos", "UD05 · Borrado de datos personales")]),
     ("Nube e infraestructura híbrida", "Servicios gestionados y su combinación con la infraestructura propia.", [
-        ("bbdd-nube", "ud06-nube-hibrida/", "UD06 · Nube híbrida"), ("digitalizacion", "", "Tecnologías habilitadoras"),
+        ("bbdd-nube", "ud06-nube-hibrida/", "UD06 · Nube híbrida"), ("digitalizacion", "ud03/", "UD03 · Computación en la nube"),
         ("iaw", "ud07-ofimatica-web/ud07-teoria/#2-clasificación-de-las-aplicaciones-ce-ra4b", "UD07 · Ofimática en la nube frente a Nextcloud propio")]),
+    ("Big data y analítica de datos", "De qué es el big data y para qué sirve a montar un almacén analítico en la nube.", [
+        ("digitalizacion", "ud05/", "UD05 · Big data"), ("bbdd", "ud09-nosql/", "UD09 · Bases de datos NoSQL con MongoDB"),
+        ("bbdd-nube", "ud07-analitica-olap/", "UD07 · Analítica OLAP: Parquet, Athena y Redshift")]),
+    ("Ciberseguridad: amenazas y protección", "Las amenazas a una organización digital y cómo se protege un sistema real.", [
+        ("digitalizacion", "ud06/", "UD06 · Ciberseguridad"), ("sad", "ud01/", "UD01 · Riesgos, amenazas y marco legal"),
+        ("sad", "ud04/", "UD04 · Fortificación de hosts"), ("despliegue", "ud05-seguridad-monitorizacion/", "UD05 · Seguridad de contenedores")]),
 ]
