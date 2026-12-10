@@ -38,6 +38,15 @@
    "val": true
   },
   {
+   "id": "asgbd",
+   "corto": "ASGBD",
+   "nombre": "Administración de sistemas gestores de bases de datos",
+   "curso": "2.º ASIR",
+   "url": "https://lorenalresusta.github.io/ASGBD/",
+   "nivel": 2,
+   "val": false
+  },
+  {
    "id": "sad",
    "corto": "SAD",
    "nombre": "Seguridad y alta disponibilidad",
@@ -171,6 +180,20 @@
      "texto": "UD03 · JOIN y agregados desde PHP",
      "texto_val": "UD03 · JOIN i agregats des de PHP",
      "nivel": 2
+    },
+    {
+     "a": "asgbd",
+     "ruta": "tema1-instalacion/",
+     "texto": "Tema 1 · Instalación del sistema gestor",
+     "texto_val": "Tema 1 · Instalación del sistema gestor",
+     "nivel": 2
+    },
+    {
+     "a": "asgbd",
+     "ruta": "tema2-configuracion/",
+     "texto": "Tema 2 · Configuración del sistema gestor",
+     "texto_val": "Tema 2 · Configuración del sistema gestor",
+     "nivel": 2
     }
    ]
   },
@@ -228,6 +251,13 @@
      "texto": "UD06 · Un punto propio de la API REST",
      "texto_val": "UD06 · Un punt propi de l'API REST",
      "nivel": 2
+    },
+    {
+     "a": "asgbd",
+     "ruta": "tema4-automatizacion/teoria/#4-plsql-al-servicio-de-la-administración",
+     "texto": "Tema 4 · PL/SQL de administración",
+     "texto_val": "Tema 4 · PL/SQL de administración",
+     "nivel": 2
     }
    ]
   },
@@ -278,6 +308,13 @@
      "texto": "UD05 · Restricciones de integridad",
      "texto_val": "UD05 · Restriccions d'integritat",
      "nivel": 1
+    },
+    {
+     "a": "asgbd",
+     "ruta": "tema6-disponibilidad/teoria/#4-transacciones-distribuidas",
+     "texto": "Tema 6 · Transacciones distribuidas (2PC)",
+     "texto_val": "Tema 6 · Transacciones distribuidas (2PC)",
+     "nivel": 2
     }
    ]
   },
@@ -313,6 +350,13 @@
      "ruta": "ud03-php-bases-datos/ud03-teoria/#92-las-demás-capas",
      "texto": "UD03 · Mínimo privilegio frente a la inyección SQL",
      "texto_val": "UD03 · Mínim privilegi davant de la injecció SQL",
+     "nivel": 2
+    },
+    {
+     "a": "asgbd",
+     "ruta": "tema3-control-acceso/",
+     "texto": "Tema 3 · Control de acceso: vistas, roles y perfiles",
+     "texto_val": "Tema 3 · Control de acceso: vistas, roles y perfiles",
      "nivel": 2
     }
    ]
@@ -357,6 +401,13 @@
      "texto": "UD02 · Pruebas de rendimiento con k6",
      "texto_val": "UD02 · Proves de rendiment amb k6",
      "nivel": 3
+    },
+    {
+     "a": "asgbd",
+     "ruta": "tema5-rendimiento/",
+     "texto": "Tema 5 · Monitorización y optimización",
+     "texto_val": "Tema 5 · Monitorización y optimización",
+     "nivel": 2
     }
    ]
   },
@@ -557,6 +608,13 @@
      "texto": "UD02 · Configuración y secretos",
      "texto_val": "UD02 · Configuració i secrets",
      "nivel": 3
+    },
+    {
+     "a": "asgbd",
+     "ruta": "guia/entorno/#7-laboratorio-de-varios-nodos-tema-6",
+     "texto": "Entorno · Laboratorio de varios nodos Oracle",
+     "texto_val": "Entorno · Laboratorio de varios nodos Oracle",
+     "nivel": 2
     }
    ]
   },
@@ -650,6 +708,13 @@
      "texto": "UD04 · RPO, RTO, pg_dump y Velero",
      "texto_val": "UD04 · RPO, RTO, pg_dump i Velero",
      "nivel": 3
+    },
+    {
+     "a": "asgbd",
+     "ruta": "tema4-automatizacion/practicas/#práctica-41--copia-nocturna-de-edugest",
+     "texto": "Tema 4 · Copia nocturna con expdp y cron",
+     "texto_val": "Tema 4 · Copia nocturna con expdp y cron",
+     "nivel": 2
     }
    ]
   },
@@ -858,6 +923,13 @@
      "texto": "UD03 · Registros con Loki",
      "texto_val": "UD03 · Registres amb Loki",
      "nivel": 3
+    },
+    {
+     "a": "asgbd",
+     "ruta": "tema5-rendimiento/teoria/#8-alertas-de-rendimiento",
+     "texto": "Tema 5 · Alertas de rendimiento",
+     "texto_val": "Tema 5 · Alertas de rendimiento",
+     "nivel": 2
     }
    ]
   },
@@ -1330,6 +1402,13 @@
      "texto": "UD05 · Particionado y replicación",
      "texto_val": "UD05 · Particionament i replicació",
      "nivel": 1
+    },
+    {
+     "a": "asgbd",
+     "ruta": "tema6-disponibilidad/teoria/#6-replicación",
+     "texto": "Tema 6 · Replicación maestro-esclavo y en cadena",
+     "texto_val": "Tema 6 · Replicación maestro-esclavo y en cadena",
+     "nivel": 2
     }
    ]
   },
@@ -1538,6 +1617,20 @@
      "texto": "UD03 · Centralizar con Loki y Alloy",
      "texto_val": "UD03 · Centralitzar amb Loki i Alloy",
      "nivel": 3
+    },
+    {
+     "a": "asgbd",
+     "ruta": "tema1-instalacion/teoria/#5-mensajes-de-error-y-ficheros-de-registro",
+     "texto": "Tema 1 · Alert log y trazas",
+     "texto_val": "Tema 1 · Alert log y trazas",
+     "nivel": 2
+    },
+    {
+     "a": "asgbd",
+     "ruta": "tema3-control-acceso/teoria/#8-garantizar-los-requisitos-de-seguridad",
+     "texto": "Tema 3 · Auditoría unificada",
+     "texto_val": "Tema 3 · Auditoría unificada",
+     "nivel": 2
     }
    ]
   },
@@ -1574,6 +1667,13 @@
      "texto": "UD04 · Copia programada de PostgreSQL",
      "texto_val": "UD04 · Còpia programada de PostgreSQL",
      "nivel": 3
+    },
+    {
+     "a": "asgbd",
+     "ruta": "tema4-automatizacion/teoria/#6-tareas-programadas-con-dbms_scheduler",
+     "texto": "Tema 4 · DBMS_SCHEDULER y cron",
+     "texto_val": "Tema 4 · DBMS_SCHEDULER y cron",
+     "nivel": 2
     }
    ]
   },
