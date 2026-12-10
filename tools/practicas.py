@@ -21,6 +21,7 @@ PRACTICAS = {
         ('iaw', 'ud01-servidores-web/ud01-practicas/#práctica-12--php-fpm-con-un-pool-por-aplicación', 'Práctica 1.2 · PHP-FPM con un pool por aplicación'),
         ('iaw', 'ud02-php/ud02-practicas/#práctica-21--primeros-scripts-php-dentro-de-html', 'Práctica 2.1 · Primeros scripts: PHP dentro de HTML'),
         ('iaw', 'ud03-php-bases-datos/ud03-practicas/#práctica-32--un-instalador-en-php', 'Práctica 3.2 · Un instalador en PHP'),
+        ('asgbd', 'tema4-automatizacion/practicas/#práctica-42--informe-diario-y-auditoría-de-ddl', 'Práctica 4.2 · Informe diario y auditoría de DDL'),
     ],
     'Transacciones e integridad de los datos': [
         ('gbd', 'tema2-diseno-logico/relacional-practicas/#práctica-216--simulador-de-integridad-referencial', 'Práctica 2.16 · Simulador de integridad referencial'),
@@ -30,9 +31,11 @@ PRACTICAS = {
         ('bbdd', 'ud07-dml-transacciones/ud07-practicas/#práctica-74--laboratorio-de-transacciones', 'Práctica 7.4 · Laboratorio de transacciones'),
         ('bbdd', 'ud07-dml-transacciones/ud07-practicas/#práctica-75--dos-sesiones-un-dato-concurrencia-y-bloqueos', 'Práctica 7.5 · Dos sesiones, un dato: concurrencia y bloqueos'),
         ('iaw', 'ud03-php-bases-datos/ud03-practicas/#práctica-35--cobro-de-cuotas-con-transacciones', 'Práctica 3.5 · Cobro de cuotas con transacciones'),
+        ('asgbd', 'tema6-disponibilidad/practicas/#práctica-61--edugest-distribuido', 'Práctica 6.1 · EduGest distribuido (transacción distribuida)'),
     ],
     'Usuarios y privilegios en la base de datos': [
         ('bbdd', 'ud05-ddl-dcl/ud05-practicas/#práctica-57--usuarios-roles-y-privilegios-en-edugest', 'Práctica 5.7 · Usuarios, roles y privilegios en EduGest'),
+        ('asgbd', 'tema3-control-acceso/practicas/#práctica-33--roles-y-usuarios-del-instituto', 'Práctica 3.3 · Roles y usuarios del instituto'),
     ],
     'Índices y rendimiento': [
         ('gbd', 'tema3-diseno-fisico/practicas/#práctica-36--índices-y-secuencias-en-edugest', 'Práctica 3.6 · Índices y secuencias en EduGest'),
@@ -40,6 +43,7 @@ PRACTICAS = {
         ('bbdd', 'ud05-ddl-dcl/ud05-practicas/#práctica-56--índices-vistas-y-secuencias-en-edugest', 'Práctica 5.6 · Índices, vistas y secuencias en EduGest'),
         ('bbdd', 'ud06-consultas/ud06-practicas-avanzadas/#práctica-611--optimización-medir-antes-y-después', 'Práctica 6.11 · Optimización: medir antes y después'),
         ('mantenimiento', 'ud03-extraccion-datos/ud03-practicas/#práctica-34--rendimiento-de-nodos-y-contenedores', 'Práctica 3.4 · Rendimiento de nodos y contenedores'),
+        ('asgbd', 'tema5-rendimiento/practicas/#práctica-52--la-semana-de-evaluación', 'Práctica 5.2 · La semana de evaluación'),
     ],
     'Contraseñas: hash y sal': [
         ('iaw', 'ud02-php/ud02-practicas/#práctica-25--inicio-de-sesión-con-roles', 'Práctica 2.5 · Inicio de sesión con roles'),
@@ -87,6 +91,7 @@ PRACTICAS = {
         ('sad', 'ud02/ud02-practicas/#práctica-25--ransomware-copias-cifradas-con-restic-y-recuperación', 'Práctica 2.5 · Ransomware: copias cifradas con restic y recuperación'),
         ('mantenimiento', 'ud04-backup-actualizaciones/ud04-practicas/#práctica-42--medio-externo-retención-y-copia-del-clúster-con-velero', 'Práctica 4.2 · Medio externo, retención y copia del clúster con Velero'),
         ('mantenimiento', 'ud04-backup-actualizaciones/ud04-practicas/#práctica-43--prueba-de-restauración-en-el-clúster-pruebas', 'Práctica 4.3 · Prueba de restauración en el clúster «pruebas»'),
+        ('asgbd', 'tema4-automatizacion/practicas/#práctica-41--copia-nocturna-de-edugest', 'Práctica 4.1 · Copia nocturna de EduGest'),
     ],
     'Almacenamiento de objetos (S3)': [
         ('mantenimiento', 'ud04-backup-actualizaciones/ud04-practicas/#práctica-42--medio-externo-retención-y-copia-del-clúster-con-velero', 'Práctica 4.2 · Medio externo, retención y copia del clúster con Velero'),
@@ -119,6 +124,7 @@ PRACTICAS = {
         ('despliegue', 'ud05-seguridad-monitorizacion/ud05-practicas/#práctica-57--registros-centralizados-con-fluent-bit-y-loki', 'Práctica 5.7 · Registros centralizados con Fluent Bit y Loki'),
         ('mantenimiento', 'ud01-monitorizacion-alarmas/ud01-practicas/#práctica-11--conectar-bicialacant-con-prometheus', 'Práctica 1.1 · Conectar BiciAlacant con Prometheus'),
         ('mantenimiento', 'ud01-monitorizacion-alarmas/ud01-practicas/#práctica-14--alarmas-categorizadas-con-alertmanager', 'Práctica 1.4 · Alarmas categorizadas con Alertmanager'),
+        ('asgbd', 'tema5-rendimiento/practicas/#práctica-51--panel-de-monitorización', 'Práctica 5.1 · Panel de monitorización'),
     ],
     'Cortafuegos y segmentación de red': [
         ('sad', 'ud04/ud04-practicas/#práctica-44--cortafuegos-local-y-verificación-con-nmap', 'Práctica 4.4 · Cortafuegos local y verificación con Nmap'),
@@ -185,6 +191,7 @@ PRACTICAS = {
         ('bbdd-nube', 'ud02-almacenamiento-objetos/ud02-practicas/#práctica-25--replicación-entre-regiones', 'Práctica 2.5 · Replicación entre regiones'),
         ('bbdd-nube', 'ud05-transferencia-sincronizacion/ud05-practicas/#práctica-52--sincronización-desatendida-con-rclone', 'Práctica 5.2 · Sincronización desatendida con rclone'),
         ('bbdd-nube', 'ud06-nube-hibrida/ud06-practicas/#práctica-63--replicación-lógica-de-la-nube-a-la-oficina', 'Práctica 6.3 · Replicación lógica de la nube a la oficina'),
+        ('asgbd', 'tema6-disponibilidad/practicas/#práctica-63--réplicas-del-catálogo', 'Práctica 6.3 · Réplicas del catálogo'),
     ],
     'Balanceo de carga': [
         ('sad', 'ud07/ud07-practicas/#práctica-74--balanceo-con-haproxy', 'Práctica 7.4 · Balanceo con HAProxy'),
@@ -217,12 +224,14 @@ PRACTICAS = {
         ('despliegue', 'ud05-seguridad-monitorizacion/ud05-practicas/#práctica-57--registros-centralizados-con-fluent-bit-y-loki', 'Práctica 5.7 · Registros centralizados con Fluent Bit y Loki'),
         ('mantenimiento', 'ud03-extraccion-datos/ud03-practicas/#práctica-31--registros-centralizados-y-revisión-diaria-programada', 'Práctica 3.1 · Registros centralizados y revisión diaria programada'),
         ('mantenimiento', 'ud03-extraccion-datos/ud03-practicas/#reto--registro-de-ssh-en-loki', 'Reto · Registro de SSH en Loki'),
+        ('asgbd', 'tema3-control-acceso/practicas/#práctica-34--auditoría-de-notas-y-revisión-de-seguridad', 'Práctica 3.4 · Auditoría de notas'),
     ],
     'Tareas programadas': [
         ('bbdd', 'ud08-plsql/ud08-practicas/#práctica-87--tareas-programadas', 'Práctica 8.7 · Tareas programadas'),
         ('mantenimiento', 'ud03-extraccion-datos/ud03-practicas/#práctica-31--registros-centralizados-y-revisión-diaria-programada', 'Práctica 3.1 · Registros centralizados y revisión diaria programada'),
         ('mantenimiento', 'ud04-backup-actualizaciones/ud04-practicas/#práctica-41--copia-programada-de-postgresql', 'Práctica 4.1 · Copia programada de PostgreSQL'),
         ('mantenimiento', 'ud04-backup-actualizaciones/ud04-practicas/#práctica-42--medio-externo-retención-y-copia-del-clúster-con-velero', 'Práctica 4.2 · Medio externo, retención y copia del clúster con Velero'),
+        ('asgbd', 'tema4-automatizacion/practicas/#práctica-43--tareas-programadas', 'Práctica 4.3 · Tareas programadas'),
     ],
     'Imágenes de contenedor y Kubernetes': [
         ('despliegue', 'ud03-kubernetes/ud03-practicas/#práctica-310--mitienda-en-kubernetes', 'Práctica 3.10 · MiTienda en Kubernetes'),

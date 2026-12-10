@@ -15,6 +15,12 @@ ASIGNATURAS = {
         "resumen": "Diseño lógico y físico, SQL (DDL, consultas, modificación) y aseguramiento de la información.",
         "temas": ["SGBD", "Diseño", "SQL", "Copias y usuarios"],
     },
+    "asgbd": {
+        "nombre": "Administración de sistemas gestores de bases de datos", "codigo": "0377", "curso": "2.º ASIR", "horas": "2 h/semana",
+        "web": GH + "ASGBD/",
+        "resumen": "Instalación y configuración de Oracle, control de acceso, automatización de tareas, monitorización y optimización, y bases de datos distribuidas y replicadas.",
+        "temas": ["Instalación", "Control de acceso", "Automatización", "Rendimiento", "Replicación"],
+    },
     "sad": {
         "nombre": "Seguridad y alta disponibilidad", "codigo": "0378", "curso": "2.º ASIR", "horas": "",
         "web": GH + "Seguridad-y-Alta-Disponibilidad/",
@@ -80,7 +86,7 @@ ASIGNATURAS = {
 CICLOS = [
     {"id": "asir", "sigla": "ASIR", "icono": "🖥️", "color": "#2f6fb2",
      "nombre": "Administración de Sistemas Informáticos en Red", "tipo": "Ciclo de grado superior",
-     "grupos": [("1.º curso", ["gbd"]), ("2.º curso", ["iaw", "sad"]), ("Común a los ciclos de grado superior", ["digitalizacion"])]},
+     "grupos": [("1.º curso", ["gbd"]), ("2.º curso", ["iaw", "asgbd", "sad"]), ("Común a los ciclos de grado superior", ["digitalizacion"])]},
     {"id": "dam", "sigla": "DAM", "icono": "💻", "color": "#8a4fb8",
      "nombre": "Desarrollo de Aplicaciones Multiplataforma", "tipo": "Ciclo de grado superior",
      "grupos": [("1.º curso", ["bbdd"]), ("Común a los ciclos de grado superior", ["digitalizacion"])]},
@@ -107,7 +113,7 @@ CONCEPTOS = [
         ("iaw", "ud03-php-bases-datos/ud03-teoria/#5-obtener-información-ce-ra6e", "UD03 · SQL desde PHP con PDO"),
         ("iaw", "ud03-php-bases-datos/ud03-practicas/", "UD03 · La aplicación de socios: CRUD en MariaDB"), ("bbdd-nube", "ud04-bases-datos/", "UD04 · Bases de datos administradas"),
         ("despliegue", "ud03-kubernetes/ud03-teoria/#62-statefulset", "UD03 · PostgreSQL como StatefulSet"),
-        ("iaw", "ud03-php-bases-datos/ud03-ejemplos/#ejemplo-33--deuda-por-socio-con-join-y-agregados", "UD03 · JOIN y agregados desde PHP")]),
+        ("iaw", "ud03-php-bases-datos/ud03-ejemplos/#ejemplo-33--deuda-por-socio-con-join-y-agregados", "UD03 · JOIN y agregados desde PHP"), ("asgbd", "tema1-instalacion/", "Tema 1 · Instalación del sistema gestor"), ("asgbd", "tema2-configuracion/", "Tema 2 · Configuración del sistema gestor")]),
     ("Programar en el servidor", "El código que se ejecuta junto a los datos: bloques PL/SQL dentro del SGBD y PHP en el servidor web.", [
         ("gbd", "tema5-modificacion/guiones-teoria/#1-programar-dentro-del-servidor", "Tema 5 · Guiones dentro del servidor"),
         ("bbdd", "ud08-plsql/", "UD08 · PL/SQL"),
@@ -115,25 +121,25 @@ CONCEPTOS = [
         ("iaw", "ud02-php/ud02-teoria/#4-estructuras-de-control-ce-ra5d", "UD02 · Estructuras de control y funciones en PHP"),
         ("bbdd", "ud08-plsql/ud08-teoria/#10-procedimientos-almacenados", "UD08 · Procedimientos almacenados"),
         ("iaw", "ud02-php/ud02-ejemplos/#ejemplo-214--una-pequeña-api-que-devuelve-json", "UD02 · Una pequeña API que devuelve JSON"),
-        ("iaw", "ud06-adaptacion-cms/ud06-ejemplos/#ejemplo-67--un-punto-de-la-api-rest-propio", "UD06 · Un punto propio de la API REST")]),
+        ("iaw", "ud06-adaptacion-cms/ud06-ejemplos/#ejemplo-67--un-punto-de-la-api-rest-propio", "UD06 · Un punto propio de la API REST"), ("asgbd", "tema4-automatizacion/teoria/#4-plsql-al-servicio-de-la-administración", "Tema 4 · PL/SQL de administración")]),
     ("Transacciones e integridad de los datos", "Todo o nada: ACID en el SGBD y transacciones desde una aplicación web.", [
         ("gbd", "tema5-modificacion/dml-teoria/#6-transacciones-y-propiedades-acid", "Tema 5 · Transacciones y ACID"),
         ("bbdd", "ud07-dml-transacciones/ud07-teoria/#6-transacciones-y-propiedades-acid", "UD07 · Transacciones y ACID"),
         ("iaw", "ud03-php-bases-datos/ud03-teoria/#6-modificar-información-y-transacciones-ce-ra6e", "UD03 · beginTransaction, commit y rollBack con PDO"),
         ("iaw", "ud03-php-bases-datos/ud03-practicas/#práctica-35--cobro-de-cuotas-con-transacciones", "UD03 · Cobro de cuotas atómico"),
         ("gbd", "tema3-diseno-fisico/teoria/#5-restricciones-de-integridad", "Tema 3 · Restricciones de integridad"),
-        ("bbdd", "ud05-ddl-dcl/ud05-teoria/#5-restricciones-de-integridad", "UD05 · Restricciones de integridad")]),
+        ("bbdd", "ud05-ddl-dcl/ud05-teoria/#5-restricciones-de-integridad", "UD05 · Restricciones de integridad"), ("asgbd", "tema6-disponibilidad/teoria/#4-transacciones-distribuidas", "Tema 6 · Transacciones distribuidas (2PC)")]),
     ("Usuarios y privilegios en la base de datos", "Una cuenta por aplicación y solo los permisos que necesita.", [
         ("gbd", "tema3-diseno-fisico/teoria/#14-usuario-y-esquema", "Tema 3 · Usuario y esquema"),
         ("bbdd", "ud05-ddl-dcl/ud05-teoria/#10-control-de-datos-usuarios-privilegios-y-roles", "UD05 · Usuarios, privilegios y roles"),
         ("iaw", "ud01-servidores-web/ud01-teoria/#7-mariadb-ce-ra1c-ra1f", "UD01 · Un usuario de MariaDB por aplicación"),
-        ("iaw", "ud03-php-bases-datos/ud03-teoria/#92-las-demás-capas", "UD03 · Mínimo privilegio frente a la inyección SQL")]),
+        ("iaw", "ud03-php-bases-datos/ud03-teoria/#92-las-demás-capas", "UD03 · Mínimo privilegio frente a la inyección SQL"), ("asgbd", "tema3-control-acceso/", "Tema 3 · Control de acceso: vistas, roles y perfiles")]),
     ("Índices y rendimiento", "Por qué una consulta tarda y cómo medirlo antes y después de cada cambio.", [
         ("gbd", "tema3-diseno-fisico/teoria/#8-índices", "Tema 3 · Índices"),
         ("bbdd", "ud05-ddl-dcl/ud05-teoria/#8-índices", "UD05 · Índices"),
         ("iaw", "ud03-php-bases-datos/ud03-teoria/#10-funcionamiento-y-rendimiento-ce-ra6g", "UD03 · EXPLAIN, N+1 y pruebas con ab"),
         ("iaw", "ud04-implantacion-cms/ud04-teoria/#8-pruebas-de-funcionamiento-y-rendimiento-ce-ra2g", "UD04 · Cachés y Lighthouse en WordPress"),
-        ("mantenimiento", "ud02-validacion-sistema/ud02-teoria/#61-pruebas-de-rendimiento-con-k6", "UD02 · Pruebas de rendimiento con k6")]),
+        ("mantenimiento", "ud02-validacion-sistema/ud02-teoria/#61-pruebas-de-rendimiento-con-k6", "UD02 · Pruebas de rendimiento con k6"), ("asgbd", "tema5-rendimiento/", "Tema 5 · Monitorización y optimización")]),
     ("Contraseñas: hash y sal", "Las contraseñas nunca se guardan: se guarda un resumen lento con sal.", [
         ("gbd", "tema1-introduccion/teoria/#72-gestión-segura-de-las-contraseñas-hashing-y-sal", "Tema 1 · Hashing y sal"),
         ("sad", "ud03/ud03-teoria/#45-almacenamiento-seguro-de-contraseñas", "UD03 · Almacenamiento seguro de contraseñas"),
@@ -163,7 +169,7 @@ CONCEPTOS = [
         ("iaw", "ud07-ofimatica-web/ud07-practicas/#práctica-71--nextcloud-tras-el-proxy", "UD07 · Nextcloud, Redis y Collabora con Compose"),
         ("despliegue", "ud02-motores-contenedores/ud02-teoria/#6-docker-compose", "UD02 · Docker Compose"),
         ("despliegue", "ud02-motores-contenedores/ud02-teoria/#7-configuración-y-secretos", "UD02 · Configuración y secretos"),
-        ("curso-docker", "ud07-compose/ud07-teoria/", "Curso de Docker · UD07 · Compose desde cero")]),
+        ("curso-docker", "ud07-compose/ud07-teoria/", "Curso de Docker · UD07 · Compose desde cero"), ("asgbd", "guia/entorno/#7-laboratorio-de-varios-nodos-tema-6", "Entorno · Laboratorio de varios nodos Oracle")]),
     ("Actualizaciones y vulnerabilidades", "Actualizar con copia previa, en pruebas y con vuelta atrás.", [
         ("sad", "ud04/ud04-teoria/#6-actualizaciones-origen-del-software-y-gestión-de-vulnerabilidades", "UD04 · Actualizaciones y vulnerabilidades"),
         ("iaw", "ud05-administracion-cms/ud05-teoria/#7-actualizaciones-ce-ra3h", "UD05 · Actualizar WordPress, plugins y temas"),
@@ -179,7 +185,7 @@ CONCEPTOS = [
         ("iaw", "ud07-ofimatica-web/ud07-practicas/#práctica-74--seguridad-del-acceso-y-de-las-comparticiones", "UD07 · Copia de Nextcloud en modo mantenimiento"),
         ("mantenimiento", "ud04-backup-actualizaciones/ud04-teoria/#1-rpo-rto-y-política-de-copias", "UD04 · RPO, RTO, pg_dump y Velero"),
         ("curso-docker", "ud05-datos/ud05-teoria/#6-copias-de-seguridad-de-un-volumen", "Curso de Docker · UD05 · Copia de un volumen"),
-        ("curso-kubernetes", "ud06-almacenamiento/ud06-teoria/#7-copias-de-seguridad", "Curso de Kubernetes · UD06 · mariadb-dump desde el clúster")]),
+        ("curso-kubernetes", "ud06-almacenamiento/ud06-teoria/#7-copias-de-seguridad", "Curso de Kubernetes · UD06 · mariadb-dump desde el clúster"), ("asgbd", "tema4-automatizacion/practicas/#práctica-41--copia-nocturna-de-edugest", "Tema 4 · Copia nocturna con expdp y cron")]),
     ("Almacenamiento de objetos (S3)", "El almacén donde se guardan copias, registros y datos en la nube.", [
         ("bbdd-nube", "ud02-almacenamiento-objetos/", "UD02 · Almacenamiento de objetos"),
         ("mantenimiento", "ud04-backup-actualizaciones/ud04-teoria/#4-el-medio-externo-almacenamiento-de-objetos", "UD04 · Copias en Garage")]),
@@ -212,7 +218,7 @@ CONCEPTOS = [
         ("iaw", "ud07-ofimatica-web/ud07-practicas/#práctica-74--seguridad-del-acceso-y-de-las-comparticiones", "UD07 · Registro de auditoría de Nextcloud"),
         ("despliegue", "ud05-seguridad-monitorizacion/ud05-teoria/#8-observabilidad", "UD05 · Observabilidad"),
         ("mantenimiento", "ud01-monitorizacion-alarmas/ud01-teoria/", "UD01 · Prometheus y Alertmanager"),
-        ("mantenimiento", "ud03-extraccion-datos/ud03-teoria/", "UD03 · Registros con Loki")]),
+        ("mantenimiento", "ud03-extraccion-datos/ud03-teoria/", "UD03 · Registros con Loki"), ("asgbd", "tema5-rendimiento/teoria/#8-alertas-de-rendimiento", "Tema 5 · Alertas de rendimiento")]),
     ("Cortafuegos y segmentación de red", "Del cortafuegos perimetral a las políticas de red entre contenedores.", [
         ("sad", "ud06/", "UD06 · Seguridad perimetral"),
         ("iaw", "ud01-servidores-web/ud01-practicas/#práctica-14--https-y-endurecimiento", "UD01 · ufw y acceso solo desde la red del laboratorio"),
@@ -277,7 +283,7 @@ CONCEPTOS = [
         ("bbdd-nube", "ud04-bases-datos/ud04-teoria/#3-región-y-replicación-ce-ra4a", "UD04 · Región y replicación"),
         ("bbdd-nube", "ud07-analitica-olap/ud07-teoria/#9-replicación-y-copias-ce-ra7f", "UD07 · Replicación y copias"),
         ("despliegue", "ud03-kubernetes/ud03-practicas/#práctica-33--replicasets-deployments-y-autocuración", "UD03 · ReplicaSets y autocuración"),
-        ("digitalizacion", "ud05/05-5-almacenamiento-de-big-data-en-la-nube/#54-diseño-del-almacenamiento-particionado-replicación-y-rendimiento", "UD05 · Particionado y replicación")]),
+        ("digitalizacion", "ud05/05-5-almacenamiento-de-big-data-en-la-nube/#54-diseño-del-almacenamiento-particionado-replicación-y-rendimiento", "UD05 · Particionado y replicación"), ("asgbd", "tema6-disponibilidad/teoria/#6-replicación", "Tema 6 · Replicación maestro-esclavo y en cadena")]),
     ("Balanceo de carga", "Repartir las peticiones entre varios servidores para crecer y no caer.", [
         ("sad", "ud07/ud07-practicas/#práctica-74--balanceo-con-haproxy", "UD07 · Balanceo con HAProxy"),
         ("sad", "ud07/ud07-casos/#caso-7a--inundación-http-contra-el-balanceador", "UD07 · Caso: inundación HTTP contra el balanceador"),
@@ -306,12 +312,12 @@ CONCEPTOS = [
         ("iaw", "ud07-ofimatica-web/ud07-ejemplos/#ejemplo-711--buscar-en-el-registro-de-auditoría", "UD07 · Buscar en el registro de auditoría"),
         ("sad", "ud04/ud04-teoria/#10-registros-logs-y-auditoría", "UD04 · Registros y auditoría"),
         ("despliegue", "ud05-seguridad-monitorizacion/ud05-practicas/#práctica-57--registros-centralizados-con-fluent-bit-y-loki", "UD05 · Registros centralizados con Loki"),
-        ("mantenimiento", "ud03-extraccion-datos/ud03-teoria/#2-centralizar-con-loki-y-alloy", "UD03 · Centralizar con Loki y Alloy")]),
+        ("mantenimiento", "ud03-extraccion-datos/ud03-teoria/#2-centralizar-con-loki-y-alloy", "UD03 · Centralizar con Loki y Alloy"), ("asgbd", "tema1-instalacion/teoria/#5-mensajes-de-error-y-ficheros-de-registro", "Tema 1 · Alert log y trazas"), ("asgbd", "tema3-control-acceso/teoria/#8-garantizar-los-requisitos-de-seguridad", "Tema 3 · Auditoría unificada")]),
     ("Tareas programadas", "Que el sistema haga solo lo que se repite: copias, limpiezas e informes.", [
         ("bbdd", "ud08-plsql/ud08-teoria/#12-eventos-tareas-programadas", "UD08 · Eventos y tareas programadas"),
         ("iaw", "ud05-administracion-cms/ud05-ejemplos/#ejemplo-55--copia-con-systemd-en-lugar-de-cron", "UD05 · Copia con systemd en lugar de cron"),
         ("sad", "ud02/ud02-teoria/#8-herramientas-de-copia-y-automatización", "UD02 · Herramientas de copia y automatización"),
-        ("mantenimiento", "ud04-backup-actualizaciones/ud04-practicas/#práctica-41--copia-programada-de-postgresql", "UD04 · Copia programada de PostgreSQL")]),
+        ("mantenimiento", "ud04-backup-actualizaciones/ud04-practicas/#práctica-41--copia-programada-de-postgresql", "UD04 · Copia programada de PostgreSQL"), ("asgbd", "tema4-automatizacion/teoria/#6-tareas-programadas-con-dbms_scheduler", "Tema 4 · DBMS_SCHEDULER y cron")]),
     ("Imágenes de contenedor y Kubernetes", "Empaquetar una aplicación en una imagen y dejar que un orquestador la mantenga viva.", [
         ("despliegue", "ud02-motores-contenedores/ud02-teoria/#5-construir-imágenes-dockerfile", "UD02 · Construir imágenes: Dockerfile"),
         ("despliegue", "ud03-kubernetes/ud03-teoria/#5-pods", "UD03 · Pods"),
