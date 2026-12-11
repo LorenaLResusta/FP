@@ -96,3 +96,15 @@ section > h2 { margin: 2.5rem 0 1rem; font-size: .8rem; letter-spacing: .1em; te
 
 footer { border-top: 1px solid var(--borde); padding: 1.75rem 1.5rem; text-align: center; color: var(--suave); font-size: .85rem; }
 footer p { margin: .2rem 0; }
+
+/* Camino del ciclo */
+.camino ol { list-style: none; padding: 0; margin: 1rem 0 0; display: flex; flex-wrap: wrap; align-items: stretch; gap: .4rem; }
+.camino li { display: flex; align-items: center; }
+.camino li + li:not(.sep)::before { content: "→"; margin-right: .4rem; color: var(--suave); }
+.camino li.sep { flex-basis: 100%; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--suave); margin-top: .6rem; }
+.camino li.sep + li::before { display: none; }
+.camino a { display: flex; flex-direction: column; padding: .55rem .8rem; border: 1px solid var(--texto); text-decoration: none; font-weight: 700; }
+.camino a:hover { background: var(--tenue); }
+.camino a small { font-weight: 400; font-size: .72rem; color: var(--suave); }
+.camino li.fuera a { border-color: var(--borde); }
+.camino .vienes { margin: .4rem 0 0; }

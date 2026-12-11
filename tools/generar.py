@@ -6,6 +6,7 @@ Las páginas generadas (index.html, <ciclo>.html, conceptos.html) se suben al re
 GitHub Pages las publica sin ningún paso de construcción.
 """
 from html import escape as e
+import json
 from pathlib import Path
 import sys
 
@@ -102,6 +103,30 @@ def inicio():
     return pagina("Inicio", "inicio", cuerpo, "Portal de apuntes de Formación Profesional de Informática por ciclos y asignaturas.")
 
 
+def camino(c):
+    """El camino del ciclo, en orden y con lo que viene después (datos de tools/fp_red.json, que genera red.py)."""
+    red = json.loads((RAIZ / "tools" / "fp_red.json").read_text(encoding="utf-8"))
+    cr = next((x for x in red["ciclos"] if x["id"] == c["id"]), None)
+    if not cr:
+        return ""
+    asig = {a["id"]: a for a in red["asignaturas"]}
+    pasos, fuera = [], False
+    for p in cr["pasos"]:
+        a = asig[p["a"]]
+        if not p["propio"] and not fuera:
+            fuera = True
+            pasos.append(f'<li class="sep">{e(p["grupo"])}</li>')
+        pasos.append(f'<li class="{"fuera" if not p["propio"] else ""}"><a href="{a["url"]}"><small>{e(p["grupo"] if p["propio"] else a["curso"])}</small>{e(a["corto"])}</a></li>')
+    antes = ""
+    if cr.get("antes"):
+        antes = '<p class="vienes">Vienes de ' + ", ".join(f'<a href="{x["url"].rsplit("/", 1)[1]}">{e(x["sigla"])}</a>' for x in cr["antes"]) + "</p>"
+    return f"""  <section class="camino">
+    <h2>El camino del ciclo</h2>
+    <p>De la primera asignatura a la especialización. En los apuntes de cada una tienes esta misma barra arriba, con la asignatura anterior y la siguiente.</p>
+    {antes}<ol>{''.join(pasos)}</ol>
+  </section>"""
+
+
 def ciclo(c):
     grupos = []
     for titulo, claves in c["grupos"]:
@@ -112,13 +137,14 @@ def ciclo(c):
     </div>
   </section>""")
     relacionados = [con for con in CONCEPTOS if any(k in {x for _, ks in c["grupos"] for x in ks} for k, _, _ in con[2])]
-    lista = "".join(f'<li><a href="conceptos.html#{slug(t)}">{e(t)}</a></li>' for t, _, _ in relacionados)
+    lista = "".join(f'<li><a href="mapa.html#{ident(t)}">{e(t)}</a></li>' for t, _, _ in relacionados)
     cuerpo = f"""<header class="portada">
   <p class="migas"><a href="index.html">Inicio</a> › {e(c['sigla'])}</p>
   <h1>{e(c['sigla'])}</h1>
   <p>{e(c['nombre'])} · {e(c['tipo'])}</p>
 </header>
 <main>
+{camino(c)}
 {chr(10).join(grupos)}
   <section class="aviso">
     <h2>Conceptos compartidos con otras asignaturas</h2>
@@ -126,6 +152,14 @@ def ciclo(c):
   </section>
 </main>"""
     return pagina(c["sigla"], c["id"], cuerpo, f"Asignaturas de {c['nombre']}.")
+
+
+def ident(t):
+    """Ficha del concepto en el mapa (mismo identificador que mapa.html y red.py)."""
+    import re
+    import unicodedata
+    t = "".join(ch for ch in unicodedata.normalize("NFD", t) if not unicodedata.combining(ch)).lower()
+    return "c-" + re.sub(r"[^a-z0-9]+", "-", t).strip("-")
 
 
 def slug(t):

@@ -244,3 +244,25 @@ PRACTICAS = {
         ('despliegue', 'ud03-kubernetes/ud03-practicas/#práctica-35--configuración-secretos-sondas-y-recursos', 'Práctica 3.5 · Configuración, secretos, sondas y recursos'),
     ],
 }
+
+# Cursos de apoyo «Docker desde cero» y «Kubernetes desde cero»
+for _c, _ps in {
+    'Docker Compose': [('curso-docker', 'ud07-compose/ud07-practicas/', 'Prácticas 7 · WordPress y la aplicación de socios con Compose')],
+    'Copias de seguridad y recuperación': [('curso-docker', 'ud05-datos/ud05-practicas/', 'Prácticas 5 · Volúmenes, copias y restauración'),
+                                           ('curso-kubernetes', 'ud06-almacenamiento/ud06-practicas/#ejercicio-63--copia-y-restauración', 'Ejercicio 6.3 · Copia y restauración en el clúster')],
+    'Volúmenes, bloques y ficheros': [('curso-docker', 'ud05-datos/ud05-practicas/', 'Prácticas 5 · Volúmenes y montajes'),
+                                      ('curso-kubernetes', 'ud06-almacenamiento/ud06-practicas/#ejercicio-61--que-el-contador-no-se-pierda', 'Ejercicio 6.1 · Un PVC para la base de datos')],
+    'Fortificación y control de acceso': [('curso-docker', 'ud08-buenas-practicas/ud08-practicas/#ejercicio-81--endurecer-la-web-de-la-foguera', 'Ejercicio 8.1 · Endurecer la web de la foguera'),
+                                          ('curso-kubernetes', 'ud09-helm-buenas-practicas/ud09-practicas/#ejercicio-93--endurecer-la-foguera', 'Ejercicio 9.3 · Endurecer la foguera con securityContext')],
+    'Cortafuegos y segmentación de red': [('curso-kubernetes', 'ud09-helm-buenas-practicas/ud09-practicas/#ejercicio-94--solo-la-web-llega-a-la-base-de-datos', 'Ejercicio 9.4 · NetworkPolicy para la base de datos')],
+    'Servidores web, HTTPS y proxy inverso': [('curso-kubernetes', 'ud07-ingress/ud07-practicas/#ejercicio-73--https', 'Ejercicio 7.3 · Ingress con HTTPS')],
+    'Actualizaciones y vulnerabilidades': [('curso-docker', 'ud08-buenas-practicas/ud08-practicas/#ejercicio-84--análisis-de-vulnerabilidades', 'Ejercicio 8.4 · Análisis de vulnerabilidades'),
+                                           ('curso-kubernetes', 'ud03-deployments/ud03-practicas/#ejercicio-33--una-versión-que-no-funciona', 'Ejercicio 3.3 · Volver atrás una versión que falla')],
+    'Imágenes de contenedor y Kubernetes': [('curso-docker', 'ud04-dockerfile/ud04-practicas/', 'Prácticas 4 · Tu primera imagen con Dockerfile'),
+                                            ('curso-kubernetes', 'ud03-deployments/ud03-practicas/#ejercicio-31--la-web-de-la-foguera-con-tres-réplicas', 'Ejercicio 3.1 · La web con tres réplicas')],
+    'Secretos y configuración': [('curso-docker', 'ud08-buenas-practicas/ud08-practicas/#ejercicio-82--contraseñas-como-secretos', 'Ejercicio 8.2 · Contraseñas como secretos'),
+                                 ('curso-kubernetes', 'ud05-configuracion/ud05-practicas/#ejercicio-51--la-aplicación-de-socios-en-su-espacio-de-nombres', 'Ejercicio 5.1 · ConfigMap y Secret para la aplicación')],
+    'Monitorización, detección y respuesta': [('curso-kubernetes', 'ud08-salud-recursos/ud08-practicas/#ejercicio-81--sondas-para-la-foguera', 'Ejercicio 8.1 · Sondas para la foguera')],
+    'Tareas programadas': [('curso-kubernetes', 'ud08-salud-recursos/ud08-practicas/#ejercicio-84--copia-nocturna', 'Ejercicio 8.4 · Copia nocturna con un CronJob')],
+}.items():
+    PRACTICAS.setdefault(_c, []).extend(_ps)
