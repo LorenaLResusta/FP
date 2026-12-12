@@ -57,6 +57,8 @@ PRACTICAS = {
         ('iaw', 'ud03-php-bases-datos/ud03-practicas/#práctica-34--inyección-sql-ataque-y-defensa', 'Práctica 3.4 · Inyección SQL: ataque y defensa'),
         ('sad', 'ud06/ud06-practicas/#práctica-66--proxy-inverso-con-nginx-tls-y-waf', 'Práctica 6.6 · Proxy inverso con Nginx, TLS y WAF'),
         ('mantenimiento', 'ud02-validacion-sistema/ud02-practicas/#práctica-25--prueba-de-seguridad-con-owasp-zap', 'Práctica 2.5 · Prueba de seguridad con OWASP ZAP'),
+        ('integracion', 'ud02-validacion/ud02-practicas/#práctica-24--análisis-de-seguridad-con-semgrep-y-codeql', 'Práctica 2.4 · Análisis de seguridad con Semgrep y CodeQL'),
+        ('integracion', 'ud02-validacion/ud02-practicas/#práctica-25--reto-el-módulo-de-búsqueda', 'Práctica 2.5 · Reto: el módulo de búsqueda'),
     ],
     'Servidores web, HTTPS y proxy inverso': [
         ('iaw', 'ud01-servidores-web/ud01-practicas/#práctica-11--apache-y-hosts-virtuales', 'Práctica 1.1 · Apache y hosts virtuales'),
@@ -82,6 +84,8 @@ PRACTICAS = {
         ('despliegue', 'ud05-seguridad-monitorizacion/ud05-practicas/#práctica-52--análisis-de-vulnerabilidades-y-sbom-con-trivy', 'Práctica 5.2 · Análisis de vulnerabilidades y SBOM con Trivy'),
         ('mantenimiento', 'ud04-backup-actualizaciones/ud04-practicas/#práctica-44--vulnerabilidades-y-versiones-nuevas', 'Práctica 4.4 · Vulnerabilidades y versiones nuevas'),
         ('mantenimiento', 'ud04-backup-actualizaciones/ud04-practicas/#práctica-45--actualización-en-producción-sin-pérdida-de-datos', 'Práctica 4.5 · Actualización en producción sin pérdida de datos'),
+        ('devops', 'ud04-repositorios/ud04-practicas/#práctica-45--seguridad-del-código-y-de-las-dependencias', 'Práctica 4.5 · Seguridad del código y de las dependencias'),
+        ('integracion', 'ud02-validacion/ud02-practicas/#práctica-23--versiones-de-las-librerías-bajo-control', 'Práctica 2.3 · Versiones de las librerías bajo control'),
     ],
     'Copias de seguridad y recuperación': [
         ('gbd', 'tema6-aseguramiento/practicas/#práctica-61--copia-lógica-de-edugest-y-restauración', 'Práctica 6.1 · Copia lógica de EduGest y restauración'),
@@ -92,6 +96,7 @@ PRACTICAS = {
         ('mantenimiento', 'ud04-backup-actualizaciones/ud04-practicas/#práctica-42--medio-externo-retención-y-copia-del-clúster-con-velero', 'Práctica 4.2 · Medio externo, retención y copia del clúster con Velero'),
         ('mantenimiento', 'ud04-backup-actualizaciones/ud04-practicas/#práctica-43--prueba-de-restauración-en-el-clúster-pruebas', 'Práctica 4.3 · Prueba de restauración en el clúster «pruebas»'),
         ('asgbd', 'tema4-automatizacion/practicas/#práctica-41--copia-nocturna-de-edugest', 'Práctica 4.1 · Copia nocturna de EduGest'),
+        ('integracion', 'ud01-repositorios/ud01-practicas/#práctica-15--copia-programada-y-restauración-comprobada', 'Práctica 1.5 · Copia programada y restauración comprobada'),
     ],
     'Almacenamiento de objetos (S3)': [
         ('mantenimiento', 'ud04-backup-actualizaciones/ud04-practicas/#práctica-42--medio-externo-retención-y-copia-del-clúster-con-velero', 'Práctica 4.2 · Medio externo, retención y copia del clúster con Velero'),
@@ -116,6 +121,9 @@ PRACTICAS = {
         ('sad', 'ud04/ud04-practicas/#práctica-45--cifrado-de-datos-con-luks', 'Práctica 4.5 · Cifrado de datos con LUKS'),
         ('sad', 'ud05/ud05-practicas/#práctica-52--vlan-y-acl-entre-segmentos', 'Práctica 5.2 · VLAN y ACL entre segmentos'),
         ('despliegue', 'ud05-seguridad-monitorizacion/ud05-practicas/#práctica-53--rbac-usuarios-y-cuentas-de-servicio', 'Práctica 5.3 · RBAC: usuarios y cuentas de servicio'),
+        ('devops', 'ud04-repositorios/ud04-practicas/#práctica-41--organización-equipos-y-perfiles', 'Práctica 4.1 · Organización, equipos y perfiles'),
+        ('devops', 'ud04-repositorios/ud04-practicas/#práctica-42--proteger-la-rama-principal', 'Práctica 4.2 · Proteger la rama principal'),
+        ('integracion', 'ud01-repositorios/ud01-practicas/#práctica-13--accesos-a-la-medida-de-cada-integración', 'Práctica 1.3 · Accesos a la medida de cada integración'),
     ],
     'Monitorización, detección y respuesta': [
         ('sad', 'ud04/ud04-practicas/#práctica-49--monitorización-centralizada-con-wazuh', 'Práctica 4.9 · Monitorización centralizada con Wazuh'),
@@ -125,6 +133,9 @@ PRACTICAS = {
         ('mantenimiento', 'ud01-monitorizacion-alarmas/ud01-practicas/#práctica-11--conectar-bicialacant-con-prometheus', 'Práctica 1.1 · Conectar BiciAlacant con Prometheus'),
         ('mantenimiento', 'ud01-monitorizacion-alarmas/ud01-practicas/#práctica-14--alarmas-categorizadas-con-alertmanager', 'Práctica 1.4 · Alarmas categorizadas con Alertmanager'),
         ('asgbd', 'tema5-rendimiento/practicas/#práctica-51--panel-de-monitorización', 'Práctica 5.1 · Panel de monitorización'),
+        ('devops', 'ud06-automatizacion/ud06-practicas/#práctica-64--métricas-paneles-e-informe-de-capacidad', 'Práctica 6.4 · Métricas, paneles e informe de capacidad'),
+        ('devops', 'ud06-automatizacion/ud06-practicas/#práctica-65--acciones-automáticas-ante-errores', 'Práctica 6.5 · Acciones automáticas ante errores'),
+        ('integracion', 'ud06-comunicacion/ud06-practicas/#práctica-63--notificaciones-de-la-ci-las-tareas-y-las-alertas', 'Práctica 6.3 · Notificaciones de la CI, las tareas y las alertas'),
     ],
     'Cortafuegos y segmentación de red': [
         ('sad', 'ud04/ud04-practicas/#práctica-44--cortafuegos-local-y-verificación-con-nmap', 'Práctica 4.4 · Cortafuegos local y verificación con Nmap'),
@@ -150,6 +161,9 @@ PRACTICAS = {
         ('bbdd-nube', 'ud02-almacenamiento-objetos/ud02-practicas/#práctica-23--carteles-públicos-por-https-con-cloudfront', 'Práctica 2.3 · Carteles públicos por HTTPS con CloudFront'),
         ('bbdd-nube', 'ud05-transferencia-sincronizacion/ud05-practicas/#práctica-52--sincronización-desatendida-con-rclone', 'Práctica 5.2 · Sincronización desatendida con rclone'),
         ('bbdd-nube', 'ud06-nube-hibrida/ud06-practicas/#práctica-63--replicación-lógica-de-la-nube-a-la-oficina', 'Práctica 6.3 · Replicación lógica de la nube a la oficina'),
+        ('devops', 'ud02-infraestructura/ud02-practicas/#práctica-22--recorrido-por-una-nube-pública-y-su-calculadora-de-precios', 'Práctica 2.2 · Recorrido por una nube pública y su calculadora de precios'),
+        ('devops', 'ud03-modelos-nube/ud03-practicas/#práctica-31--la-misma-base-de-datos-en-iaas-y-en-paas', 'Práctica 3.1 · La misma base de datos en IaaS y en PaaS'),
+        ('devops', 'ud03-modelos-nube/ud03-practicas/#práctica-34--gobernanza-de-un-entorno-híbrido', 'Práctica 3.4 · Gobernanza de un entorno híbrido'),
     ],
     'Ciberseguridad: amenazas y protección': [
         ('digitalizacion', 'ud06/08-ejercicios/', 'Ejercicios'),
@@ -232,6 +246,8 @@ PRACTICAS = {
         ('mantenimiento', 'ud04-backup-actualizaciones/ud04-practicas/#práctica-41--copia-programada-de-postgresql', 'Práctica 4.1 · Copia programada de PostgreSQL'),
         ('mantenimiento', 'ud04-backup-actualizaciones/ud04-practicas/#práctica-42--medio-externo-retención-y-copia-del-clúster-con-velero', 'Práctica 4.2 · Medio externo, retención y copia del clúster con Velero'),
         ('asgbd', 'tema4-automatizacion/practicas/#práctica-43--tareas-programadas', 'Práctica 4.3 · Tareas programadas'),
+        ('integracion', 'ud01-repositorios/ud01-practicas/#práctica-15--copia-programada-y-restauración-comprobada', 'Práctica 1.5 · Copia programada y restauración comprobada'),
+        ('devops', 'ud06-automatizacion/ud06-practicas/#práctica-62--servidores-docker-con-roles-y-un-flujo-de-mantenimiento', 'Práctica 6.2 · Servidores Docker con roles y un flujo de mantenimiento'),
     ],
     'Imágenes de contenedor y Kubernetes': [
         ('despliegue', 'ud03-kubernetes/ud03-practicas/#práctica-310--mitienda-en-kubernetes', 'Práctica 3.10 · MiTienda en Kubernetes'),
@@ -239,9 +255,49 @@ PRACTICAS = {
         ('despliegue', 'ud05-seguridad-monitorizacion/ud05-practicas/#práctica-54--pod-security-standards-cuotas-y-límites', 'Práctica 5.4 · Pod Security Standards, cuotas y límites'),
         ('mantenimiento', 'ud03-extraccion-datos/ud03-practicas/#práctica-33--fallos-y-reinicios-de-la-aplicación', 'Práctica 3.3 · Fallos y reinicios de la aplicación'),
         ('mantenimiento', 'ud04-backup-actualizaciones/ud04-practicas/#práctica-45--actualización-en-producción-sin-pérdida-de-datos', 'Práctica 4.5 · Actualización en producción sin pérdida de datos'),
+        ('devops', 'ud01-metodologias/ud01-practicas/#práctica-13--del-commit-al-contenedor', 'Práctica 1.3 · Del commit al contenedor'),
+        ('integracion', 'ud04-artefactos/ud04-practicas/#práctica-41--imágenes-versionadas-desde-git', 'Práctica 4.1 · Imágenes versionadas desde Git'),
+        ('integracion', 'ud04-artefactos/ud04-practicas/#práctica-42--sbom-firma-y-procedencia', 'Práctica 4.2 · SBOM, firma y procedencia'),
     ],
     'Secretos y configuración': [
         ('despliegue', 'ud03-kubernetes/ud03-practicas/#práctica-35--configuración-secretos-sondas-y-recursos', 'Práctica 3.5 · Configuración, secretos, sondas y recursos'),
+        ('devops', 'ud05-entornos-codigo/ud05-practicas/#práctica-52--estado-compartido-y-cifrado', 'Práctica 5.2 · Estado compartido y cifrado'),
+        ('integracion', 'ud04-artefactos/ud04-practicas/#práctica-45--parámetros-reutilizables-y-únicos', 'Práctica 4.5 · Parámetros reutilizables y únicos'),
+    ],
+    'Metodologías ágiles y DevOps': [
+        ('devops', 'ud01-metodologias/ud01-practicas/#práctica-11--cascada-frente-a-scrum-el-mismo-encargo-dos-veces', 'Práctica 1.1 · Cascada frente a Scrum: el mismo encargo dos veces'),
+        ('devops', 'ud01-metodologias/ud01-practicas/#práctica-12--un-tablero-ágil-en-github-projects', 'Práctica 1.2 · Un tablero ágil en GitHub Projects'),
+        ('integracion', 'ud06-comunicacion/ud06-practicas/#práctica-61--el-canal-y-el-tablero-del-equipo', 'Práctica 6.1 · El canal y el tablero del equipo'),
+        ('integracion', 'ud06-comunicacion/ud06-practicas/#práctica-65--métricas-dora-del-equipo', 'Práctica 6.5 · Métricas DORA del equipo'),
+    ],
+    'Control de versiones con Git': [
+        ('integracion', 'ud01-repositorios/ud01-practicas/#práctica-11--ramas-fusiones-y-conflictos', 'Práctica 1.1 · Ramas, fusiones y conflictos'),
+        ('integracion', 'ud01-repositorios/ud01-practicas/#práctica-12--versiones-con-etiquetas-y-semver', 'Práctica 1.2 · Versiones con etiquetas y SemVer'),
+        ('integracion', 'ud05-rama-estable/ud05-practicas/#práctica-52--conflictos-en-equipo', 'Práctica 5.2 · Conflictos en equipo'),
+        ('integracion', 'ud06-comunicacion/ud06-practicas/#práctica-64--de-un-error-a-su-commit', 'Práctica 6.4 · De un error a su commit'),
+        ('devops', 'ud04-repositorios/ud04-practicas/#práctica-42--proteger-la-rama-principal', 'Práctica 4.2 · Proteger la rama principal'),
+    ],
+    'Pruebas y calidad del software': [
+        ('integracion', 'ud02-validacion/ud02-practicas/#práctica-21--pruebas-unitarias-y-cobertura', 'Práctica 2.1 · Pruebas unitarias y cobertura'),
+        ('integracion', 'ud02-validacion/ud02-practicas/#práctica-22--sintaxis-y-semántica-automáticas', 'Práctica 2.2 · Sintaxis y semántica automáticas'),
+        ('integracion', 'ud03-pipelines/ud03-practicas/#práctica-32--pruebas-de-integración-con-servicios-reales', 'Práctica 3.2 · Pruebas de integración con servicios reales'),
+        ('devops', 'ud04-repositorios/ud04-practicas/#práctica-43--validar-antes-del-commit-con-pre-commit', 'Práctica 4.3 · Validar antes del commit con pre-commit'),
+        ('mantenimiento', 'ud02-validacion-sistema/ud02-practicas/#práctica-25--prueba-de-seguridad-con-owasp-zap', 'Práctica 2.5 · Prueba de seguridad con OWASP ZAP'),
+    ],
+    'Integración y entrega continuas (CI/CD)': [
+        ('devops', 'ud04-repositorios/ud04-practicas/#práctica-44--comprobaciones-obligatorias-en-la-ci', 'Práctica 4.4 · Comprobaciones obligatorias en la CI'),
+        ('devops', 'ud05-entornos-codigo/ud05-practicas/#práctica-54--un-flujo-de-trabajo-que-crea-los-entornos', 'Práctica 5.4 · Un flujo de trabajo que crea los entornos'),
+        ('integracion', 'ud03-pipelines/ud03-practicas/#práctica-31--anatomía-de-un-flujo', 'Práctica 3.1 · Anatomía de un flujo'),
+        ('integracion', 'ud03-pipelines/ud03-practicas/#práctica-33--un-pipeline-rápido', 'Práctica 3.3 · Un pipeline rápido'),
+        ('integracion', 'ud03-pipelines/ud03-practicas/#práctica-36--reto-cinco-pipelines-rotos', 'Práctica 3.6 · Reto: cinco pipelines rotos'),
+        ('integracion', 'ud05-rama-estable/ud05-practicas/#práctica-51--commits-convencionales-y-cola-de-fusión', 'Práctica 5.1 · Commits convencionales y cola de fusión'),
+    ],
+    'Infraestructura como código': [
+        ('devops', 'ud05-entornos-codigo/ud05-practicas/#práctica-51--primeros-pasos-con-opentofu', 'Práctica 5.1 · Primeros pasos con OpenTofu'),
+        ('devops', 'ud05-entornos-codigo/ud05-practicas/#práctica-53--revisión-y-producción-con-un-módulo-y-dos-ficheros-de-parámetros', 'Práctica 5.3 · Revisión y producción con un módulo y dos ficheros de parámetros'),
+        ('devops', 'ud06-automatizacion/ud06-practicas/#práctica-61--ansible-desde-cero', 'Práctica 6.1 · Ansible desde cero'),
+        ('integracion', 'ud04-artefactos/ud04-practicas/#práctica-44--ciclo-de-vida-de-la-infraestructura', 'Práctica 4.4 · Ciclo de vida de la infraestructura'),
+        ('bbdd-nube', 'ud04-bases-datos/ud04-practicas/#práctica-41--rds-postgresql-con-opentofu', 'Práctica 4.1 · RDS PostgreSQL con OpenTofu'),
     ],
 }
 
