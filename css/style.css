@@ -1,10 +1,14 @@
-/* Apuntes de FP de Informática · blanco y negro, limpio y sobrio */
+/* Apuntes de FP de Informática · limpio y con color: el mismo tema que las webs de apuntes */
 :root {
-  --fondo: #fff; --texto: #111; --suave: #5f5f5f; --borde: #e2e2e2; --tenue: #f5f5f5;
+  --fondo: #fff; --texto: #1f2328; --suave: #5b6370; --borde: #e6e8ec; --tenue: #f6f7f9;
+  --fp-a: #2563eb; --fp-n1: #16a34a; --fp-n2: #2563eb; --fp-n3: #9333ea;
+  --fp-dam: #db2777; --fp-daw: #ea580c; --fp-asir: #0891b2; --fp-esp: #7c3aed; --fp-mas: #0f766e;
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --fondo: #0f0f0f; --texto: #eeeeee; --suave: #a3a3a3; --borde: #2a2a2a; --tenue: #181818; }
+  :root { --fondo: #111318; --texto: #e6e8eb; --suave: #a3aab5; --borde: #2a2e36; --tenue: #191c22;
+    --fp-a: #60a5fa; --fp-n1: #4ade80; --fp-n2: #60a5fa; --fp-n3: #c084fc;
+    --fp-dam: #f472b6; --fp-daw: #fb923c; --fp-asir: #22d3ee; --fp-esp: #a78bfa; --fp-mas: #2dd4bf; }
 }
 * { box-sizing: border-box; }
 body { margin: 0; font: 16px/1.6 "Helvetica Neue", Helvetica, Arial, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -108,3 +112,61 @@ footer p { margin: .2rem 0; }
 .camino a small { font-weight: 400; font-size: .72rem; color: var(--suave); }
 .camino li.fuera a { border-color: var(--borde); }
 .camino .vienes { margin: .4rem 0 0; }
+
+/* ---- Color: ciclos, tarjetas y franja común (igual que la barra superior de las webs de apuntes) ---- */
+.menu { border-bottom: 1px solid var(--borde); }
+.menu::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px;
+  background: linear-gradient(90deg, var(--fp-dam) 0 25%, var(--fp-daw) 25% 50%, var(--fp-asir) 50% 75%, var(--fp-esp) 75%); }
+.menu .marca::before { content: ""; display: inline-block; width: .75rem; height: .75rem; margin-right: .5rem; border-radius: 3px; vertical-align: -.05rem;
+  background: conic-gradient(var(--fp-dam) 0 25%, var(--fp-daw) 0 50%, var(--fp-asir) 0 75%, var(--fp-esp) 0); }
+.menu .enlaces a[href="asir.html"] { --c: var(--fp-asir); } .menu .enlaces a[href="dam.html"] { --c: var(--fp-dam); }
+.menu .enlaces a[href="daw.html"] { --c: var(--fp-daw); } .menu .enlaces a[href="especializacion.html"] { --c: var(--fp-esp); }
+.menu .enlaces a[href="master.html"] { --c: var(--fp-mas); }
+.menu .enlaces a { color: var(--c, var(--suave)); } .menu .enlaces a:hover { color: var(--c, var(--texto)); }
+.menu .enlaces a[aria-current] { border-bottom: 2px solid var(--c, var(--fp-a)); color: var(--c, var(--texto)); }
+.portada h1 { background: linear-gradient(90deg, var(--fp-dam), var(--fp-daw), var(--fp-asir), var(--fp-esp)); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .1em; }
+a { text-decoration-color: color-mix(in srgb, var(--fp-a) 45%, transparent); }
+main a:not(.boton):not(.ciclo) { color: var(--fp-a); }
+.rejilla { border: 0; gap: 1rem; }
+.ciclo { --c: var(--fp-a); border: 1px solid var(--borde); border-top: 6px solid var(--c); border-radius: 12px; background: var(--fondo); }
+.ciclo:nth-child(1) { --c: var(--fp-asir); } .ciclo:nth-child(2) { --c: var(--fp-dam); } .ciclo:nth-child(3) { --c: var(--fp-daw); }
+.ciclo:nth-child(4) { --c: var(--fp-esp); } .ciclo:nth-child(5) { --c: var(--fp-mas); }
+.ciclo h2 { color: var(--c); }
+.ciclo:hover { background: color-mix(in srgb, var(--c) 10%, var(--fondo)); color: var(--texto); border-color: var(--c); }
+.ciclo:hover h2 { color: var(--c); }
+section > h2 { border-bottom: 0; background: linear-gradient(90deg, var(--fp-dam), var(--fp-daw), var(--fp-asir), var(--fp-esp)) bottom left / 100% 3px no-repeat; }
+.asignatura { border-radius: 12px; border-top: 4px solid var(--fp-a); }
+.asignatura:hover { border-color: var(--fp-a); }
+.boton { background: var(--fp-a); border-color: var(--fp-a); border-radius: 8px; color: #fff !important; }
+.boton:hover { background: var(--fondo); color: var(--fp-a) !important; }
+.etiquetas li { border-radius: 999px; background: var(--tenue); }
+.aviso { border-left: 6px solid var(--fp-n3); border-radius: 0 12px 12px 0; background: color-mix(in srgb, var(--fp-n3) 7%, var(--fondo)); }
+.recorrido a, .pn a, .camino a { border-radius: 10px; }
+.recorrido a:hover, .pn a:hover, .camino a:hover { border-color: var(--fp-a); background: color-mix(in srgb, var(--fp-a) 7%, var(--fondo)); }
+.recorrido a::before { border-color: var(--fp-a); color: var(--fp-a); }
+.recorrido a:hover::before { background: var(--fp-a); color: #fff; }
+.pn { border-top: 0; background: linear-gradient(90deg, var(--fp-dam), var(--fp-daw), var(--fp-asir), var(--fp-esp)) top left / 100% 3px no-repeat; }
+.pn span { color: var(--fp-a); }
+
+/* ---- «¿Sabías que…?» y «Caso real»: las mismas cajas que en las webs de apuntes ---- */
+.curios-intro { color: var(--suave); margin: 0 0 1rem; }
+.fpc-par { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+.fpc { --fpc: #d97706; --fpc-bg: #fffbeb; --fpc-t: #92400e; margin: 0; padding: 1rem 1.15rem; border: 1px solid color-mix(in srgb, var(--fpc) 35%, transparent);
+  border-left: 6px solid var(--fpc); border-radius: 12px; background: var(--fpc-bg); line-height: 1.55; display: flex; flex-direction: column; }
+.fpc-caso { --fpc: #4f46e5; --fpc-bg: #eef2ff; --fpc-t: #3730a3; }
+@media (prefers-color-scheme: dark) { .fpc { --fpc: #fbbf24; --fpc-bg: #2a210d; --fpc-t: #fcd34d; } .fpc-caso { --fpc: #818cf8; --fpc-bg: #1b1d3a; --fpc-t: #c7d2fe; } .fpc-et { color: #111 !important; } }
+.fpc-et { align-self: flex-start; display: inline-flex; align-items: center; gap: .4rem; margin: 0 0 .4rem; padding: .12rem .6rem; border-radius: 999px; background: var(--fpc);
+  color: #fff; font-size: .7rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+.fpc-et span { font-size: .95rem; letter-spacing: 0; }
+.fpc h3 { margin: .1rem 0 .4rem; font-size: 1.1rem; color: var(--fpc-t); }
+.fpc p { margin: 0; }
+main .fpc a { color: var(--fpc-t); }
+.fpc-f { margin-top: .6rem !important; font-size: .8rem; opacity: .85; }
+.fpc-a { margin-top: auto !important; padding-top: .6rem; font-weight: 600; font-size: .9rem; }
+.boton-sec { cursor: pointer; font: inherit; font-weight: 600; }
+/* En las páginas de cada ciclo, el título va con el color del ciclo */
+body:has(.menu a[href="asir.html"][aria-current]) .portada h1 { background: none; color: var(--fp-asir); }
+body:has(.menu a[href="dam.html"][aria-current]) .portada h1 { background: none; color: var(--fp-dam); }
+body:has(.menu a[href="daw.html"][aria-current]) .portada h1 { background: none; color: var(--fp-daw); }
+body:has(.menu a[href="especializacion.html"][aria-current]) .portada h1 { background: none; color: var(--fp-esp); }
+body:has(.menu a[href="master.html"][aria-current]) .portada h1 { background: none; color: var(--fp-mas); }
