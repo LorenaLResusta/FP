@@ -4,33 +4,80 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mapa de conocimientos · Apuntes de FP de Informática</title>
-<meta name="claude:search" content="Portal de apuntes de FP de informática para navegar entre asignaturas y conceptos comunes. Tiene un menú lateral fijo, un buscador, migas de pan, una matriz de conceptos por asignatura y fichas de cada concepto, asignatura e itinerario con su recorrido de lo básico a lo avanzado. Diseño en blanco y negro, como un plano de líneas de transporte o un atlas de estudio.">
+<meta name="claude:search" content="Portal de apuntes de FP de informática para navegar entre asignaturas y conceptos comunes. Tiene una barra superior con los ciclos, los conceptos y los itinerarios, un buscador, una barra lateral con el índice de cada asignatura, migas de pan, una matriz de conceptos por asignatura y fichas de cada concepto, asignatura e itinerario con su recorrido de lo básico a lo avanzado. Diseño en blanco y negro, como un plano de líneas de transporte o un atlas de estudio.">
 <style>
 /* VOICE everyday learning: a calm, elegant study atlas for students
    IDEA a transit line diagram: each concept is a line that stops at the subjects where it is taught, from Base to Amplía
    PICTURE on each concept, its line drawn large with stations by level; on the home page, the concept × subject wall chart
    COLOUR black and white only (Lorena's choice); levels as greys: base mid grey, refuerza dark grey, amplía black, inverted at night
    TYPE Helvetica Neue / system sans, 800 tight titles, 16px text
-   LAYOUT fixed sidebar (search, subjects by level, concepts A–Z, itineraries) + main with breadcrumbs, view and prev/next; phone: top bar + drawer */
+   LAYOUT two-tier top bar (brand + search; menus: cycles with their subjects, concepts, itineraries, portal) + left sidebar with the current subject's own navigation (units, sections, concepts) + main with breadcrumbs, view and prev/next; phone: menus in a drawer, sidebar folds above the content */
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#eceae6);--mute:light-dark(#5b5b5b,#a5a39e);--line:light-dark(#e2e2e2,#2c2c2c);--soft:light-dark(#f5f5f3,#171717);--l1:light-dark(#8a8a8a,#8f8f8f);--l2:light-dark(#3d3d3d,#cfcfcf);--l3:light-dark(#000,#fff);--l0:light-dark(#8a8a8a,#8f8f8f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
+html{scroll-padding-top:calc(var(--hh,108px) + 16px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Helvetica Neue",Helvetica,Arial,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 button{font:inherit;color:inherit}
-.app{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:100vh}
-.side{position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid var(--line);padding:22px 20px 28px;background:var(--bg);overscroll-behavior:contain}
-.brand{display:block;text-decoration:none;font-weight:800;font-size:19px;letter-spacing:-.01em;line-height:1.15}
+.hdr{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar1{display:flex;align-items:center;gap:16px 24px;padding:10px max(3vw,16px);flex-wrap:wrap}
+.brand{display:block;text-decoration:none;font-weight:800;font-size:19px;letter-spacing:-.01em;line-height:1.15;margin-right:auto}
 .brand small{display:block;font-weight:400;font-size:14px;color:var(--mute);letter-spacing:0;margin-top:2px}
-.srch{position:relative;margin:18px 0 6px}
-.srch svg{position:absolute;left:12px;top:15px;width:18px;height:18px;stroke:var(--mute);fill:none;stroke-width:2;pointer-events:none}
-#q{width:100%;font:inherit;font-size:16px;padding:10px 44px 10px 38px;border:1.5px solid var(--ink);border-radius:0;background:var(--bg);color:var(--ink);min-height:46px}
+.bar2{border-top:1px solid var(--line);padding:0 max(3vw,16px)}
+.tnav{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;margin:0 -12px}
+.tnav>a,.tnav summary{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;text-decoration:none;font-size:15px;font-weight:600;cursor:pointer;list-style:none;white-space:nowrap;border-bottom:3px solid transparent}
+.tnav summary::-webkit-details-marker{display:none}
+.tnav summary::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);margin-left:2px}
+.tnav details[open] summary::after{transform:translateY(1px) rotate(-135deg)}
+.tnav>a:hover,.tnav summary:hover,.tnav details[open] summary{background:var(--soft)}
+.tnav .on,.tnav>a[aria-current=page]{border-bottom-color:var(--ink)}
+.tnav .sp{margin-left:auto}
+.tnav details{position:relative}
+.bar2{position:relative}
+.tnav details.w{position:static}
+.tnav details.w .dd{left:max(3vw,16px)}
+.dd{position:absolute;left:0;top:100%;z-index:45;background:var(--bg);border:1.5px solid var(--ink);padding:14px 18px 16px;min-width:300px;max-height:calc(100vh - var(--hh,108px) - 16px);overflow:auto;box-shadow:0 10px 30px color-mix(in srgb,var(--ink) 14%,transparent)}
+.tnav details.r .dd{left:auto;right:0}
+.dd.wide{width:min(860px,calc(100vw - 32px))}
+.dd h4{font-size:13px;font-weight:600;color:var(--mute);margin:12px 0 4px;display:flex;align-items:center;gap:8px}
+.dd h4:first-child{margin-top:0}
+.dd ul{list-style:none;margin:0;padding:0}
+.dd.wide ul{columns:3 240px;column-gap:24px}
+.dd li{break-inside:avoid}
+.dd a{display:flex;gap:10px;align-items:baseline;text-decoration:none;padding:6px 8px;margin:0 -8px;line-height:1.3;font-size:15px}
+.dd a small{flex:none;color:var(--mute);font-size:13px;margin-left:auto;padding-left:12px;text-align:right}
+.dd a:hover{background:var(--soft)}
+.dd a[aria-current=page]{background:var(--ink);color:var(--bg)}
+.dd a[aria-current=page] small{color:inherit;opacity:.8}
+.dd .all{margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}
+.app{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:calc(100vh - var(--hh,108px))}
+.side{position:sticky;top:var(--hh,108px);height:calc(100vh - var(--hh,108px));overflow:auto;border-right:1px solid var(--line);padding:24px 20px 32px;background:var(--bg);overscroll-behavior:contain}
+.side>summary{display:none}
+.side .kick{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:8px;margin:0 0 6px}
+.side .ttl{display:block;font-weight:800;font-size:18px;letter-spacing:-.01em;line-height:1.2;text-decoration:none}
+.side .ttl small{display:block;font-weight:400;font-size:14px;color:var(--mute);margin-top:4px;letter-spacing:0}
+.side .open-n{display:inline-flex;margin-top:12px;font-weight:700;font-size:15px}
+.side h3{font-size:13px;font-weight:600;color:var(--mute);margin:24px 0 6px;display:flex;justify-content:space-between}
+.side ul{list-style:none;margin:0;padding:0}
+.side li a,.side li button{display:flex;gap:10px;align-items:baseline;width:100%;text-align:start;background:none;border:0;border-left:2px solid transparent;text-decoration:none;padding:5px 8px 5px 10px;margin:0 0 0 -10px;line-height:1.3;font-size:15px;cursor:pointer}
+.side li a:hover,.side li button:hover{background:var(--soft)}
+.side li button[aria-current=true]{border-left-color:var(--ink);font-weight:700}
+.side li a[aria-current=page]{background:var(--ink);color:var(--bg)}
+.side li .nolink{display:flex;gap:10px;align-items:baseline;padding:5px 8px 5px 10px;margin:0 0 0 -10px;line-height:1.3;font-size:15px;color:var(--mute)}
+.stop .body>b.nolink{color:var(--mute)}
+.side .num{font-variant-numeric:tabular-nums;color:var(--mute);width:1.6em;flex:none;font-size:14px}
+.side .n{margin-left:auto;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.side .sib{display:grid;gap:4px;margin-top:26px;padding-top:14px;border-top:1px solid var(--line);font-size:14px}
+.side .sib a{text-decoration:none}.side .sib a:hover{text-decoration:underline}
+.side .sib small{color:var(--mute)}
+.srch{position:relative;width:min(340px,100%)}
+.srch svg{position:absolute;left:12px;top:12px;width:18px;height:18px;stroke:var(--mute);fill:none;stroke-width:2;pointer-events:none}
+#q{width:100%;font:inherit;font-size:16px;padding:8px 44px 8px 38px;border:1.5px solid var(--ink);border-radius:0;background:var(--bg);color:var(--ink);min-height:42px}
 #q:not(:placeholder-shown)~.kbd{display:none}
-.kbd{position:absolute;right:10px;top:12px;font-size:13px;color:var(--mute);border:1px solid var(--line);padding:0 6px;line-height:20px}
-.res{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:30;background:var(--bg);border:1.5px solid var(--ink);max-height:min(70vh,520px);overflow:auto;box-shadow:0 8px 24px color-mix(in srgb,var(--ink) 12%,transparent)}
+.kbd{position:absolute;right:10px;top:10px;font-size:13px;color:var(--mute);border:1px solid var(--line);padding:0 6px;line-height:20px}
+.res{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:50;min-width:min(420px,calc(100vw - 32px));background:var(--bg);border:1.5px solid var(--ink);max-height:min(70vh,520px);overflow:auto;box-shadow:0 8px 24px color-mix(in srgb,var(--ink) 12%,transparent)}
 .res h4{margin:0;padding:10px 12px 4px;font-size:13px;color:var(--mute);font-weight:600}
 .res a{display:block;padding:8px 12px;text-decoration:none;line-height:1.3}
 .res a small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
@@ -38,28 +85,16 @@ button{font:inherit;color:inherit}
 .res a[aria-selected=true] small,.res a:hover small{color:inherit;opacity:.8}
 .res p{margin:0;padding:12px;color:var(--mute)}
 mark{background:none;color:inherit;font-weight:800;text-decoration:underline}
-.nav h3{font-size:13px;font-weight:600;color:var(--mute);margin:22px 0 6px;display:flex;justify-content:space-between}
-.nav ul{list-style:none;margin:0;padding:0}
-.nav a{display:flex;gap:10px;align-items:center;text-decoration:none;padding:5px 8px;margin:0 -8px;line-height:1.3;font-size:15px}
-.nav a:hover{background:var(--soft)}
-.nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
-.nav a[aria-current=page] .dot{border-color:var(--bg)}
+.dot{border-color:var(--bg)}
 .nav .lvl{font-size:13px;color:var(--mute);margin:10px 0 2px;display:flex;align-items:center;gap:8px}
 .dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--c,var(--ink));border:1.5px solid transparent}
-.nav .n{margin-left:auto;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
-.nav a[aria-current=page] .n{color:inherit}
-.nav details summary{cursor:pointer;list-style:none}
-.nav details summary::-webkit-details-marker{display:none}
-.nav details summary h3::after{content:"+";font-weight:400}
-.nav details[open] summary h3::after{content:"−"}
-.sfoot{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;display:grid;gap:6px}
-.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px max(4vw,16px);display:flex;align-items:center;gap:12px;min-height:56px}
-.menu-b{display:none;border:1.5px solid var(--ink);background:none;min-height:40px;padding:0 12px;cursor:pointer;font-weight:700;flex:none}
-.crumbs{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:14px;color:var(--mute);margin:0;padding:0;list-style:none}
+.menu-b{display:none;border:1.5px solid var(--ink);background:none;min-height:42px;padding:0 14px;cursor:pointer;font-weight:700;flex:none}
+.crumbs{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:14px;color:var(--mute);margin:0 0 22px;padding:0;list-style:none}
 .crumbs li+li::before{content:"›";margin-right:8px}
 .crumbs a{text-decoration:none}.crumbs a:hover{text-decoration:underline;color:var(--ink)}
 .crumbs [aria-current]{color:var(--ink);font-weight:600}
-main{padding:clamp(24px,3.5vw,48px) max(4vw,16px) 40px;max-width:1180px;width:100%}
+main{padding:clamp(22px,3vw,40px) max(4vw,16px) 40px;max-width:1180px;width:100%}
+main h2{scroll-margin-top:calc(var(--hh,108px) + 16px)}
 h1{font-size:clamp(34px,4.6vw,52px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0;text-wrap:balance}
 h2{font-size:clamp(22px,2.4vw,28px);line-height:1.15;letter-spacing:-.015em;font-weight:800;margin:44px 0 6px}
 .lead{margin:14px 0 0;color:var(--mute);max-width:64ch;font-size:17px}
@@ -144,34 +179,49 @@ a.pill:hover{border-color:var(--ink);text-decoration:none}
 .pn a:hover span{text-decoration:underline}
 footer{color:var(--mute);font-size:14px;margin-top:40px}
 .empty{padding:20px 0;color:var(--mute)}
-.scrim{display:none}
 @media(max-width:1060px){.two{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.side{position:fixed;left:0;top:0;bottom:0;width:min(330px,88vw);z-index:50;transform:translateX(-100%);transition:transform .2s;height:auto}.open .side{transform:none;box-shadow:0 0 40px rgba(0,0,0,.3)}.open .scrim{display:block;position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.35)}.menu-b{display:inline-flex;align-items:center;justify-content:center}}
+@media(max-width:900px){
+.menu-b{display:inline-flex;align-items:center;justify-content:center}
+.bar1{flex-wrap:wrap}.brand{order:1}.menu-b{order:2}.srch{order:3;width:100%}
+.bar2{display:none;max-height:calc(100dvh - var(--hh,108px));overflow:auto;padding-bottom:14px}
+.mopen .bar2{display:block}
+.tnav{flex-direction:column;margin:0 -16px}
+.tnav>a,.tnav summary{border-bottom:1px solid var(--line);border-left:3px solid transparent;padding:0 16px}
+.tnav .on,.tnav>a[aria-current=page]{border-bottom-color:var(--line);border-left-color:var(--ink)}
+.tnav summary{justify-content:space-between}
+.tnav .sp{margin-left:0}
+.dd,.tnav details.r .dd{position:static;border:0;box-shadow:none;max-height:none;min-width:0;width:auto;padding:8px 16px 14px}
+.dd.wide{width:auto}
+.app{grid-template-columns:minmax(0,1fr)}
+.side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:0 max(4vw,16px)}
+.side>summary{display:flex;justify-content:space-between;align-items:center;min-height:50px;font-weight:700;cursor:pointer;list-style:none}
+.side>summary::-webkit-details-marker{display:none}
+.side>summary::after{content:"+";font-weight:400;font-size:20px}
+.side[open]>summary::after{content:"−"}
+.side[open]{padding-bottom:20px}
+}
 @media(max-width:600px){.stop{grid-template-columns:40px minmax(0,1fr)}.stop .lv{grid-column:2;text-align:left;padding:0 0 2px}.stop .rail{grid-row:1/span 2;grid-column:1}.stop .body{grid-column:2}.pn span{font-size:16px}.x thead{display:none}.x tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.x td{border:0;padding:2px 0}}
-@media(prefers-reduced-motion:reduce){.side{transition:none}}
 </style>
 </head>
 <body>
+<header class="hdr" id="hdr">
+ <div class="bar1">
+  <a class="brand" href="#inicio">Mapa de conocimientos<small>Apuntes de FP de Informática</small></a>
+  <div class="srch" role="search">
+   <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+   <label for="q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Buscar conceptos, asignaturas y unidades</label>
+   <input id="q" type="search" placeholder="Buscar…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="res" aria-autocomplete="list">
+   <span class="kbd" aria-hidden="true">/</span>
+   <div class="res" id="res" role="listbox" hidden></div>
+  </div>
+  <button type="button" class="menu-b" id="mb" aria-controls="bar2" aria-expanded="false">Menú</button>
+ </div>
+ <div class="bar2" id="bar2"><nav class="tnav" id="tnav" aria-label="Ciclos y portal"></nav></div>
+</header>
 <div class="app" id="app">
-<aside class="side" id="side" aria-label="Navegación del portal">
- <a class="brand" href="#inicio">Mapa de conocimientos<small>Apuntes de FP de Informática</small></a>
- <div class="srch" role="search">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-  <label for="q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Buscar conceptos, asignaturas y unidades</label>
-  <input id="q" type="search" placeholder="Buscar…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="res" aria-autocomplete="list">
-  <span class="kbd" aria-hidden="true">/</span>
-  <div class="res" id="res" role="listbox" hidden></div>
- </div>
- <nav class="nav" id="nav"></nav>
- <div class="sfoot">
-  <a href="https://lorenalresusta.github.io/FP/">Portal FP: ciclos y asignaturas</a>
-  <a href="https://lorenalresusta.github.io/FP/conceptos.html">Relación entre asignaturas</a>
- </div>
-</aside>
-<div class="scrim" id="scrim"></div>
+<details class="side" id="side" open><summary id="sides">Índice</summary><nav id="nav" aria-label="Navegación de la asignatura"></nav></details>
 <div>
- <div class="top"><button type="button" class="menu-b" id="mb" aria-controls="side" aria-expanded="false">Menú</button><ol class="crumbs" id="crumbs"></ol></div>
- <main id="main" tabindex="-1"><h1>Mapa de conocimientos</h1><p class="lead">Conceptos comunes de los módulos de FP de informática: dónde se aprenden, dónde se refuerzan y dónde se amplían.</p></main>
+ <main id="main" tabindex="-1"><ol class="crumbs" id="crumbs"></ol><div id="view"><h1>Mapa de conocimientos</h1><p class="lead">Conceptos comunes de los módulos de FP de informática: dónde se aprenden, dónde se refuerzan y dónde se amplían.</p></div></main>
 </div>
 </div>
 <script>
@@ -271,7 +321,8 @@ const R=[
  {n:'Seguridad',d:'De qué proteger y por qué, a proteger un sistema desplegado.',s:[['sad','ud01/','Riesgos y marco legal','SAD · UD01'],['sad','ud03/','Criptografía y TLS','SAD · UD03'],['iaw','ud02-php/ud02-teoria/#71-las-tres-reglas-de-los-datos-de-entrada','Seguridad de aplicaciones web','IAW · UD02-UD03'],['sad','ud06/','Seguridad perimetral','SAD · UD06'],['des','ud05-seguridad-monitorizacion/','Endurecer contenedores y clúster','Despliegue · UD05'],['man','ud03-extraccion-datos/','Registros y accesos','Mantenimiento · UD03']]},
  {n:'Contenedores',d:'Del primer contenedor para practicar a mantener un clúster en marcha.',s:[['dkr','','Docker desde cero','Curso de Docker'],['gbd','guia/entorno/','Oracle en un contenedor','GBD · Entorno'],['iaw','ud04-implantacion-cms/','WordPress con Docker Compose','IAW · UD04'],['k8s','','Kubernetes desde cero','Curso de Kubernetes'],['des','ud02-motores-contenedores/','Motores de contenedores','Despliegue · UD02'],['des','ud03-kubernetes/','Kubernetes','Despliegue · UD03'],['des','ud04-redes-almacenamiento/','Redes y almacenamiento','Despliegue · UD04'],['man','ud01-monitorizacion-alarmas/','Monitorización y alarmas','Mantenimiento · UD01']]},
  {n:'Nube',d:'De entender qué es la nube a combinarla con la infraestructura propia.',s:[['dig','ud03/','Computación en la nube','Digitalización · UD03'],['nub','ud01-seleccion-almacenamiento/','Elegir el almacenamiento','BBDD nube · UD01'],['nub','ud02-almacenamiento-objetos/','Almacenamiento de objetos','BBDD nube · UD02'],['nub','ud06-nube-hibrida/','Nube híbrida','BBDD nube · UD06'],['man','ud04-backup-actualizaciones/ud04-teoria/#4-el-medio-externo-almacenamiento-de-objetos','Copias en almacenamiento de objetos','Mantenimiento · UD04']]},
- {n:'DevOps',d:'De organizar el trabajo del equipo a que cada cambio llegue solo, validado y vigilado, a producción.',s:[['dvo','ud01-metodologias/','Metodologías ágiles y DevOps','DevOps · UD01'],['ci','ud01-repositorios/','Git en equipo','Integración continua · UD01'],['ci','ud02-validacion/','Pruebas y análisis automáticos','Integración continua · UD02'],['ci','ud03-pipelines/','Pipelines con GitHub Actions','Integración continua · UD03'],['dvo','ud05-entornos-codigo/','Entornos como código','DevOps · UD05'],['ci','ud06-comunicacion/','Avisos y trazabilidad','Integración continua · UD06'],['man','ud01-monitorizacion-alarmas/','Monitorización y alarmas','Mantenimiento · UD01']]}
+ {n:'DevOps',d:'De organizar el trabajo del equipo a que cada cambio llegue solo, validado y vigilado, a producción.',s:[['dvo','ud01-metodologias/','Metodologías ágiles y DevOps','DevOps · UD01'],['ci','ud01-repositorios/','Git en equipo','Integración continua · UD01'],['ci','ud02-validacion/','Pruebas y análisis automáticos','Integración continua · UD02'],['ci','ud03-pipelines/','Pipelines con GitHub Actions','Integración continua · UD03'],['dvo','ud05-entornos-codigo/','Entornos como código','DevOps · UD05'],['ci','ud06-comunicacion/','Avisos y trazabilidad','Integración continua · UD06'],['man','ud01-monitorizacion-alarmas/','Monitorización y alarmas','Mantenimiento · UD01']]},
+ {n:'Cursos de especialización GVA',d:'Los cursos de especialización de Informática y Comunicaciones que establece la Generalitat Valenciana (Decreto 95/2026). Los que aún no tienen apuntes aparecen sin enlace.',s:[['dvo','','Metodología DevOps','Despliegue de productos software en contenedores · 5165'],['des','','Despliegue de plataformas de ejecución de contenedores','Despliegue de productos software en contenedores · 5166'],['ci','','Flujos de integración continua','Despliegue de productos software en contenedores · 5167'],[null,'','Flujos de despliegue continuo','Despliegue de productos software en contenedores · 5168 · sin apuntes todavía'],['man','','Mantenimiento del sistema de contenedores','Despliegue de productos software en contenedores · 5169'],['nub','','Administración de bases de datos y almacenamiento en la nube','Recursos y servicios en la nube · 5162 · el resto de módulos (5160-5164), sin apuntes todavía'],[null,'','Ciberseguridad en entornos de las tecnologías de la información','Curso de especialización · 5021-5026 · sin apuntes todavía'],[null,'','Inteligencia artificial y big data','Curso de especialización · 5071-5075 · sin apuntes todavía'],[null,'','Desarrollo de videojuegos y realidad virtual','Curso de especialización · 5048-5052 · sin apuntes todavía'],[null,'','Desarrollo de aplicaciones en lenguaje Python','Curso de especialización · 5098-5101 · sin apuntes todavía']]}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const norm=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
@@ -279,6 +330,7 @@ const slug=s=>norm(s).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const url=(sid,p)=>SN[sid].w+p;
 const page=p=>p.split('#')[0];
 const ORD=[1,2,3,0];
+const stLv=st=>st[0]?SN[st[0]].lv:3;
 for(const r of R)r.id='r-'+slug(r.n);
 const RN=Object.fromEntries(R.map(r=>[r.id,r]));
 const CN=Object.fromEntries(C.map(c=>[c.id,c]));
@@ -291,17 +343,49 @@ const SUBS=ORD.flatMap(lv=>S.filter(s=>s.lv===lv));
 const dot=lv=>`<i class="dot" style="--c:${LV[lv].c}" aria-hidden="true"></i>`;
 const ext=(h,t,cls='')=>`<a class="ext ${cls}" href="${esc(h)}" target="_blank" rel="noopener">${t}</a>`;
 const match=(l,st)=>st[1]&&l[0]===st[0]&&(page(l[1]).startsWith(page(st[1]))||page(st[1]).startsWith(page(l[1])))&&page(l[1])!=='';
-const app=document.getElementById('app'),main=document.getElementById('main'),nav=document.getElementById('nav'),crumbs=document.getElementById('crumbs'),q=document.getElementById('q'),res=document.getElementById('res'),mb=document.getElementById('mb');
+const app=document.getElementById('app'),main=document.getElementById('main'),nav=document.getElementById('nav'),crumbs=document.getElementById('crumbs'),view=document.getElementById('view'),tnav=document.getElementById('tnav'),hdr=document.getElementById('hdr'),side=document.getElementById('side'),sides=document.getElementById('sides'),q=document.getElementById('q'),res=document.getElementById('res'),mb=document.getElementById('mb');
 let cic='';
 
-/* sidebar */
-const drawNav=()=>{
- nav.innerHTML=`<ul style="margin-top:14px"><li><a href="#inicio" data-k="inicio">Inicio y mapa</a></li><li><a href="#conceptos" data-k="conceptos">Todos los conceptos<span class="n">${C.length}</span></a></li></ul>
- <h3>Asignaturas</h3>${ORD.map(lv=>`<div class="lvl">${dot(lv)}${esc(LV[lv].n)} · ${esc(LV[lv].w)}</div><ul>${S.filter(s=>s.lv===lv).map(s=>`<li><a href="#a-${s.id}" data-k="a-${s.id}" title="${esc(s.n)}">${esc(s.k)}<span class="n">${SC[s.id].length||''}</span></a></li>`).join('')}</ul>`).join('')}
- <details open><summary><h3>Conceptos</h3></summary><ul>${C.map(c=>`<li><a href="#${c.id}" data-k="${c.id}">${esc(c.n)}<span class="n">${c.subs.length}</span></a></li>`).join('')}</ul></details>
- <h3>Itinerarios</h3><ul>${R.map(r=>`<li><a href="#${r.id}" data-k="${r.id}">${esc(r.n)}</a></li>`).join('')}</ul>`;
+/* top bar: cycles and their subjects, concepts, itineraries, portal */
+const CY=CICLOS.filter(c=>c[0]).map(([k,t])=>[k,k==='mas'?'Profesorado':t]);
+const ddSubj=k=>ORD.map(lv=>{const ss=S.filter(s=>s.lv===lv&&s.c.includes(k));return ss.length?`<h4>${dot(lv)}${esc(LV[lv].n)} · ${esc(LV[lv].w)}</h4><ul>${ss.map(s=>`<li><a href="#a-${s.id}" data-k="a-${s.id}">${esc(s.n)}<small>${esc(s.k)}</small></a></li>`).join('')}</ul>`:''}).join('');
+const drawTop=()=>{
+ tnav.innerHTML=`<a href="#inicio" data-k="inicio">Inicio</a>
+ ${CY.map(([k,t])=>`<details data-cy="${k}"><summary>${esc(t)}</summary><div class="dd" style="min-width:min(440px,100%)">${ddSubj(k)}</div></details>`).join('')}
+ <details class="w" data-cy="conceptos"><summary>Conceptos</summary><div class="dd wide"><ul>${C.map(c=>`<li><a href="#${c.id}" data-k="${c.id}">${esc(c.n)}<small>${c.subs.length}</small></a></li>`).join('')}</ul><div class="all"><a href="#conceptos" data-k="conceptos"><b>Todos los conceptos</b><small>${C.length}</small></a><a href="#mapa">Mapa: conceptos × asignaturas</a></div></div></details>
+ <details data-cy="itinerarios"><summary>Itinerarios</summary><div class="dd" style="min-width:340px"><ul>${R.map(r=>`<li><a href="#${r.id}" data-k="${r.id}">${esc(r.n)}<small>${r.s.length} paradas</small></a></li>`).join('')}</ul><div class="all"><a href="#itinerarios">Todos los itinerarios</a></div></div></details>
+ <details class="r sp"><summary>Portal FP</summary><div class="dd"><ul><li><a href="https://lorenalresusta.github.io/FP/">Portal FP: ciclos y asignaturas</a></li><li><a href="https://lorenalresusta.github.io/FP/conceptos.html">Relación entre asignaturas</a></li><li><a href="#asignaturas">Asignaturas por nivel</a></li></ul></div></details>`;
 };
-const mark=k=>{for(const a of nav.querySelectorAll('a[data-k]')){if(a.dataset.k===k){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest'})}else a.removeAttribute('aria-current')}};
+const closeTop=except=>{for(const d of tnav.querySelectorAll('details[open]'))if(d!==except)d.open=false};
+const markTop=(k,on)=>{
+ for(const a of tnav.querySelectorAll('a[data-k]'))a.dataset.k===k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+ for(const d of tnav.querySelectorAll('details[data-cy]'))d.querySelector('summary').classList.toggle('on',on.includes(d.dataset.cy));
+};
+
+/* left sidebar: navigation of the current subject (or of the current page) */
+const toc=()=>{const hs=[...view.querySelectorAll('h2')];hs.forEach((h,i)=>h.id=h.id||'s'+i+'-'+slug(h.textContent).slice(0,40));return hs.length?`<h3>En esta página</h3><ul>${hs.map(h=>`<li><button type="button" data-to="${h.id}">${esc(h.textContent)}</button></li>`).join('')}</ul>`:''};
+const head=(kick,t,sub,h)=>`<p class="kick">${kick}</p><a class="ttl" href="#${h}">${esc(t)}${sub?`<small>${esc(sub)}</small>`:''}</a>`;
+const sib=(pr,nx)=>pr||nx?`<div class="sib">${pr?`<a href="#${pr[1]}"><small>← Anterior</small> ${esc(pr[0])}</a>`:''}${nx?`<a href="#${nx[1]}"><small>Siguiente →</small> ${esc(nx[0])}</a>`:''}</div>`:'';
+const SIDE={
+ subject:s=>{const i=SUBS.indexOf(s),cs=SC[s.id];return `${head(`${dot(s.lv)}${esc(LV[s.lv].n)} · ${esc(s.curso)}`,s.k,s.n,'a-'+s.id)}<a class="open-n ext" href="${esc(s.w)}" target="_blank" rel="noopener">Abrir los apuntes</a>
+  ${s.u.length?`<h3>Unidades<span>${s.u.length}</span></h3><ul>${s.u.map((u,k)=>`<li><a class="ext" href="${esc(url(s.id,u[1]))}" target="_blank" rel="noopener"><span class="num">${k+1}</span>${esc(u[0])}</a></li>`).join('')}</ul>`:''}
+  ${toc()}
+  ${cs.length?`<h3>Conceptos comunes<span>${cs.length}</span></h3><ul>${cs.map(c=>`<li><a href="#${c.id}">${esc(c.n)}</a></li>`).join('')}</ul>`:''}
+  ${sib(SUBS[i-1]&&[SUBS[i-1].k,'a-'+SUBS[i-1].id],SUBS[i+1]&&[SUBS[i+1].k,'a-'+SUBS[i+1].id])}`},
+ concept:c=>{const i=C.indexOf(c);return `${head('Concepto común',c.n,'',c.id)}${toc()}
+  <h3>Dónde se estudia<span>${c.subs.length}</span></h3><ul>${c.subs.map(id=>SN[id]).sort((a,b)=>ORD.indexOf(a.lv)-ORD.indexOf(b.lv)).map(s=>`<li><a href="#a-${s.id}">${dot(s.lv)}${esc(s.k)}<span class="n">${c.by[s.id].length}</span></a></li>`).join('')}</ul>
+  ${sib(C[i-1]&&[C[i-1].n,C[i-1].id],C[i+1]&&[C[i+1].n,C[i+1].id])}`},
+ route:r=>{const i=R.indexOf(r);return `${head('Itinerario',r.n,r.d,r.id)}${toc()}
+  <h3>Paradas<span>${r.s.length}</span></h3><ul>${r.s.map((st,k)=>st[0]?`<li><a class="ext" href="${esc(url(st[0],st[1]))}" target="_blank" rel="noopener"><span class="num">${k+1}</span>${esc(st[2])}</a></li>`:`<li><span class="nolink"><span class="num">${k+1}</span>${esc(st[2])}</span></li>`).join('')}</ul>
+  ${sib(R[i-1]&&[R[i-1].n,R[i-1].id],R[i+1]&&[R[i+1].n,R[i+1].id])}`},
+ page:(t,sub,h)=>`${head('Mapa de conocimientos',t,sub,h)}${toc()}<p class="sub" style="font-size:14px;margin-top:24px">Elige un ciclo en la barra superior y abre una asignatura para ver aquí sus unidades, sus apartados y sus conceptos.</p>`
+};
+let spy=[];
+const done=(k,on,html,label)=>{
+ markTop(k,on);nav.innerHTML=html;sides.textContent=label;
+ spy=[...nav.querySelectorAll('[data-to]')];spyNow();
+};
+const spyNow=()=>{if(!spy.length)return;const lim=(hdr.offsetHeight||0)+48;let cur=spy[0];for(const b of spy){const h=document.getElementById(b.dataset.to);if(h&&h.getBoundingClientRect().top<=lim)cur=b}spy.forEach(b=>b.setAttribute('aria-current',b===cur))};
 
 /* pieces */
 const setCrumbs=list=>{crumbs.innerHTML=list.map(([t,h],i)=>i===list.length-1?`<li><span aria-current="page">${esc(t)}</span></li>`:`<li><a href="#${h}">${esc(t)}</a></li>`).join('')};
@@ -318,11 +402,11 @@ const matrix=()=>{
  const body=C.map(c=>`<tr><th><a href="#${c.id}">${esc(c.n)}</a></th>${MS.map(s=>{const ls=c.by[s.id];if(!ls)return `<td class="${dim(s)}"></td>`;return `<td class="${dim(s)}"><a href="${esc(url(s.id,ls[0][1]))}" target="_blank" rel="noopener" title="${esc(s.k+': '+ls.map(l=>l[2]).join(' / '))}" style="--c:${LV[s.lv].c};--s:${Math.min(10+ls.length*4,24)}px"><span></span><b style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">${esc(s.k)}: ${esc(ls[0][2])}</b></a></td>`}).join('')}<td class="cnt">${c.subs.length}</td></tr>`).join('');
  return `<table class="mx"><thead>${h1}${h2}</thead><tbody>${body}</tbody></table>`;
 };
-const routeCard=r=>`<div class="route"><a href="#${r.id}">${esc(r.n)}</a><p>${esc(r.d)}</p><div class="mini" aria-hidden="true">${r.s.map((st,i)=>`${i?'<b></b>':''}<span style="--c:${LV[SN[st[0]].lv].c}" title="${esc(st[2])}"></span>`).join('')}</div></div>`;
+const routeCard=r=>`<div class="route"><a href="#${r.id}">${esc(r.n)}</a><p>${esc(r.d)}</p><div class="mini" aria-hidden="true">${r.s.map((st,i)=>`${i?'<b></b>':''}<span style="--c:${LV[stLv(st)].c}" title="${esc(st[2])}"></span>`).join('')}</div></div>`;
 const subjCard=s=>`<a class="card" href="#a-${s.id}"><span class="tag">${dot(s.lv)}${esc(s.curso)}</span><b>${esc(s.n)}</b><p>${esc(s.r)}</p><small>${SC[s.id].length?SC[s.id].length+' conceptos comunes':'Para el profesorado'}</small></a>`;
 const vHome=sec=>{
  setCrumbs([['Mapa de conocimientos','inicio']]);document.title='Mapa de conocimientos · Apuntes de FP de Informática';
- main.innerHTML=`<h1>Mapa de conocimientos</h1><p class="lead">Los mismos conceptos aparecen en varios módulos. Aquí ves dónde se aprende cada uno por primera vez, dónde se refuerza aplicándolo y dónde se amplía, con un enlace al apartado exacto de los apuntes.</p>
+ view.innerHTML=`<h1>Mapa de conocimientos</h1><p class="lead">Los mismos conceptos aparecen en varios módulos. Aquí ves dónde se aprende cada uno por primera vez, dónde se refuerza aplicándolo y dónde se amplía, con un enlace al apartado exacto de los apuntes.</p>
  <div class="acts"><a class="btn" href="#conceptos">Ver los ${C.length} conceptos</a><a class="btn ghost" href="#itinerarios">Seguir un itinerario</a></div>
  <section id="mapa"><h2>Cada concepto, en todas las asignaturas donde aparece</h2><p class="sub">Pulsa un concepto para ver su recorrido completo, una asignatura para ver sus conexiones o un punto para abrir ese apartado de los apuntes.</p>
  <div class="chips" role="group" aria-label="Filtrar por ciclo">${CICLOS.map(([k,t])=>`<button type="button" data-cic="${k}" aria-pressed="${k===cic}">${esc(t)}</button>`).join('')}</div>
@@ -331,15 +415,15 @@ const vHome=sec=>{
  <section id="itinerarios"><h2>Itinerarios que cruzan asignaturas</h2><p class="sub">Caminos de lo básico a lo avanzado, para repasar antes de un módulo nuevo o profundizar en lo que más te interesa.</p><div class="routes">${R.map(routeCard).join('')}</div></section>
  <section id="asignaturas"><h2>Asignaturas por nivel</h2><p class="sub">Cada ficha muestra sus unidades, los conceptos que comparte y con qué asignaturas conecta.</p>${ORD.map(lv=>`<p class="lvl" style="display:flex;align-items:center;gap:8px;font-weight:700;margin:22px 0 10px">${dot(lv)}${esc(LV[lv].n)} · ${esc(LV[lv].w)}</p><div class="grid">${S.filter(s=>s.lv===lv).map(subjCard).join('')}</div>`).join('')}</section>
  ${pn(null,['Todos los conceptos','conceptos'])}`;
- mark('inicio');
+ done('inicio',[],SIDE.page('Inicio y mapa','Conceptos, itinerarios y asignaturas','inicio'),'En esta página');
  if(sec)document.getElementById(sec)?.scrollIntoView();
 };
 const vIndex=()=>{
  setCrumbs([['Mapa de conocimientos','inicio'],['Conceptos','conceptos']]);document.title='Conceptos comunes · Mapa de conocimientos';
- main.innerHTML=`<h1>Conceptos comunes</h1><p class="lead">${C.length} ideas que se trabajan en más de una asignatura. Cada una tiene su recorrido de la base a la especialización.</p>
+ view.innerHTML=`<h1>Conceptos comunes</h1><p class="lead">${C.length} ideas que se trabajan en más de una asignatura. Cada una tiene su recorrido de la base a la especialización.</p>
  <ul class="list" style="margin-top:28px">${C.map(c=>`<li><a href="#${c.id}"><span><b>${esc(c.n)}</b><br><span style="color:var(--mute);font-size:15px">${esc(c.d)}</span></span><small>${c.subs.map(s=>esc(SN[s].k)).join(' · ')}</small></a></li>`).join('')}</ul>
  ${pn(['Inicio y mapa','inicio'],[C[0].n,C[0].id])}`;
- mark('conceptos');
+ done('conceptos',['conceptos'],SIDE.page('Conceptos comunes',C.length+' conceptos','conceptos'),'En esta página');
 };
 const vConcept=c=>{
  const i=C.indexOf(c);
@@ -348,7 +432,7 @@ const vConcept=c=>{
  const rel=C.filter(o=>o!==c).map(o=>{const sh=o.subs.filter(s=>c.by[s]);const pg=o.l.filter(l=>c.l.some(m=>m[0]===l[0]&&page(m[1])===page(l[1]))).length;return {o,sh,sc:sh.length*2+pg*3}}).filter(x=>x.sc>0).sort((a,b)=>b.sc-a.sc).slice(0,6);
  const its=R.filter(r=>r.s.some(st=>c.l.some(l=>match(l,st))));
  const lvs=[...new Set(c.subs.map(s=>SN[s].lv))].sort();
- main.innerHTML=`<h1>${esc(c.n)}</h1><p class="lead">${esc(c.d)}</p>
+ view.innerHTML=`<h1>${esc(c.n)}</h1><p class="lead">${esc(c.d)}</p>
  <div class="meta">${lvs.map(lv=>`<span>${dot(lv)}${esc(LV[lv].n)}: ${c.subs.filter(s=>SN[s].lv===lv).map(s=>esc(SN[s].k)).join(', ')}</span>`).join('')}</div>
  <h2>Su recorrido, de la base a la especialización</h2>
  ${lineStops(stops)}
@@ -356,7 +440,7 @@ const vConcept=c=>{
  <div class="two"><section><h2>Conceptos relacionados</h2><p class="sub">Comparten asignaturas o apartados con este.</p>${rel.length?`<ul class="list">${rel.map(x=>`<li><a href="#${x.o.id}"><b>${esc(x.o.n)}</b><small>${x.sh.map(s=>esc(SN[s].k)).join(' · ')}</small></a></li>`).join('')}</ul>`:'<p class="empty">Ninguno comparte asignaturas con este concepto.</p>'}</section>
  <section><h2>Itinerarios que pasan por aquí</h2>${its.length?`<div class="routes" style="grid-template-columns:minmax(0,1fr)">${its.map(routeCard).join('')}</div>`:'<p class="empty">Ningún itinerario pasa por estos apartados. Prueba con los conceptos relacionados.</p>'}</section></div>
  ${near(C,i,x=>[x.n,x.id],['Todos los conceptos','conceptos'],['Todos los conceptos','conceptos'])}`;
- mark(c.id);
+ done(c.id,['conceptos'],SIDE.concept(c),'En esta página');
 };
 const vSubject=s=>{
  const i=SUBS.indexOf(s),cs=SC[s.id];
@@ -364,7 +448,7 @@ const vSubject=s=>{
  const con=S.filter(o=>o!==s).map(o=>({o,n:cs.filter(c=>c.by[o.id]).length})).filter(x=>x.n).sort((a,b)=>b.n-a.n);
  const mx=Math.max(1,...con.map(x=>x.n));
  const pills=(c,f)=>{const os=c.subs.filter(id=>id!==s.id&&f(SN[id].lv));return os.length?os.map(id=>{const o=SN[id];return `<a class="pill ext" href="${esc(url(id,c.by[id][0][1]))}" target="_blank" rel="noopener" title="${esc(c.by[id].map(l=>l[2]).join(' / '))}">${dot(o.lv)}${esc(o.k)}</a>`}).join(''):'<span style="color:var(--mute)">—</span>'};
- main.innerHTML=`<h1>${esc(s.n)}</h1>
+ view.innerHTML=`<h1>${esc(s.n)}</h1>
  <div class="meta"><span>${dot(s.lv)}${esc(LV[s.lv].n)} · ${esc(LV[s.lv].w)}</span><span>${esc(s.curso)}</span><span>Módulo ${esc(s.cod)}</span>${s.h?`<span>${esc(s.h)}</span>`:''}</div>
  <p class="lead">${esc(s.r)}</p>
  <div class="acts"><a class="btn ext" href="${esc(s.w)}" target="_blank" rel="noopener">Abrir los apuntes</a><a class="btn ghost" href="#mapa">Ver en el mapa</a></div>
@@ -375,24 +459,24 @@ const vSubject=s=>{
  ${SP[s.id].length?`<h2>Prácticas de ${esc(s.k)} y sus conceptos</h2><p class="sub">Qué concepto común trabaja cada práctica y en qué otras asignaturas lo vuelves a practicar.</p>
  <div class="scroll"><table class="x"><thead><tr><th>Práctica</th><th>Conceptos</th><th>Lo practicas también en</th></tr></thead><tbody>${SP[s.id].map(x=>{const otras=[...new Map(x.cs.flatMap(c=>c.p.filter(y=>y[0]!==s.id).map(y=>[y[0]+'|'+y[1],y]))).values()].sort((a,b)=>ORD.indexOf(SN[a[0]].lv)-ORD.indexOf(SN[b[0]].lv));return `<tr><td>${ext(url(s.id,x.r),esc(x.t))}</td><td>${x.cs.map(c=>`<a class="pill" href="#${c.id}">${esc(c.n)}</a>`).join('')}</td><td>${otras.length?otras.slice(0,6).map(y=>`<a class="pill ext" href="${esc(url(y[0],y[1]))}" target="_blank" rel="noopener" title="${esc(y[2])}">${dot(SN[y[0]].lv)}${esc(SN[y[0]].k)} · ${esc(y[2].split(' · ')[0])}</a>`).join(''):'<span style="color:var(--mute)">—</span>'}</td></tr>`}).join('')}</tbody></table></div>`:''}
  ${near(SUBS,i,x=>[x.k+' · '+x.n,'a-'+x.id],['Asignaturas','asignaturas'],['Itinerarios','itinerarios'])}`;
- mark('a-'+s.id);
+ done('a-'+s.id,s.c,SIDE.subject(s),'Índice de '+s.k);
 };
 const vRoute=r=>{
  const i=R.indexOf(r);
  setCrumbs([['Mapa de conocimientos','inicio'],['Itinerarios','itinerarios'],[r.n,r.id]]);document.title='Itinerario: '+r.n+' · Mapa de conocimientos';
  const cs=C.filter(c=>r.s.some(st=>c.l.some(l=>match(l,st))));
- main.innerHTML=`<h1>Itinerario: ${esc(r.n)}</h1><p class="lead">${esc(r.d)}</p>
+ view.innerHTML=`<h1>Itinerario: ${esc(r.n)}</h1><p class="lead">${esc(r.d)}</p>
  <h2>${r.s.length} paradas, en orden</h2>
- ${lineStops(r.s.map(st=>({lv:SN[st[0]].lv,html:`${ext(url(st[0],st[1]),esc(st[2]))}<small>${esc(st[3])}</small><ul><li><a href="#a-${st[0]}">Ficha de ${esc(SN[st[0]].k)}</a></li></ul>`})))}
+ ${lineStops(r.s.map(st=>({lv:stLv(st),html:st[0]?`${ext(url(st[0],st[1]),esc(st[2]))}<small>${esc(st[3])}</small><ul><li><a href="#a-${st[0]}">Ficha de ${esc(SN[st[0]].k)}</a></li></ul>`:`<b class="nolink">${esc(st[2])}</b><small>${esc(st[3])}</small>`})))}
  ${cs.length?`<h2>Conceptos que recorre</h2><p class="sub">Cada uno tiene su propio recorrido por las asignaturas.</p><div>${cs.map(c=>`<a class="pill" href="#${c.id}">${esc(c.n)}</a>`).join('')}</div>`:''}
  ${near(R,i,x=>[x.n,x.id],['Itinerarios','itinerarios'],['Inicio y mapa','inicio'])}`;
- mark(r.id);
+ done(r.id,['itinerarios'],SIDE.route(r),'En esta página');
 };
 
 /* router */
 const go=()=>{
  const h=decodeURIComponent(location.hash.slice(1));
- app.classList.remove('open');mb.setAttribute('aria-expanded','false');
+ hdr.classList.remove('mopen');mb.setAttribute('aria-expanded','false');closeTop();side.open=!matchMedia('(max-width:900px)').matches;
  if(CN[h])vConcept(CN[h]);
  else if(h.startsWith('a-')&&SN[h.slice(2)])vSubject(SN[h.slice(2)]);
  else if(RN[h])vRoute(RN[h]);
@@ -401,7 +485,7 @@ const go=()=>{
  window.scrollTo(0,0);main.focus({preventScroll:true});
 };
 window.addEventListener('hashchange',go);
-main.addEventListener('click',e=>{const b=e.target.closest('[data-cic]');if(!b)return;cic=b.dataset.cic;for(const x of main.querySelectorAll('[data-cic]'))x.setAttribute('aria-pressed',x.dataset.cic===cic);document.getElementById('mxw').innerHTML=matrix()});
+view.addEventListener('click',e=>{const b=e.target.closest('[data-cic]');if(!b)return;cic=b.dataset.cic;for(const x of view.querySelectorAll('[data-cic]'))x.setAttribute('aria-pressed',x.dataset.cic===cic);document.getElementById('mxw').innerHTML=matrix()});
 
 /* search */
 const IX=[...C.map(c=>({g:'Conceptos',n:c.n,s:c.subs.map(x=>SN[x].k).join(' · '),h:'#'+c.id,t:norm(c.n+' '+c.d)})),
@@ -427,11 +511,17 @@ q.addEventListener('focus',search);
 q.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();pick(1)}else if(e.key==='ArrowUp'){e.preventDefault();pick(-1)}else if(e.key==='Enter'){const a=items()[sel<0?0:sel];if(a){e.preventDefault();a.click()}}else if(e.key==='Escape'){q.value='';res.hidden=true}});
 res.addEventListener('click',e=>{if(e.target.closest('a')){res.hidden=true;q.value='';q.blur()}});
 document.addEventListener('click',e=>{if(!e.target.closest('.srch'))res.hidden=true});
-document.addEventListener('keydown',e=>{if((e.key==='/'&&!/input|textarea/i.test(document.activeElement.tagName))||(e.key==='k'&&(e.ctrlKey||e.metaKey))){e.preventDefault();if(innerWidth<=900){app.classList.add('open');mb.setAttribute('aria-expanded','true')}q.focus()}else if(e.key==='Escape'&&app.classList.contains('open')){app.classList.remove('open');mb.setAttribute('aria-expanded','false');mb.focus()}});
-mb.addEventListener('click',()=>{const o=app.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
-document.getElementById('scrim').addEventListener('click',()=>{app.classList.remove('open');mb.setAttribute('aria-expanded','false')});
-
-drawNav();go();
+document.addEventListener('keydown',e=>{if((e.key==='/'&&!/input|textarea/i.test(document.activeElement.tagName))||(e.key==='k'&&(e.ctrlKey||e.metaKey))){e.preventDefault();q.focus()}else if(e.key==='Escape'){const o=tnav.querySelector('details[open]');if(o){o.open=false;o.querySelector('summary').focus()}else if(hdr.classList.contains('mopen')){hdr.classList.remove('mopen');mb.setAttribute('aria-expanded','false');mb.focus()}}});
+mb.addEventListener('click',()=>{const o=hdr.classList.toggle('mopen');mb.setAttribute('aria-expanded',o)});
+tnav.addEventListener('toggle',e=>{if(e.target.open&&!matchMedia('(max-width:900px)').matches)closeTop(e.target)},true);
+tnav.addEventListener('click',e=>{const a=e.target.closest('a');if(a){closeTop();hdr.classList.remove('mopen');mb.setAttribute('aria-expanded','false')}});
+document.addEventListener('click',e=>{if(!e.target.closest('.tnav')&&!matchMedia('(max-width:900px)').matches)closeTop()});
+nav.addEventListener('click',e=>{const b=e.target.closest('[data-to]');if(!b)return;document.getElementById(b.dataset.to)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});if(matchMedia('(max-width:900px)').matches)side.open=false});
+let spyQ=0;addEventListener('scroll',()=>{if(!spyQ)spyQ=requestAnimationFrame(()=>{spyQ=0;spyNow()})},{passive:true});
+const setHH=()=>document.documentElement.style.setProperty('--hh',(matchMedia('(max-width:900px)').matches?hdr.querySelector('.bar1').offsetHeight:hdr.offsetHeight)+'px');
+new ResizeObserver(setHH).observe(hdr);
+matchMedia('(max-width:900px)').addEventListener('change',m=>{side.open=!m.matches});
+drawTop();setHH();go();
 {const pq=new URLSearchParams(location.search).get('q');if(pq){q.value=pq;search();q.focus()}}
 }
 </script>
