@@ -16,6 +16,11 @@ from datos import ASIGNATURAS, CICLOS, CONCEPTOS  # noqa: E402
 RAIZ = Path(__file__).resolve().parent.parent
 
 
+# Sección «Curiosidades y casos reales» de la portada (datos en js/curiosidades.js, de tools/curiosidades.py)
+CURIOS_SECCION = '  <section class="curios" aria-labelledby="curios-t">\n    <h2 id="curios-t">Curiosidades y casos reales</h2>\n    <p class="curios-intro">Cada unidad de los apuntes incluye un <b>«¿Sabías que…?»</b> y un <b>caso real</b>, todos con su fuente. Aquí tienes dos al azar.</p>\n    <div class="fpc-par" id="fpc-par" aria-live="polite"></div>\n    <button type="button" class="boton boton-sec" id="fpc-otra">Ver otros dos ↻</button>\n  </section>\n'
+CURIOS_SCRIPT = '<script src="js/curiosidades.js"></script>\n<script>\n(function(){var L=window.FPC||[],par=document.getElementById("fpc-par"),b=document.getElementById("fpc-otra");if(!L.length||!par)return;\nfunction esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",\'"\':"&quot;"}[c]})}\nfunction una(tipo){var l=L.filter(function(x){return x.tipo===tipo});var x=l[Math.floor(Math.random()*l.length)];var s=tipo==="sabias";\nreturn \'<article class="fpc fpc-\'+tipo+\'"><p class="fpc-et"><span aria-hidden="true">\'+(s?"💡":"🌍")+\'</span>\'+(s?"¿Sabías que…?":"Caso real")+\'</p><h3>\'+esc(x.titulo)+\'</h3><p>\'+esc(x.texto)+\'</p><p class="fpc-f">Fuente: <a href="\'+esc(x.url)+\'" target="_blank" rel="noopener">\'+esc(x.fuente)+\'</a> ↗</p><p class="fpc-a"><a href="\'+esc(x.w)+\'">En los apuntes de \'+esc(x.a)+\' →</a></p></article>\'}\nfunction pinta(){par.innerHTML=una("sabias")+una("caso")}\npinta();b.addEventListener("click",pinta)})();\n</script>\n'
+
+
 def secuencia():
     return [("index.html", "Inicio", "inicio")] + [(f"{c['id']}.html", c["sigla"], c["id"]) for c in CICLOS] \
         + [("conceptos.html", "Relación entre asignaturas", "conceptos"), ("mapa.html", "Mapa de conocimientos", "mapa")]
@@ -30,7 +35,7 @@ def anterior_siguiente(activo):
     return f'<nav class="pn" aria-label="Navegación entre páginas">{ant}{sig}</nav>'
 
 
-def pagina(titulo, activo, cuerpo, descripcion):
+def pagina(titulo, activo, cuerpo, descripcion, pie=""):
     menu = "\n".join(
         f'    <a href="{h}"{" aria-current=\"page\"" if k == activo else ""}>{e(t)}</a>' for h, t, k in secuencia())
     return f"""<!DOCTYPE html>
@@ -57,7 +62,7 @@ def pagina(titulo, activo, cuerpo, descripcion):
 <footer>
   <p>Lorena López Resusta · Apuntes de Formación Profesional de Informática · Curso 2026/27</p>
 </footer>
-</body>
+{pie}</body>
 </html>
 """
 
@@ -94,16 +99,16 @@ def inicio():
   <section class="rejilla" aria-label="Ciclos">
 {chr(10).join(tarjetas)}
   </section>
-  <section class="aviso">
+{CURIOS_SECCION}  <section class="aviso">
     <h2>Conceptos que conectan las asignaturas</h2>
     <p>Las copias de seguridad, la monitorización o el almacenamiento aparecen en varias asignaturas desde ángulos distintos.
     La página <a href="conceptos.html">Relación entre asignaturas</a> enlaza cada concepto con el apartado donde se trabaja en cada una, y el <a href="mapa.html">mapa de conocimientos</a> muestra el recorrido de cada concepto (base, refuerzo y ampliación) e itinerarios entre asignaturas.</p>
   </section>
 </main>"""
-    return pagina("Inicio", "inicio", cuerpo, "Portal de apuntes de Formación Profesional de Informática por ciclos y asignaturas.")
+    return pagina("Inicio", "inicio", cuerpo, "Portal de apuntes de Formación Profesional de Informática por ciclos y asignaturas.", CURIOS_SCRIPT)
 
 
-def camino(c):
+def camino_lineal(c):
     """El camino del ciclo, en orden y con lo que viene después (datos de tools/fp_red.json, que genera red.py)."""
     red = json.loads((RAIZ / "tools" / "fp_red.json").read_text(encoding="utf-8"))
     cr = next((x for x in red["ciclos"] if x["id"] == c["id"]), None)
@@ -125,6 +130,60 @@ def camino(c):
     <p>De la primera asignatura a la especialización. En los apuntes de cada una tienes esta misma barra arriba, con la asignatura anterior y la siguiente.</p>
     {antes}<ol>{''.join(pasos)}</ol>
   </section>"""
+
+
+def camino(c):
+    """El camino del ciclo: los módulos de 1.º y de 2.º en dos columnas, con flechas solo de un módulo de 1.º a los de 2.º
+    que dependen de él (tools/fp_ciclos.json, campo «requiere»), y después la especialización (tools/fp_red.json)."""
+    red = json.loads((RAIZ / "tools" / "fp_red.json").read_text(encoding="utf-8"))
+    cr = next((x for x in red["ciclos"] if x["id"] == c["id"]), None)
+    cc = next((x for x in json.loads((RAIZ / "tools" / "fp_ciclos.json").read_text(encoding="utf-8"))["ciclos"] if x["id"] == c["id"]), None)
+    if not cr:
+        return ""
+    if not cc:
+        return camino_lineal(c)
+    asig = {a["id"]: a for a in red["asignaturas"]}
+
+    def caja(m, curso):
+        a = asig.get(m["a"])
+        req = m.get("requiere", [])
+        nec = f'<small class="req">Necesita {e(", ".join(req))}</small>' if req else ""
+        dato = f' data-m="{e(m["corto"])}"' + (f' data-req="{e("|".join(req))}"' if req else "")
+        cuerpo = f'<b>{e(m["corto"])}</b><span>{e(m["nombre"])}</span>{nec}'
+        if a:
+            return f'<li{dato}><a href="{a["url"]}">{cuerpo}</a></li>'
+        return f'<li{dato} class="sin"><div>{cuerpo}</div></li>'
+
+    cols = "".join(f'<div class="col"><h3>{"1.º" if k["curso"] == 1 else "2.º"} curso</h3><ol>{"".join(caja(m, k["curso"]) for m in k["modulos"])}</ol></div>'
+                   for k in cc["cursos"])
+    fuera = [p for p in cr["pasos"] if not p["propio"]]
+    esp = ""
+    if fuera:
+        esp = (f'<h3 class="despues">{e(fuera[0]["grupo"])}</h3><ul class="esp">'
+               + "".join(f'<li><a href="{asig[p["a"]]["url"]}"><small>{e(asig[p["a"]]["curso"])}</small>{e(asig[p["a"]]["corto"])}</a></li>' for p in fuera)
+               + "</ul>")
+    antes = ""
+    if cr.get("antes"):
+        antes = '<p class="vienes">Vienes de ' + ", ".join(f'<a href="{x["url"].rsplit("/", 1)[1]}">{e(x["sigla"])}</a>' for x in cr["antes"]) + "</p>"
+    return f"""  <section class="camino">
+    <h2>El camino del ciclo</h2>
+    <p>Los módulos de primero y de segundo. Cada flecha une un módulo de primero con uno de segundo que se apoya en él; los que no tienen flecha no dependen de ninguno. Los módulos con apuntes llevan enlace. Pasa el ratón por un módulo para ver solo sus flechas.</p>
+    {antes}<div class="ciclo-grafo">{cols}<svg class="flechas" aria-hidden="true"></svg></div>
+    {esp}
+  </section>
+  <script>
+(function(){{var g=document.querySelector(".ciclo-grafo");if(!g)return;var sv=g.querySelector("svg"),ns="http://www.w3.org/2000/svg";
+function dibuja(){{sv.innerHTML='<defs><marker id="pt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>';
+var cs=g.querySelectorAll(".col");if(cs.length<2||getComputedStyle(g).display!=="grid")return;var r0=g.getBoundingClientRect();sv.setAttribute("width",r0.width);sv.setAttribute("height",r0.height);
+var uno={{}};cs[0].querySelectorAll("li[data-m]").forEach(function(li){{uno[li.dataset.m]=li}});
+cs[1].querySelectorAll("li[data-req]").forEach(function(li){{li.dataset.req.split("|").forEach(function(k){{var o=uno[k];if(!o)return;var a=o.getBoundingClientRect(),b=li.getBoundingClientRect();
+var x1=a.right-r0.left,y1=a.top+a.height/2-r0.top,x2=b.left-r0.left-2,y2=b.top+b.height/2-r0.top,m=(x1+x2)/2;var p=document.createElementNS(ns,"path");
+p.setAttribute("d","M"+x1+" "+y1+"C"+m+" "+y1+" "+m+" "+y2+" "+x2+" "+y2);p.setAttribute("marker-end","url(#pt)");p.dataset.de=k;p.dataset.a=li.dataset.m;sv.appendChild(p)}})}})}}
+function marca(k){{g.classList.toggle("foco",!!k);sv.querySelectorAll("path[data-de]").forEach(function(p){{p.classList.toggle("on",!!k&&(p.dataset.de===k||p.dataset.a===k))}});
+g.querySelectorAll("li[data-m]").forEach(function(li){{var on=!k||li.dataset.m===k||[].some.call(sv.querySelectorAll("path.on"),function(p){{return p.dataset.de===li.dataset.m||p.dataset.a===li.dataset.m}});li.classList.toggle("apaga",!on)}})}}
+g.querySelectorAll("li[data-m]").forEach(function(li){{li.addEventListener("mouseenter",function(){{marca(li.dataset.m)}});li.addEventListener("mouseleave",function(){{marca(null)}});li.addEventListener("focusin",function(){{marca(li.dataset.m)}});li.addEventListener("focusout",function(){{marca(null)}})}});
+dibuja();addEventListener("resize",dibuja);if(document.fonts)document.fonts.ready.then(dibuja)}})();
+  </script>"""
 
 
 def ciclo(c):

@@ -65,7 +65,7 @@ ASIGNATURAS = {
     },
     "incidentes": {
         "nombre": "Incidentes de ciberseguridad", "codigo": "5021", "curso": "Curso de especialización", "horas": "120 h",
-        "web": GH + "Incidentes-Ciberseguridad/",
+        "web": GH + "Incidentes-Seguridad/",
         "resumen": "Prevención y concienciación, taxonomía y detección con Wazuh y Suricata, investigación con evidencias, respuesta y recuperación, y notificación a la AEPD e INCIBE-CERT.",
         "temas": ["Concienciación", "SIEM", "Evidencias", "Playbooks", "Notificación"],
     },
