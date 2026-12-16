@@ -63,6 +63,12 @@ ASIGNATURAS = {
         "resumen": "Git en equipo, pruebas y análisis automáticos, pipelines con GitHub Actions, imágenes firmadas, cola de fusión y avisos en el chat del equipo.",
         "temas": ["Git", "Pruebas", "GitHub Actions", "Artefactos", "ChatOps"],
     },
+    "incidentes": {
+        "nombre": "Incidentes de ciberseguridad", "codigo": "5021", "curso": "Curso de especialización", "horas": "120 h",
+        "web": GH + "Incidentes-Ciberseguridad/",
+        "resumen": "Prevención y concienciación, taxonomía y detección con Wazuh y Suricata, investigación con evidencias, respuesta y recuperación, y notificación a la AEPD e INCIBE-CERT.",
+        "temas": ["Concienciación", "SIEM", "Evidencias", "Playbooks", "Notificación"],
+    },
     "mantenimiento": {
         "nombre": "Mantenimiento del sistema de contenedores desplegado", "codigo": "5169", "curso": "Curso de especialización", "horas": "45 h",
         "web": GH + "Mantenimiento-Contenedores/",
@@ -109,7 +115,8 @@ CICLOS = [
      "nombre": "Cursos de especialización de FP", "tipo": "Grado superior · tras ASIR, DAM o DAW",
      "grupos": [("Despliegue de productos software en contenedores (RD 144/2026)", ["devops", "despliegue", "integracion", "mantenimiento"]),
                 ("Cursos de apoyo: contenedores desde cero", ["curso-docker", "curso-kubernetes"]),
-                ("Recursos y servicios en la nube (RD 145/2026)", ["bbdd-nube"])]},
+                ("Recursos y servicios en la nube (RD 145/2026)", ["bbdd-nube"]),
+                ("Ciberseguridad en entornos de las tecnologías de la información (RD 479/2020)", ["incidentes"])]},
     {"id": "master", "sigla": "Máster", "icono": "🎓", "color": "#6b6b6b",
      "nombre": "Máster de Profesorado de Secundaria", "tipo": "Especialidad de Informática · Universidad de Alicante",
      "grupos": [("Bloque II", ["aei"])]},
@@ -195,6 +202,7 @@ CONCEPTOS = [
         ("devops", "ud04-repositorios/ud04-teoria/#5-validación-calidad-seguridad-y-dependencias", "UD04 · Validación, seguridad y dependencias"),
         ("integracion", "ud02-validacion/ud02-teoria/#4-versiones-de-las-librerías", "UD02 · Versiones de las librerías bajo control")]),
     ("Copias de seguridad y recuperación", "De la copia de una base de datos a la política 3-2-1 de un servicio en producción.", [
+        ("incidentes", "ud04-respuesta/ud04-teoria/#2-ciberresiliencia", "UD04 · Copias 3-2-1-1-0 que resisten un ransomware"),
         ("gbd", "tema6-aseguramiento/", "Tema 6 · Aseguramiento"), ("sad", "ud02/", "UD02 · Seguridad pasiva y copias"),
         ("iaw", "ud05-administracion-cms/ud05-teoria/#4-copias-de-seguridad-ce-ra3d", "UD05 · Copias de WordPress: base de datos y wp-content"),
         ("iaw", "ud05-administracion-cms/ud05-practicas/#práctica-54--copias-de-seguridad-y-restauración", "UD05 · Script con WP-CLI, cron y prueba de restauración"),
@@ -213,11 +221,13 @@ CONCEPTOS = [
         ("curso-docker", "ud05-datos/ud05-teoria/#3-volúmenes", "UD05 · Volúmenes y montajes"),
         ("curso-kubernetes", "ud06-almacenamiento/ud06-teoria/#2-pv-pvc-y-storageclass", "UD06 · PV, PVC y StatefulSet")]),
     ("Criptografía y borrado seguro", "Cifrar para proteger y destruir la clave para borrar.", [
+        ("incidentes", "ud03-investigacion/ud03-teoria/#2-recoger-evidencias-orden-de-volatilidad", "UD03 · Hashes y cadena de custodia"),
         ("sad", "ud03/", "UD03 · Criptografía"),
         ("iaw", "ud01-servidores-web/ud01-teoria/#82-https", "UD01 · HTTPS con mkcert y Let's Encrypt"),
         ("iaw", "ud01-servidores-web/ud01-practicas/#práctica-14--https-y-endurecimiento", "UD01 · Certificados en Apache y cabeceras HSTS"),
         ("mantenimiento", "ud05-terminacion/ud05-teoria/#4-borrado-seguro-y-sus-límites", "UD05 · Borrado seguro y criptográfico")]),
     ("Fortificación y control de acceso", "Mínimo privilegio en el sistema operativo, en el contenedor y en el clúster.", [
+        ("incidentes", "ud01-prevencion/ud01-teoria/#3-normativa-de-protección-del-puesto-de-trabajo", "UD01 · Normativa del puesto de trabajo"),
         ("sad", "ud04/", "UD04 · Fortificación de hosts"),
         ("iaw", "ud01-servidores-web/ud01-teoria/#81-permisos-de-ficheros", "UD01 · Permisos del servidor web, nunca 777"),
         ("iaw", "ud01-servidores-web/ud01-practicas/#práctica-12--php-fpm-con-un-pool-por-aplicación", "UD01 · Un pool de PHP-FPM por aplicación"),
@@ -232,6 +242,8 @@ CONCEPTOS = [
         ("devops", "ud04-repositorios/ud04-teoria/#3-acceso-usuarios-perfiles-y-credenciales", "UD04 · Usuarios, perfiles y credenciales del repositorio"),
         ("integracion", "ud01-repositorios/ud01-teoria/#4-autenticación-y-autorización-de-las-integraciones", "UD01 · Permisos mínimos de las integraciones")]),
     ("Monitorización, detección y respuesta", "Observar el sistema, detectar lo anormal y actuar.", [
+        ("incidentes", "ud02-deteccion/ud02-teoria/#3-dónde-mirar-fuentes-y-herramientas-de-detección", "UD02 · SIEM e IDS: Wazuh y Suricata"),
+        ("incidentes", "ud04-respuesta/ud04-teoria/#1-los-playbooks", "UD04 · Playbooks de respuesta a incidentes"),
         ("sad", "ud05/", "UD05 · Monitorización y detección"),
         ("iaw", "ud05-administracion-cms/ud05-teoria/#8-informes-de-acceso-ce-ra3i", "UD05 · Registros de Apache e informes con GoAccess"),
         ("iaw", "ud07-ofimatica-web/ud07-practicas/#práctica-74--seguridad-del-acceso-y-de-las-comparticiones", "UD07 · Registro de auditoría de Nextcloud"),
@@ -243,6 +255,7 @@ CONCEPTOS = [
         ("devops", "ud06-automatizacion/ud06-teoria/#8-acciones-automáticas-ante-errores", "UD06 · Acciones automáticas ante errores"),
         ("integracion", "ud06-comunicacion/ud06-teoria/#3-notificaciones-que-sirven", "UD06 · Alertas y avisos en el chat del equipo")]),
     ("Cortafuegos y segmentación de red", "Del cortafuegos perimetral a las políticas de red entre contenedores.", [
+        ("incidentes", "ud03-investigacion/ud03-teoria/#5-contención", "UD03 · Aislar un equipo comprometido"),
         ("sad", "ud06/", "UD06 · Seguridad perimetral"),
         ("iaw", "ud01-servidores-web/ud01-practicas/#práctica-14--https-y-endurecimiento", "UD01 · ufw y acceso solo desde la red del laboratorio"),
         ("despliegue", "ud05-seguridad-monitorizacion/ud05-teoria/#6-políticas-de-red", "UD05 · NetworkPolicy"),
@@ -261,6 +274,8 @@ CONCEPTOS = [
         ("despliegue", "ud01-virtualizacion-ligera/ud01-practicas/#práctica-11--máquina-virtual-frente-a-contenedor", "UD01 · Máquina virtual frente a contenedor"),
         ("devops", "ud06-automatizacion/ud06-teoria/#5-reglas-de-seguridad-niveles-de-servicio-y-consumo", "UD06 · Niveles de servicio y límites de consumo")]),
     ("Riesgos, marco legal y protección de datos", "Qué obliga la ley y cómo se cumple al operar y al dar de baja un servicio.", [
+        ("incidentes", "ud05-notificacion/ud05-teoria/#3-notificación-a-las-autoridades", "UD05 · Notificar a la AEPD e INCIBE-CERT"),
+        ("incidentes", "ud01-prevencion/ud01-teoria/#2-principios-generales-de-seguridad", "UD01 · Política de seguridad de la organización"),
         ("sad", "ud01/", "UD01 · Riesgos y marco legal"),
         ("iaw", "ud05-administracion-cms/ud05-teoria/#8-informes-de-acceso-ce-ra3i", "UD05 · Las IP de los registros son datos personales"),
         ("iaw", "ud07-ofimatica-web/ud07-teoria/#2-clasificación-de-las-aplicaciones-ce-ra4b", "UD07 · Soberanía de los datos: SaaS o autoalojado"),
@@ -284,6 +299,8 @@ CONCEPTOS = [
         ("bbdd-nube", "ud07-analitica-olap/ud07-teoria/#11-data-lake-almacén-de-datos-y-lakehouse", "UD07 · Data lake, almacén de datos y lakehouse"),
         ("bbdd", "ud06-consultas/ud06-teoria-avanzada/#9-funciones-analíticas", "UD06 · Funciones analíticas en SQL")]),
     ("Ciberseguridad: amenazas y protección", "Las amenazas a una organización digital y cómo se protege un sistema real.", [
+        ("incidentes", "ud02-deteccion/ud02-teoria/#1-la-taxonomía-de-incidentes", "UD02 · Taxonomía de incidentes"),
+        ("incidentes", "ud01-prevencion/ud01-teoria/#4-el-factor-humano-y-la-ingeniería-social", "UD01 · Ingeniería social y concienciación"),
         ("digitalizacion", "ud06/", "UD06 · Ciberseguridad"), ("sad", "ud01/", "UD01 · Riesgos, amenazas y marco legal"),
         ("sad", "ud04/", "UD04 · Fortificación de hosts"), ("despliegue", "ud05-seguridad-monitorizacion/", "UD05 · Seguridad de contenedores")]),
     ("Diseño de bases de datos: E/R y normalización", "Del problema real al diagrama E/R, de ahí a las tablas y, normalizando, a un diseño sin anomalías.", [
@@ -327,6 +344,7 @@ CONCEPTOS = [
         ("sad", "ud06/ud06-practicas/#práctica-610--vpn-de-acceso-remoto-con-wireguard", "UD06 · VPN de acceso remoto con WireGuard"),
         ("bbdd-nube", "ud06-nube-hibrida/ud06-practicas/#práctica-62--vpn-wireguard-entre-la-oficina-y-la-vpc", "UD06 · VPN WireGuard entre la oficina y la VPC")]),
     ("Autenticación y MFA", "Demostrar quién eres: contraseñas, segundo factor y autenticación centralizada.", [
+        ("incidentes", "ud01-prevencion/ud01-teoria/#4-el-factor-humano-y-la-ingeniería-social", "UD01 · Phishing y fatiga de MFA"),
         ("gbd", "tema1-introduccion/teoria/#71-control-de-acceso-autenticación-y-cifrado", "Tema 1 · Control de acceso y autenticación"),
         ("bbdd", "ud09-nosql/ud09-teoria/#101-autenticación-el-problema-real", "UD09 · Autenticación en MongoDB"),
         ("iaw", "ud02-php/ud02-teoria/#9-autenticación-y-control-de-acceso-ce-ra5h", "UD02 · Autenticación en PHP"),
@@ -336,6 +354,7 @@ CONCEPTOS = [
         ("digitalizacion", "ud06/05-5-contrasenas-y-autenticacion/#53-autenticación-multifactor-mfa", "UD06 · Autenticación multifactor"),
         ("integracion", "ud01-repositorios/ud01-teoria/#4-autenticación-y-autorización-de-las-integraciones", "UD01 · Tokens y claves de las integraciones")]),
     ("Registros (logs) y auditoría", "Qué ha pasado, cuándo y quién: leer, centralizar y conservar los registros.", [
+        ("incidentes", "ud03-investigacion/ud03-teoria/#3-analizar-las-evidencias", "UD03 · Analizar registros y reconstruir la línea temporal"),
         ("iaw", "ud01-servidores-web/ud01-ejemplos/#ejemplo-18--leer-una-línea-del-registro-de-errores", "UD01 · Leer el registro de errores"),
         ("iaw", "ud07-ofimatica-web/ud07-ejemplos/#ejemplo-711--buscar-en-el-registro-de-auditoría", "UD07 · Buscar en el registro de auditoría"),
         ("sad", "ud04/ud04-teoria/#10-registros-logs-y-auditoría", "UD04 · Registros y auditoría"),
