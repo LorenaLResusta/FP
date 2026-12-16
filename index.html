@@ -55,6 +55,12 @@
       <p class="tipo">Especialidad de Informática · Universidad de Alicante · 1 asignatura</p>
     </a>
   </section>
+  <section class="curios" aria-labelledby="curios-t">
+    <h2 id="curios-t">Curiosidades y casos reales</h2>
+    <p class="curios-intro">Cada unidad de los apuntes incluye un <b>«¿Sabías que…?»</b> y un <b>caso real</b>, todos con su fuente. Aquí tienes dos al azar.</p>
+    <div class="fpc-par" id="fpc-par" aria-live="polite"></div>
+    <button type="button" class="boton boton-sec" id="fpc-otra">Ver otros dos ↻</button>
+  </section>
   <section class="aviso">
     <h2>Conceptos que conectan las asignaturas</h2>
     <p>Las copias de seguridad, la monitorización o el almacenamiento aparecen en varias asignaturas desde ángulos distintos.
@@ -66,5 +72,14 @@
 <footer>
   <p>Lorena López Resusta · Apuntes de Formación Profesional de Informática · Curso 2026/27</p>
 </footer>
+<script src="js/curiosidades.js"></script>
+<script>
+(function(){var L=window.FPC||[],par=document.getElementById("fpc-par"),b=document.getElementById("fpc-otra");if(!L.length||!par)return;
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function una(tipo){var l=L.filter(function(x){return x.tipo===tipo});var x=l[Math.floor(Math.random()*l.length)];var s=tipo==="sabias";
+return '<article class="fpc fpc-'+tipo+'"><p class="fpc-et"><span aria-hidden="true">'+(s?"💡":"🌍")+'</span>'+(s?"¿Sabías que…?":"Caso real")+'</p><h3>'+esc(x.titulo)+'</h3><p>'+esc(x.texto)+'</p><p class="fpc-f">Fuente: <a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.fuente)+'</a> ↗</p><p class="fpc-a"><a href="'+esc(x.w)+'">En los apuntes de '+esc(x.a)+' →</a></p></article>'}
+function pinta(){par.innerHTML=una("sabias")+una("caso")}
+pinta();b.addEventListener("click",pinta)})();
+</script>
 </body>
 </html>
