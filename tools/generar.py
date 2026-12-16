@@ -16,6 +16,11 @@ from datos import ASIGNATURAS, CICLOS, CONCEPTOS  # noqa: E402
 RAIZ = Path(__file__).resolve().parent.parent
 
 
+# Sección «Curiosidades y casos reales» de la portada (datos en js/curiosidades.js, de tools/curiosidades.py)
+CURIOS_SECCION = '  <section class="curios" aria-labelledby="curios-t">\n    <h2 id="curios-t">Curiosidades y casos reales</h2>\n    <p class="curios-intro">Cada unidad de los apuntes incluye un <b>«¿Sabías que…?»</b> y un <b>caso real</b>, todos con su fuente. Aquí tienes dos al azar.</p>\n    <div class="fpc-par" id="fpc-par" aria-live="polite"></div>\n    <button type="button" class="boton boton-sec" id="fpc-otra">Ver otros dos ↻</button>\n  </section>\n'
+CURIOS_SCRIPT = '<script src="js/curiosidades.js"></script>\n<script>\n(function(){var L=window.FPC||[],par=document.getElementById("fpc-par"),b=document.getElementById("fpc-otra");if(!L.length||!par)return;\nfunction esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",\'"\':"&quot;"}[c]})}\nfunction una(tipo){var l=L.filter(function(x){return x.tipo===tipo});var x=l[Math.floor(Math.random()*l.length)];var s=tipo==="sabias";\nreturn \'<article class="fpc fpc-\'+tipo+\'"><p class="fpc-et"><span aria-hidden="true">\'+(s?"💡":"🌍")+\'</span>\'+(s?"¿Sabías que…?":"Caso real")+\'</p><h3>\'+esc(x.titulo)+\'</h3><p>\'+esc(x.texto)+\'</p><p class="fpc-f">Fuente: <a href="\'+esc(x.url)+\'" target="_blank" rel="noopener">\'+esc(x.fuente)+\'</a> ↗</p><p class="fpc-a"><a href="\'+esc(x.w)+\'">En los apuntes de \'+esc(x.a)+\' →</a></p></article>\'}\nfunction pinta(){par.innerHTML=una("sabias")+una("caso")}\npinta();b.addEventListener("click",pinta)})();\n</script>\n'
+
+
 def secuencia():
     return [("index.html", "Inicio", "inicio")] + [(f"{c['id']}.html", c["sigla"], c["id"]) for c in CICLOS] \
         + [("conceptos.html", "Relación entre asignaturas", "conceptos"), ("mapa.html", "Mapa de conocimientos", "mapa")]
@@ -30,7 +35,7 @@ def anterior_siguiente(activo):
     return f'<nav class="pn" aria-label="Navegación entre páginas">{ant}{sig}</nav>'
 
 
-def pagina(titulo, activo, cuerpo, descripcion):
+def pagina(titulo, activo, cuerpo, descripcion, pie=""):
     menu = "\n".join(
         f'    <a href="{h}"{" aria-current=\"page\"" if k == activo else ""}>{e(t)}</a>' for h, t, k in secuencia())
     return f"""<!DOCTYPE html>
@@ -57,7 +62,7 @@ def pagina(titulo, activo, cuerpo, descripcion):
 <footer>
   <p>Lorena López Resusta · Apuntes de Formación Profesional de Informática · Curso 2026/27</p>
 </footer>
-</body>
+{pie}</body>
 </html>
 """
 
@@ -94,13 +99,13 @@ def inicio():
   <section class="rejilla" aria-label="Ciclos">
 {chr(10).join(tarjetas)}
   </section>
-  <section class="aviso">
+{CURIOS_SECCION}  <section class="aviso">
     <h2>Conceptos que conectan las asignaturas</h2>
     <p>Las copias de seguridad, la monitorización o el almacenamiento aparecen en varias asignaturas desde ángulos distintos.
     La página <a href="conceptos.html">Relación entre asignaturas</a> enlaza cada concepto con el apartado donde se trabaja en cada una, y el <a href="mapa.html">mapa de conocimientos</a> muestra el recorrido de cada concepto (base, refuerzo y ampliación) e itinerarios entre asignaturas.</p>
   </section>
 </main>"""
-    return pagina("Inicio", "inicio", cuerpo, "Portal de apuntes de Formación Profesional de Informática por ciclos y asignaturas.")
+    return pagina("Inicio", "inicio", cuerpo, "Portal de apuntes de Formación Profesional de Informática por ciclos y asignaturas.", CURIOS_SCRIPT)
 
 
 def camino(c):
