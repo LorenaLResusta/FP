@@ -820,6 +820,64 @@ CURIOSIDADES = {
               "GitLab · Postmortem of database outage of January 31", "https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/"),
         ],
     },
+    "redes": {
+        "ud01-redes": [
+            i(S, "Ethernet nació en una oficina de Xerox",
+              "Robert Metcalfe describió Ethernet en 1973 en el centro de investigación Xerox PARC para unir los ordenadores y las impresoras láser de la oficina por un cable coaxial compartido. Aquella red de 2,94 Mb/s es la antepasada directa del cable que hoy llega a tu PC.",
+              "Wikipedia · Ethernet", "https://es.wikipedia.org/wiki/Ethernet"),
+            i(C, "Medio continente sin Internet por unos cables cortados",
+              "Entre enero y febrero de 2008 se dañaron varios cables submarinos en el Mediterráneo, cerca de Alejandría, y en Oriente Medio. Egipto, India, Pakistán y los países del golfo perdieron gran parte de su conexión internacional durante días: los medios físicos también fallan.",
+              "Wikipedia · 2008 submarine cable disruption", "https://en.wikipedia.org/wiki/2008_submarine_cable_disruption"),
+        ],
+        "ud02-integracion": [
+            i(S, "Las direcciones IPv4 se acabaron en 2011",
+              "El 3 de febrero de 2011 la IANA entregó los últimos bloques /8 de IPv4 a los registros regionales. Desde entonces conseguir direcciones nuevas es cada vez más difícil, y por eso existen las privadas, NAT e IPv6.",
+              "Wikipedia · Agotamiento de las direcciones IPv4", "https://es.wikipedia.org/wiki/Agotamiento_de_las_direcciones_IPv4"),
+            i(C, "KRACK: el día que WPA2 dejó de ser intocable",
+              "En 2017 el investigador Mathy Vanhoef publicó KRACK, un ataque contra el saludo de cuatro pasos de WPA2 que permitía descifrar tráfico wifi en casi cualquier dispositivo. Los fabricantes tuvieron que parchear móviles, portátiles y puntos de acceso, y el fallo impulsó WPA3.",
+              "KRACK Attacks", "https://www.krackattacks.com/"),
+        ],
+        "ud03-conmutadores": [
+            i(S, "Spanning Tree tiene hasta un poema",
+              "Radia Perlman inventó el algoritmo de Spanning Tree en 1985, cuando trabajaba en DEC. Lo explicó con un poema, «Algorhyme», que empieza: «I think that I shall never see a graph more lovely than a tree». La llaman a menudo «la madre de Internet».",
+              "Wikipedia · Radia Perlman", "https://en.wikipedia.org/wiki/Radia_Perlman"),
+            i(C, "Un hospital, cuatro días en papel por un bucle",
+              "En noviembre de 2002 la red del Beth Israel Deaconess Medical Center de Boston se colapsó durante cuatro días por un bucle de Spanning Tree en una red plana de capa 2 que había crecido sin diseño. El hospital volvió a las recetas y los historiales en papel.",
+              "CIO · All Systems Down", "https://community.cisco.com/legacyfs/online/legacy/0/9/8/140890-All%20Systems%20Down%20-%20Scott%20Berinato(CIO).pdf"),
+        ],
+        "ud04-routers": [
+            i(S, "Cisco nació de dos redes que no se entendían",
+              "Leonard Bosack y Sandy Lerner trabajaban en la Universidad de Stanford, en departamentos con redes distintas. Para conectarlas desarrollaron un router multiprotocolo y en 1984 fundaron Cisco, cuyo nombre viene de San Francisco.",
+              "Wikipedia · Cisco Systems", "https://es.wikipedia.org/wiki/Cisco_Systems"),
+            i(C, "Pakistán dejó sin YouTube a medio mundo",
+              "El 24 de febrero de 2008 Pakistan Telecom creó una ruta para bloquear YouTube en su país, pero la anunció a su proveedor y este al resto de Internet. Durante unas dos horas el tráfico de YouTube de medio mundo acabó en Pakistán. Una ruta mal filtrada se propaga muy lejos.",
+              "RIPE NCC · YouTube Hijacking", "https://www.ripe.net/publications/news/youtube-hijacking-a-ripe-ncc-ris-case-study/"),
+        ],
+        "ud05-vlan": [
+            i(S, "Por qué hay 4094 VLAN",
+              "La etiqueta 802.1Q reserva 12 bits para el número de VLAN: 2¹² = 4096 valores, de los que el 0 y el 4095 están reservados. Por eso un conmutador admite como mucho 4094 VLAN.",
+              "Wikipedia · IEEE 802.1Q", "https://es.wikipedia.org/wiki/IEEE_802.1Q"),
+            i(C, "Del aire acondicionado a las cajas registradoras",
+              "En 2013 los atacantes que robaron 40 millones de tarjetas a la cadena Target entraron con las credenciales de una empresa de climatización. Una red sin segmentar les permitió llegar desde ahí a los terminales de pago: separar redes con VLAN y filtros lo habría puesto mucho más difícil.",
+              "Computerworld · Target breach and network segmentation", "https://www.computerworld.com/article/1517305/target-breach-happened-because-of-a-basic-network-segmentation-error.html"),
+        ],
+        "ud06-enrutamiento": [
+            i(S, "El algoritmo de OSPF se inventó en una terraza",
+              "Edsger Dijkstra contó que diseñó su algoritmo del camino más corto en 1956 en unos veinte minutos, sentado en la terraza de un café de Ámsterdam y sin lápiz ni papel. OSPF lo ejecuta cada vez que cambia la red.",
+              "Wikipedia · Dijkstra's algorithm", "https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm"),
+            i(C, "Facebook desapareció de Internet seis horas",
+              "El 4 de octubre de 2021 un comando de mantenimiento desconectó toda la red troncal de Facebook. Sus servidores DNS retiraron sus anuncios BGP y Facebook, Instagram y WhatsApp dejaron de existir para el resto de Internet durante unas seis horas.",
+              "Meta Engineering · More details about the October 4 outage", "https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/"),
+        ],
+        "ud07-acceso-internet": [
+            i(S, "NAT iba a ser algo temporal",
+              "NAT se describió en 1994 en el RFC 1631 como una solución a corto plazo mientras llegaba un protocolo con más direcciones. Tres décadas después casi todas las casas y empresas siguen saliendo a Internet con PAT.",
+              "RFC Editor · RFC 1631", "https://www.rfc-editor.org/rfc/rfc1631"),
+            i(C, "7,5 millones de dólares por direcciones IP",
+              "En 2011 Microsoft compró a la quebrada Nortel 666 624 direcciones IPv4 por 7,5 millones de dólares, unos 11 dólares cada una. Fue la prueba de que las direcciones públicas ya eran un recurso escaso con precio de mercado.",
+              "The Next Web · Microsoft buys 666,624 IPv4 addresses", "https://thenextweb.com/news/microsoft-just-scooped-up-666624-ipv4-addresses-for-7-5-million"),
+        ],
+    },
 }
 
 # Carpeta del repositorio de cada asignatura y su carpeta de contenido en castellano
@@ -830,6 +888,7 @@ REPOS = {
     "despliegue": ("Despliegue-Contenedores", "content.es"), "mantenimiento": ("Mantenimiento-Contenedores", "content.es"),
     "bbdd-nube": ("BBDD-Nube", "content.es"), "digitalizacion": ("Digitalizacion", "content"),
     "devops": ("Metodologia-DevOps", "content.es"), "integracion": ("Integracion-Continua", "content.es"),
+    "redes": ("Planificacion-Redes", "content.es"),
 }
 
 
