@@ -206,12 +206,7 @@ def camino(c):
 
     cols = "".join(f'<div class="col"><h3>{"1.º" if k["curso"] == 1 else "2.º"} curso</h3><ol>{"".join(caja(m, k["curso"]) for m in k["modulos"])}</ol></div>'
                    for k in cc["cursos"])
-    fuera = [p for p in cr["pasos"] if not p["propio"]]
-    esp = ""
-    if fuera:
-        esp = (f'<h3 class="despues">{e(fuera[0]["grupo"])}</h3><ul class="esp">'
-               + "".join(f'<li><a href="{asig[p["a"]]["url"]}" title="{e(asig[p["a"]].get("nombre", asig[p["a"]]["corto"]))}"><small>{e(asig[p["a"]]["curso"])}</small>{e(asig[p["a"]]["corto"])}</a></li>' for p in fuera)
-               + "</ul>")
+    esp = esp_por_curso() if any(not p["propio"] for p in cr["pasos"]) else ""
     antes = ""
     if cr.get("antes"):
         antes = '<p class="vienes">Vienes de ' + ", ".join(f'<a href="{x["url"].rsplit("/", 1)[1]}" title="{e(next((c["nombre"] for c in CICLOS if c["sigla"] == x["sigla"]), x["sigla"]))}">{e(x["sigla"])}</a>' for x in cr["antes"]) + "</p>"
@@ -236,9 +231,90 @@ dibuja();addEventListener("resize",dibuja);if(document.fonts)document.fonts.read
   </script>"""
 
 
+def cursos_gva():
+    """Los cursos de especialización de la GVA con todos sus módulos (tools/fp_cursos.json, el mismo orden que el menú de las webs)."""
+    return json.loads((RAIZ / "tools" / "fp_cursos.json").read_text(encoding="utf-8"))
+
+
+def url_asig(clave):
+    red = json.loads((RAIZ / "tools" / "fp_red.json").read_text(encoding="utf-8"))
+    a = next((x for x in red["asignaturas"] if x["id"] == clave), None)
+    return a["url"] if a else None
+
+
+def corto(clave):
+    red = json.loads((RAIZ / "tools" / "fp_red.json").read_text(encoding="utf-8"))
+    return next((x["corto"] for x in red["asignaturas"] if x["id"] == clave), None)
+
+
+def esp_por_curso():
+    """Bloque «Después del ciclo» de las páginas de ciclo: cada curso de especialización con sus módulos con apuntes."""
+    d = cursos_gva()
+    filas = []
+    for c in d["cursos"]:
+        con = [(m, url_asig(m["a"])) for m in c["modulos"] if m["a"]]
+        con = [(m, u) for m, u in con if u]
+        sin = len(c["modulos"]) - len(con)
+        chips = "".join(f'<li><a href="{u}" title="{e(m["nombre"])}"><small>{e(m["cod"])}</small>{e(corto(m["a"]) or m["nombre"])}</a></li>' for m, u in con)
+        resto = f'<li class="sin"><a href="especializacion.html#{slug(c["corto"])}">{"+ " + str(sin) if con else str(sin)} módulo{"s" if sin != 1 else ""} sin apuntes todavía</a></li>' if sin else ""
+        filas.append(f'<div class="esp-curso"><h4><a href="especializacion.html#{slug(c["corto"])}" title="{e(c["nombre"])}">{e(c["corto"])}</a></h4><ul class="esp">{chips}{resto}</ul></div>')
+    apoyo = [(x, url_asig(x["a"])) for x in d.get("apoyo", [])]
+    ap = "".join(f'<li><a href="{u}"><small>{e(x["desc"])}</small>{e(x["nombre"])}</a></li>' for x, u in apoyo if u)
+    if ap:
+        filas.append(f'<div class="esp-curso"><h4><a href="especializacion.html#cursos-de-apoyo">Cursos de apoyo</a></h4><ul class="esp">{ap}</ul></div>')
+    return '<h3 class="despues">Después del ciclo · Cursos de especialización</h3><div class="esp-cursos">' + "".join(filas) + "</div>"
+
+
+def especializacion(c):
+    """Página de especialización: un apartado por curso de la GVA con todos sus módulos (los que no tienen apuntes, en gris)."""
+    d = cursos_gva()
+    cols, secciones = [], []
+    for k in d["cursos"]:
+        lis, tarjetas = [], []
+        for m in k["modulos"]:
+            u = url_asig(m["a"]) if m["a"] else None
+            cuerpo = f'<b>{e(m["cod"])}</b><span>{e(m["nombre"])}</span>'
+            lis.append(f'<li><a href="{u}">{cuerpo}</a></li>' if u else f'<li class="sin"><div>{cuerpo}</div></li>')
+            if u and m["a"] in ASIGNATURAS:
+                tarjetas.append(tarjeta_asignatura(m["a"]))
+            else:
+                tarjetas.append(f"""      <article class="asignatura sin">
+        <p class="datos">Módulo {e(m['cod'])} · {e(m['horas'])}</p>
+        <h3>{e(m['nombre'])}</h3>
+        <p>Sin apuntes todavía.</p>
+      </article>""")
+        n = sum(1 for m in k["modulos"] if m["a"] and url_asig(m["a"]))
+        cols.append(f'<div class="col"><h3><a href="#{slug(k["corto"])}">{e(k["corto"])}</a> <small>{n}/{len(k["modulos"])}</small></h3><ol>{"".join(lis)}</ol></div>')
+        secciones.append(f"""  <section id="{slug(k['corto'])}">
+    <h2>{e(k['nombre'])}</h2>
+    <p class="ce-datos">{len(k['modulos'])} módulos · {n} con apuntes · <a href="{e(k['gva'])}" target="_blank" rel="noopener">Ficha del curso en la GVA ↗</a></p>
+    <div class="asignaturas">
+{chr(10).join(tarjetas)}
+    </div>
+  </section>""")
+    apoyo = next((ks for t, ks in c["grupos"] if t.startswith("Cursos de apoyo")), [])
+    if apoyo:
+        secciones.append(f"""  <section id="cursos-de-apoyo">
+    <h2>Cursos de apoyo: Git y contenedores desde cero</h2>
+    <p class="ce-datos">No son módulos oficiales: preparan lo que dan por sabido los cursos de especialización.</p>
+    <div class="asignaturas">
+{chr(10).join(tarjeta_asignatura(x) for x in apoyo)}
+    </div>
+  </section>""")
+    vista = f"""  <section class="camino">
+    <h2>Los cursos de un vistazo</h2>
+    <p>Cada columna es un curso de especialización con sus módulos. Los que tienen apuntes llevan enlace; los demás aparecen en gris hasta que se publiquen.</p>
+    <div class="ciclo-grafo cursos-grafo">{''.join(cols)}</div>
+  </section>"""
+    return vista, secciones
+
+
 def ciclo(c):
     grupos = []
-    for titulo, claves in c["grupos"]:
+    vista = None
+    if c["id"] == "especializacion":
+        vista, grupos = especializacion(c)
+    for titulo, claves in ([] if vista else c["grupos"]):
         grupos.append(f"""  <section>
     <h2>{e(titulo)}</h2>
     <div class="asignaturas">
@@ -253,7 +329,7 @@ def ciclo(c):
   <p>{e(c['nombre'])} · {e(c['tipo'])}</p>
 </header>
 <main>
-{camino(c)}
+{vista or camino(c)}
 {chr(10).join(grupos)}
   <section class="aviso">
     <h2>Conceptos compartidos con otras asignaturas</h2>
