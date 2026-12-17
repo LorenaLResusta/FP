@@ -3,7 +3,13 @@
 (asignatura, ruta dentro de su web, título de la práctica). Las genera red.py en fp_red.json («practicas») y en mapa.html.
 """
 PRACTICAS = {
+    'Formatos de intercambio: XML y JSON': [
+        ('acceso', 'ud01-ficheros/ud01-practicas/#práctica-15--el-catálogo-en-xml-con-dom-y-stax', 'Práctica 1.5 · El catálogo en XML con DOM y StAX'),
+        ('acceso', 'ud01-ficheros/ud01-practicas/#práctica-17--cambiar-de-formato-xslt-y-json', 'Práctica 1.7 · Cambiar de formato: XSLT y JSON'),
+    ],
     'Bases de datos relacionales y SQL': [
+        ('acceso', 'ud02-conectores/ud02-practicas/#práctica-25--consultas-e-informes', 'Práctica 2.5 · Consultas e informes'),
+        ('acceso', 'ud03-orm/ud03-practicas/#práctica-35--consultas-jpql-y-sql-nativo', 'Práctica 3.5 · Consultas JPQL y SQL nativo'),
         ('gbd', 'tema3-diseno-fisico/practicas/#práctica-31--primeras-tablas-y-restricciones-en-oracle', 'Práctica 3.1 · Primeras tablas y restricciones en Oracle'),
         ('gbd', 'tema4-consultas/una-tabla-practicas/#práctica-41--primeras-consultas-y-herramientas', 'Práctica 4.1 · Primeras consultas y herramientas'),
         ('gbd', 'tema5-modificacion/dml-practicas/#práctica-52--copias-históricos-e-insert--select', 'Práctica 5.2 · Copias, históricos e INSERT … SELECT'),
@@ -16,6 +22,7 @@ PRACTICAS = {
         ('bbdd-nube', 'ud04-bases-datos/ud04-practicas/#práctica-42--usuarios-tls-y-auditoría', 'Práctica 4.2 · Usuarios, TLS y auditoría'),
     ],
     'Programar en el servidor': [
+        ('acceso', 'ud02-conectores/ud02-practicas/#práctica-27--procedimientos-almacenados-y-pool', 'Práctica 2.7 · Procedimientos almacenados y pool'),
         ('bbdd', 'ud08-plsql/ud08-practicas/#práctica-83--procedimiento-de-matrícula-con-excepciones', 'Práctica 8.3 · Procedimiento de matrícula con excepciones'),
         ('bbdd', 'ud08-plsql/ud08-practicas/#práctica-85--disparadores-de-integridad-y-auditoría', 'Práctica 8.5 · Disparadores de integridad y auditoría'),
         ('iaw', 'ud01-servidores-web/ud01-practicas/#práctica-12--php-fpm-con-un-pool-por-aplicación', 'Práctica 1.2 · PHP-FPM con un pool por aplicación'),
@@ -24,6 +31,8 @@ PRACTICAS = {
         ('asgbd', 'tema4-automatizacion/practicas/#práctica-42--informe-diario-y-auditoría-de-ddl', 'Práctica 4.2 · Informe diario y auditoría de DDL'),
     ],
     'Transacciones e integridad de los datos': [
+        ('acceso', 'ud02-conectores/ud02-practicas/#práctica-26--préstamos-concurrentes', 'Práctica 2.6 · Préstamos concurrentes'),
+        ('acceso', 'ud03-orm/ud03-practicas/#práctica-36--transacciones-y-bloqueo-optimista', 'Práctica 3.6 · Transacciones y bloqueo optimista'),
         ('gbd', 'tema2-diseno-logico/relacional-practicas/#práctica-216--simulador-de-integridad-referencial', 'Práctica 2.16 · Simulador de integridad referencial'),
         ('gbd', 'tema5-modificacion/dml-practicas/#práctica-54--laboratorio-de-transacciones', 'Práctica 5.4 · Laboratorio de transacciones'),
         ('gbd', 'tema5-modificacion/dml-practicas/#práctica-55--dos-sesiones-un-dato-concurrencia-y-bloqueos', 'Práctica 5.5 · Dos sesiones, un dato: concurrencia y bloqueos'),
@@ -52,6 +61,7 @@ PRACTICAS = {
         ('sad', 'ud03/ud03-practicas/#práctica-34--almacenamiento-seguro-de-contraseñas', 'Práctica 3.4 · Almacenamiento seguro de contraseñas'),
     ],
     'Seguridad de aplicaciones web': [
+        ('acceso', 'ud02-conectores/ud02-practicas/#práctica-24--altas-bajas-y-cambios-sin-inyección', 'Práctica 2.4 · Altas, bajas y cambios sin inyección'),
         ('iaw', 'ud02-php/ud02-practicas/#práctica-24--cookies-y-sesiones', 'Práctica 2.4 · Cookies y sesiones'),
         ('iaw', 'ud02-php/ud02-practicas/#práctica-25--inicio-de-sesión-con-roles', 'Práctica 2.5 · Inicio de sesión con roles'),
         ('iaw', 'ud03-php-bases-datos/ud03-practicas/#práctica-34--inyección-sql-ataque-y-defensa', 'Práctica 3.4 · Inyección SQL: ataque y defensa'),
@@ -199,6 +209,8 @@ PRACTICAS = {
         ('bbdd', 'ud05-ddl-dcl/ud05-practicas/#práctica-52--del-diagrama-de-chen-al-ddl-de-oracle', 'Práctica 5.2 · Del diagrama de Chen al DDL de Oracle'),
     ],
     'Bases de datos NoSQL': [
+        ('acceso', 'ud05-bd-documentales/ud05-practicas/#práctica-54--crud-con-el-driver-de-java', 'Práctica 5.4 · CRUD con el driver de Java'),
+        ('acceso', 'ud05-bd-documentales/ud05-practicas/#práctica-55--agregaciones-e-índices', 'Práctica 5.5 · Agregaciones e índices'),
         ('bbdd', 'ud09-nosql/ud09-practicas/#práctica-91--puesta-en-marcha-de-mongodb', 'Práctica 9.1 · Puesta en marcha de MongoDB'),
         ('bbdd', 'ud09-nosql/ud09-practicas/#práctica-93--consultas-con-operadores-subdocumentos-y-arrays', 'Práctica 9.3 · Consultas con operadores, subdocumentos y arrays'),
         ('bbdd', 'ud09-nosql/ud09-practicas/#práctica-96--otros-modelos-clave-valor-y-grafos', 'Práctica 9.6 · Otros modelos: clave-valor y grafos'),
@@ -298,6 +310,7 @@ PRACTICAS = {
         ('devops', 'ud04-repositorios/ud04-practicas/#práctica-42--proteger-la-rama-principal', 'Práctica 4.2 · Proteger la rama principal'),
     ],
     'Pruebas y calidad del software': [
+        ('acceso', 'ud06-componentes/ud06-practicas/#práctica-64--pruebas-de-contrato-con-testcontainers', 'Práctica 6.4 · Pruebas de contrato con Testcontainers'),
         ('integracion', 'ud02-validacion/ud02-practicas/#práctica-21--pruebas-unitarias-y-cobertura', 'Práctica 2.1 · Pruebas unitarias y cobertura'),
         ('integracion', 'ud02-validacion/ud02-practicas/#práctica-22--sintaxis-y-semántica-automáticas', 'Práctica 2.2 · Sintaxis y semántica automáticas'),
         ('integracion', 'ud03-pipelines/ud03-practicas/#práctica-32--pruebas-de-integración-con-servicios-reales', 'Práctica 3.2 · Pruebas de integración con servicios reales'),

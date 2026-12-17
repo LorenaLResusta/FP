@@ -379,5 +379,22 @@
  "UD03 · Responsabilidad penal de la empresa": "UD03 · Responsabilitat penal de l'empresa",
  "UD05 · Mapa normativo: ENS, NIS2, CRA y DORA": "UD05 · Mapa normatiu: ENS, NIS2, CRA i DORA",
  "UD05 · Esquema Nacional de Seguridad": "UD05 · Esquema Nacional de Seguretat",
- "Compliance y buen gobierno, sistema de cumplimiento con ISO 37301 e ISO 31000, responsabilidad penal y antisoborno, protección de datos (RGPD) y normativa de ciberseguridad (ENS, NIS2, CRA) con vigilancia del BOE.": "Compliance i bon govern, sistema de compliment amb ISO 37301 i ISO 31000, responsabilitat penal i antisuborn, protecció de dades (RGPD) i normativa de ciberseguretat (ENS, NIS2, CRA) amb vigilància del BOE."
+ "Compliance y buen gobierno, sistema de cumplimiento con ISO 37301 e ISO 31000, responsabilidad penal y antisoborno, protección de datos (RGPD) y normativa de ciberseguridad (ENS, NIS2, CRA) con vigilancia del BOE.": "Compliance i bon govern, sistema de compliment amb ISO 37301 i ISO 31000, responsabilitat penal i antisuborn, protecció de dades (RGPD) i normativa de ciberseguretat (ENS, NIS2, CRA) amb vigilància del BOE.",
+ "UD02 · SQL desde Java con JDBC": "UD02 · SQL des de Java amb JDBC",
+ "UD03 · Mapeo objeto-relacional con JPA e Hibernate": "UD03 · Mapatge objecte-relacional amb JPA i Hibernate",
+ "UD02 · Llamar a procedimientos almacenados desde Java": "UD02 · Cridar procediments emmagatzemats des de Java",
+ "UD02 · Transacciones con JDBC": "UD02 · Transaccions amb JDBC",
+ "UD03 · Bloqueo optimista y pesimista con JPA": "UD03 · Bloqueig optimista i pessimista amb JPA",
+ "UD02 · PreparedStatement frente a la inyección SQL": "UD02 · PreparedStatement davant la injecció SQL",
+ "UD05 · Modelo documental: incrustar o referenciar": "UD05 · Model documental: incrustar o referenciar",
+ "UD05 · MongoDB desde Java": "UD05 · MongoDB des de Java",
+ "UD04 · PostgreSQL objeto-relacional": "UD04 · PostgreSQL objecte-relacional",
+ "UD06 · Pruebas de contrato con JUnit y Testcontainers": "UD06 · Proves de contracte amb JUnit i Testcontainers",
+ "UD02 · Credenciales de la base de datos fuera del código": "UD02 · Credencials de la base de dades fora del codi",
+ "Entorno · PostgreSQL, MongoDB y BaseX con Compose": "Entorn · PostgreSQL, MongoDB i BaseX amb Compose",
+ "Formatos de intercambio: XML y JSON": "Formats d'intercanvi: XML i JSON",
+ "Los ficheros con los que se entienden las aplicaciones: leerlos, escribirlos, validarlos y convertirlos.": "Els fitxers amb què s'entenen les aplicacions: llegir-los, escriure'ls, validar-los i convertir-los.",
+ "UD01 · XML con DOM, SAX, StAX y JAXB": "UD01 · XML amb DOM, SAX, StAX i JAXB",
+ "UD01 · JSON con Jackson": "UD01 · JSON amb Jackson",
+ "UD05 · Bases de datos nativas XML y XQuery": "UD05 · Bases de dades natives XML i XQuery"
 }
