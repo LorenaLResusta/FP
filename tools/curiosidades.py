@@ -878,6 +878,56 @@ CURIOSIDADES = {
               "The Next Web · Microsoft buys 666,624 IPv4 addresses", "https://thenextweb.com/news/microsoft-just-scooped-up-666624-ipv4-addresses-for-7-5-million"),
         ],
     },
+    "acceso": {
+        "ud01-ficheros": [
+            i(S, "JSON cabe en una tarjeta",
+              "JSON no lo diseñó ningún comité: es un subconjunto de la sintaxis de objetos de JavaScript que Douglas Crockford describió a principios de los 2000. Su gramática completa cabe en una página de json.org y hoy está normalizada como ECMA-404.",
+              "json.org · Introducción a JSON", "https://www.json.org/json-es.html"),
+            i(C, "Una biblioteca, cinco servidores abiertos",
+              "En 2015 se publicó cómo deserializar un objeto preparado con la biblioteca Apache Commons Collections permitía ejecutar código sin autenticarse en WebLogic, WebSphere, JBoss y Jenkins. Por eso nunca se deserializa con ObjectInputStream lo que llega de fuera.",
+              "FoxGlove Security · Java deserialization (2015)", "https://foxglovesecurity.com/2015/11/06/what-do-weblogic-websphere-jboss-jenkins-opennms-and-your-application-have-in-common-this-vulnerability/"),
+        ],
+        "ud02-conectores": [
+            i(S, "JDBC tiene casi la edad de Java",
+              "JDBC llegó con el JDK 1.1 en febrero de 1997, apenas un año después de la primera versión de Java. Casi treinta años después, Hibernate, Spring Data o cualquier pool de conexiones siguen hablando con la base de datos a través de esa misma API.",
+              "Wikipedia · Java Database Connectivity", "https://en.wikipedia.org/wiki/Java_Database_Connectivity"),
+            i(C, "Tres páginas viejas y una inyección SQL",
+              "En 2015 unos adolescentes robaron datos de unos 157 000 clientes de la operadora británica TalkTalk aprovechando una inyección SQL en tres páginas web heredadas de una empresa comprada años antes. El regulador la multó con 400 000 libras.",
+              "Wikipedia · 2015 TalkTalk data breach", "https://en.wikipedia.org/wiki/2015_TalkTalk_data_breach"),
+        ],
+        "ud03-orm": [
+            i(S, "Hibernate nació contra los EJB",
+              "Gavin King empezó Hibernate en 2001 como alternativa a los entity beans de EJB 2, que obligaban a escribir mucho código para guardar un objeto. Su éxito inspiró la especificación JPA, que hoy implementan Hibernate y otros proveedores.",
+              "Wikipedia · Hibernate (framework)", "https://en.wikipedia.org/wiki/Hibernate_(framework)"),
+            i(C, "Stack Overflow se escribió su propio mini-ORM",
+              "En 2011 los servidores web de Stack Overflow llegaban al 100 % de CPU y el perfilador señaló al ORM que mapeaba los resultados. Escribieron Dapper, un mapeador mínimo de SQL a objetos, casi tan rápido como el SQL a mano. Moraleja: un ORM ahorra código, pero hay que medir.",
+              "Sam Saffron · How I learned to stop worrying and write my own ORM", "https://samsaffron.com/archive/2011/03/30/How+I+learned+to+stop+worrying+and+write+my+own+ORM"),
+        ],
+        "ud04-bd-objetos": [
+            i(S, "El «post» de PostgreSQL",
+              "PostgreSQL viene del proyecto POSTGRES, que Michael Stonebraker empezó a programar en Berkeley en 1986 como sucesor de Ingres: de ahí «post-Ingres». Ya entonces buscaba añadir al modelo relacional tipos y objetos definidos por el usuario.",
+              "PostgreSQL · A Brief History of PostgreSQL", "https://www.postgresql.org/docs/current/history.html"),
+            i(C, "La base de objetos que se quedó sin dueño",
+              "db4o fue durante años la base de datos de objetos para Java y .NET más popular en las aulas. Tras pasar por Versant y Actian, en 2014 dejó de comercializarse y su última versión es de 2012. Elegir un almacén es también elegir quién lo mantendrá.",
+              "Wikipedia · db4o", "https://en.wikipedia.org/wiki/Db4o"),
+        ],
+        "ud05-bd-documentales": [
+            i(S, "MongoDB salió en 2009",
+              "La primera versión de MongoDB se publicó en febrero de 2009. En pocos años se convirtió en la base documental más usada, y su formato BSON (JSON binario con fechas, enteros largos y decimales) es el que manejas desde el driver de Java.",
+              "Wikipedia · MongoDB", "https://en.wikipedia.org/wiki/MongoDB"),
+            i(C, "El «apocalipsis» de MongoDB",
+              "En enero de 2017 miles de servidores MongoDB abiertos a Internet sin contraseña de administrador fueron vaciados y sustituidos por una nota de rescate; se llegó a hablar de 28 000. Activar la autenticación y no exponer el puerto 27017 lo habría evitado.",
+              "BleepingComputer · MongoDB Apocalypse (2017)", "https://www.bleepingcomputer.com/news/security/mongodb-apocalypse-is-here-as-ransom-attacks-hit-10-000-servers/"),
+        ],
+        "ud06-componentes": [
+            i(S, "Componentes fabricados en serie, desde 1968",
+              "En la conferencia de ingeniería del software de la OTAN de 1968, Doug McIlroy defendió en «Mass Produced Software Components» que el software debía construirse con componentes intercambiables, como la industria. Es la idea que hay detrás de cada biblioteca Maven.",
+              "Doug McIlroy · Mass Produced Software Components", "https://mcilroy.cs.dartmouth.edu/components.txt"),
+            i(C, "Once líneas que rompieron Internet",
+              "En marzo de 2016 su autor retiró de npm left-pad, un paquete de 11 líneas que rellenaba cadenas por la izquierda. Miles de proyectos que dependían de él, como Babel o React, dejaron de instalarse. Los componentes ahorran trabajo, pero sus dependencias también son tuyas.",
+              "Wikipedia · npm left-pad incident", "https://en.wikipedia.org/wiki/Npm_left-pad_incident"),
+        ],
+    },
 }
 
 # Carpeta del repositorio de cada asignatura y su carpeta de contenido en castellano
@@ -888,7 +938,7 @@ REPOS = {
     "despliegue": ("Despliegue-Contenedores", "content.es"), "mantenimiento": ("Mantenimiento-Contenedores", "content.es"),
     "bbdd-nube": ("BBDD-Nube", "content.es"), "digitalizacion": ("Digitalizacion", "content"),
     "devops": ("Metodologia-DevOps", "content.es"), "integracion": ("Integracion-Continua", "content.es"),
-    "redes": ("Planificacion-Redes", "content.es"),
+    "redes": ("Planificacion-Redes", "content.es"), "acceso": ("Acceso-Datos", "content.es"),
 }
 
 

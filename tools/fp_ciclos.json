@@ -59,7 +59,7 @@
           "modulos": [
             {
               "nombre": "Acceso a datos",
-              "a": "",
+              "a": "acceso",
               "corto": "AD",
               "requiere": [
                 "PRO",
