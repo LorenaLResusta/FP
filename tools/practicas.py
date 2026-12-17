@@ -166,6 +166,10 @@ PRACTICAS = {
         ('bbdd', 'ud01-introduccion/ud01-practicas/#práctica-15--auditoría-de-protección-de-datos', 'Práctica 1.5 · Auditoría de protección de datos'),
         ('sad', 'ud01/ud01-practicas/#práctica-18--plan-de-gestión-de-riesgos', 'Práctica 1.8 · Plan de gestión de riesgos'),
         ('mantenimiento', 'ud05-terminacion/ud05-practicas/#práctica-51--plan-de-baja-borrado-de-datos-personales-y-retirada-del-servicio', 'Práctica 5.1 · Plan de baja, borrado de datos personales y retirada del servicio'),
+        ('normativa', 'ud04-datos/ud04-practicas/#práctica-41--registro-de-actividades-de-tratamiento', 'Práctica 4.1 · Registro de actividades de tratamiento'),
+        ('normativa', 'ud04-datos/ud04-practicas/#práctica-43--nextcloud-con-privacidad-por-defecto', 'Práctica 4.3 · Nextcloud con privacidad por defecto'),
+        ('normativa', 'ud04-datos/ud04-practicas/#práctica-44--análisis-de-riesgos-y-eipd', 'Práctica 4.4 · Análisis de riesgos y EIPD'),
+        ('normativa', 'ud02-sistema/ud02-practicas/#práctica-23--matriz-de-riesgos-de-cumplimiento', 'Práctica 2.3 · Matriz de riesgos de cumplimiento'),
     ],
     'Nube e infraestructura híbrida': [
         ('digitalizacion', 'ud03/10-guia-de-entrega-ud03/', 'Guía de entrega (UD03)'),
@@ -178,6 +182,7 @@ PRACTICAS = {
         ('devops', 'ud03-modelos-nube/ud03-practicas/#práctica-34--gobernanza-de-un-entorno-híbrido', 'Práctica 3.4 · Gobernanza de un entorno híbrido'),
     ],
     'Ciberseguridad: amenazas y protección': [
+        ('normativa', 'ud05-ciberseguridad/ud05-practicas/#práctica-53--aplicabilidad-y-controles-ens-nis2-y-cra', 'Práctica 5.3 · Aplicabilidad y controles: ENS, NIS2 y CRA'),
         ('incidentes', 'ud01-prevencion/ud01-practicas/#práctica-14--simulacro-de-phishing-en-el-laboratorio', 'Práctica 1.4 · Simulacro de phishing en el laboratorio'),
         ('digitalizacion', 'ud06/08-ejercicios/', 'Ejercicios'),
         ('digitalizacion', 'ud06/09-tareas-planes-de-gestion-de-riesgos/', 'Tareas. Planes de gestión de riesgos'),

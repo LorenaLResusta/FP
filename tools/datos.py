@@ -84,8 +84,8 @@ ASIGNATURAS = {
     "normativa": {
         "nombre": "Normativa de ciberseguridad", "codigo": "5026", "curso": "Curso de especialización", "horas": "30 h",
         "web": GH + "Normativa-Seguridad/",
-        "resumen": "ENS, protección de datos, notificación de incidentes, compliance penal y normas europeas, con multas y casos reales, reloj de plazos y test.",
-        "temas": ["ENS", "RGPD", "NIS2", "Compliance", "Casos reales"],
+        "resumen": "Compliance y buen gobierno, sistema de cumplimiento con ISO 37301 e ISO 31000, responsabilidad penal y antisoborno, protección de datos (RGPD) y normativa de ciberseguridad (ENS, NIS2, CRA) con vigilancia del BOE.",
+        "temas": ["Compliance", "Riesgos", "Compliance penal", "RGPD", "ENS y NIS2"],
     },
     "mantenimiento": {
         "nombre": "Mantenimiento del sistema de contenedores desplegado", "codigo": "5169", "curso": "Curso de especialización", "horas": "45 h",
@@ -316,7 +316,10 @@ CONCEPTOS = [
         ("incidentes", "ud05-notificacion/ud05-teoria/#3-notificación-a-las-autoridades", "UD05 · Notificar a la AEPD e INCIBE-CERT"),
         ("incidentes", "ud01-prevencion/ud01-teoria/#2-principios-generales-de-seguridad", "UD01 · Política de seguridad de la organización"),
         ("sad", "ud01/", "UD01 · Riesgos y marco legal"),
-        ("normativa", "#normativa", "Qué normas te tocan, reales decretos y reloj del incidente"),
+        ("normativa", "ud04-datos/ud04-teoria/#2-conceptos-principios-y-derechos", "UD04 · Principios del RGPD, bases y derechos"),
+        ("normativa", "ud04-datos/ud04-teoria/#4-análisis-de-riesgos-y-evaluación-de-impacto", "UD04 · Análisis de riesgos y EIPD"),
+        ("normativa", "ud03-penal/ud03-teoria/#1-cuándo-responde-penalmente-una-empresa", "UD03 · Responsabilidad penal de la empresa"),
+        ("normativa", "ud05-ciberseguridad/ud05-teoria/#1-el-mapa-normativo", "UD05 · Mapa normativo: ENS, NIS2, CRA y DORA"),
         ("iaw", "ud05-administracion-cms/ud05-teoria/#8-informes-de-acceso-ce-ra3i", "UD05 · Las IP de los registros son datos personales"),
         ("iaw", "ud07-ofimatica-web/ud07-teoria/#2-clasificación-de-las-aplicaciones-ce-ra4b", "UD07 · Soberanía de los datos: SaaS o autoalojado"),
         ("mantenimiento", "ud05-terminacion/ud05-teoria/#3-borrar-datos-personales-en-una-base-de-datos", "UD05 · Borrado de datos personales"),
@@ -342,7 +345,8 @@ CONCEPTOS = [
         ("incidentes", "ud02-deteccion/ud02-teoria/#1-la-taxonomía-de-incidentes", "UD02 · Taxonomía de incidentes"),
         ("incidentes", "ud01-prevencion/ud01-teoria/#4-el-factor-humano-y-la-ingeniería-social", "UD01 · Ingeniería social y concienciación"),
         ("digitalizacion", "ud06/", "UD06 · Ciberseguridad"), ("sad", "ud01/", "UD01 · Riesgos, amenazas y marco legal"),
-        ("sad", "ud04/", "UD04 · Fortificación de hosts"), ("despliegue", "ud05-seguridad-monitorizacion/", "UD05 · Seguridad de contenedores")]),
+        ("sad", "ud04/", "UD04 · Fortificación de hosts"), ("despliegue", "ud05-seguridad-monitorizacion/", "UD05 · Seguridad de contenedores"),
+        ("normativa", "ud05-ciberseguridad/ud05-teoria/#2-el-esquema-nacional-de-seguridad", "UD05 · Esquema Nacional de Seguridad")]),
     ("Diseño de bases de datos: E/R y normalización", "Del problema real al diagrama E/R, de ahí a las tablas y, normalizando, a un diseño sin anomalías.", [
         ("gbd", "tema2-diseno-logico/er-teoria/#2-el-modelo-conceptual-entidad-relación-er", "Tema 2 · Modelo entidad/relación"),
         ("gbd", "tema2-diseno-logico/normalizacion-teoria/#1-por-qué-normalizar-las-anomalías", "Tema 2 · Por qué normalizar"),
