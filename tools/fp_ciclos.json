@@ -33,11 +33,6 @@
               "corto": "ED"
             },
             {
-              "nombre": "Digitalización aplicada a los sectores productivos",
-              "a": "digitalizacion",
-              "corto": "Digitalización"
-            },
-            {
               "nombre": "Itinerario personal para la empleabilidad I",
               "a": "",
               "corto": "IPE I"
@@ -102,6 +97,11 @@
               ]
             },
             {
+              "nombre": "Digitalización aplicada a los sectores productivos",
+              "a": "digitalizacion",
+              "corto": "Digitalización"
+            },
+            {
               "nombre": "Sostenibilidad aplicada al sistema productivo",
               "a": "",
               "corto": "Sostenibilidad"
@@ -158,11 +158,6 @@
               "corto": "ED"
             },
             {
-              "nombre": "Digitalización aplicada a los sectores productivos",
-              "a": "digitalizacion",
-              "corto": "Digitalización"
-            },
-            {
               "nombre": "Itinerario personal para la empleabilidad I",
               "a": "",
               "corto": "IPE I"
@@ -215,6 +210,11 @@
               "requiere": [
                 "LMSGI"
               ]
+            },
+            {
+              "nombre": "Digitalización aplicada a los sectores productivos",
+              "a": "digitalizacion",
+              "corto": "Digitalización"
             },
             {
               "nombre": "Sostenibilidad aplicada al sistema productivo",

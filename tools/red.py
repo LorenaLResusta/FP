@@ -19,7 +19,7 @@ from datos import ASIGNATURAS, CICLOS, CONCEPTOS  # noqa: E402
 from practicas import PRACTICAS  # noqa: E402
 
 # Nivel de cada asignatura en el recorrido: 1 base (1.º curso), 2 refuerzo (2.º ASIR), 3 ampliación (especialización)
-NIVEL = {"gbd": 1, "redes": 1, "bbdd": 1, "digitalizacion": 1, "iaw": 2, "asgbd": 2, "sad": 2, "acceso": 2, "pro": 1, "lmsgi": 1, "devops": 3, "despliegue": 3, "integracion": 3, "incidentes": 3, "hacking": 3, "normativa": 3, "mantenimiento": 3, "bbdd-nube": 3,
+NIVEL = {"gbd": 1, "redes": 1, "bbdd": 1, "digitalizacion": 2, "iaw": 2, "asgbd": 2, "sad": 2, "acceso": 2, "pro": 1, "lmsgi": 1, "devops": 3, "despliegue": 3, "integracion": 3, "incidentes": 3, "hacking": 3, "normativa": 3, "mantenimiento": 3, "bbdd-nube": 3,
          "curso-git": 1, "curso-docker": 1, "curso-kubernetes": 2}
 # Webs con los mismos apuntes en valenciano (content.val con la misma estructura): sus páginas en valenciano enlazan a /val/
 VAL = {"gbd", "bbdd", "iaw", "bbdd-nube"}
@@ -46,7 +46,7 @@ def camino(c):
     propios = [{"a": k, "grupo": g, "propio": True} for g, ks in c["grupos"] for k in ks if k in NIVEL]
     if c["id"] == "especializacion":
         return sorted(propios, key=lambda x: 0 if x["a"].startswith("curso-") else 1)
-    orden = {"1.º curso": 0, "Común a los ciclos de grado superior": 1, "2.º curso": 2}
+    orden = {"1.º curso": 0, "2.º curso": 2}
     propios.sort(key=lambda x: orden.get(x["grupo"], 3))
     return propios + [{"a": k, "grupo": "Después del ciclo · " + ESP["sigla"], "propio": False} for g, k in PASOS_ESP]
 
