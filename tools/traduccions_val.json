@@ -343,5 +343,17 @@
  "UD06 · Flujos de mantenimiento programados": "UD06 · Fluxos de manteniment programats",
  "UD06 · Métricas DORA": "UD06 · Mètriques DORA",
  "UD06 · Métricas, rendimiento y capacidad": "UD06 · Mètriques, rendiment i capacitat",
- "UD06 · Niveles de servicio y límites de consumo": "UD06 · Nivells de servei i límits de consum"
+ "UD06 · Niveles de servicio y límites de consumo": "UD06 · Nivells de servei i límits de consum",
+ "UD04 · Copias 3-2-1-1-0 que resisten un ransomware": "UD04 · Còpies 3-2-1-1-0 que resisteixen un ransomware",
+ "UD01 · Normativa del puesto de trabajo": "UD01 · Normativa del lloc de treball",
+ "UD02 · SIEM e IDS: Wazuh y Suricata": "UD02 · SIEM i IDS: Wazuh i Suricata",
+ "UD04 · Playbooks de respuesta a incidentes": "UD04 · Playbooks de resposta a incidents",
+ "UD03 · Aislar un equipo comprometido": "UD03 · Aïllar un equip compromés",
+ "UD05 · Notificar a la AEPD e INCIBE-CERT": "UD05 · Notificar a l'AEPD i a INCIBE-CERT",
+ "UD01 · Política de seguridad de la organización": "UD01 · Política de seguretat de l'organització",
+ "UD02 · Taxonomía de incidentes": "UD02 · Taxonomia d'incidents",
+ "UD01 · Ingeniería social y concienciación": "UD01 · Enginyeria social i conscienciació",
+ "UD03 · Analizar registros y reconstruir la línea temporal": "UD03 · Analitzar registres i reconstruir la línia temporal",
+ "UD01 · Phishing y fatiga de MFA": "UD01 · Phishing i fatiga d'MFA",
+ "UD03 · Hashes y cadena de custodia": "UD03 · Hashes i cadena de custòdia"
 }

@@ -88,6 +88,7 @@ PRACTICAS = {
         ('integracion', 'ud02-validacion/ud02-practicas/#práctica-23--versiones-de-las-librerías-bajo-control', 'Práctica 2.3 · Versiones de las librerías bajo control'),
     ],
     'Copias de seguridad y recuperación': [
+        ('incidentes', 'ud04-respuesta/ud04-practicas/#práctica-43--recuperarse-de-un-ransomware', 'Práctica 4.3 · Recuperarse de un ransomware'),
         ('gbd', 'tema6-aseguramiento/practicas/#práctica-61--copia-lógica-de-edugest-y-restauración', 'Práctica 6.1 · Copia lógica de EduGest y restauración'),
         ('iaw', 'ud05-administracion-cms/ud05-practicas/#práctica-54--copias-de-seguridad-y-restauración', 'Práctica 5.4 · Copias de seguridad y restauración'),
         ('sad', 'ud02/ud02-practicas/#práctica-23--instantáneas-lvm-y-copias-incrementales-con-tar', 'Práctica 2.3 · Instantáneas LVM y copias incrementales con tar'),
@@ -111,12 +112,14 @@ PRACTICAS = {
         ('bbdd-nube', 'ud03-bloques-ficheros/ud03-practicas/#práctica-32--ampliar-cambiar-y-restaurar-un-volumen', 'Práctica 3.2 · Ampliar, cambiar y restaurar un volumen'),
     ],
     'Criptografía y borrado seguro': [
+        ('incidentes', 'ud03-investigacion/ud03-practicas/#práctica-32--adquisición-con-hash-y-cadena-de-custodia', 'Práctica 3.2 · Adquisición con hash y cadena de custodia'),
         ('sad', 'ud02/ud02-practicas/#práctica-26--borrado-seguro-de-soportes', 'Práctica 2.6 · Borrado seguro de soportes'),
         ('sad', 'ud03/ud03-practicas/#práctica-32--cifrado-simétrico', 'Práctica 3.2 · Cifrado simétrico'),
         ('sad', 'ud03/ud03-practicas/#práctica-33--claves-asimétricas-cifrado-y-firma-con-gnupg', 'Práctica 3.3 · Claves asimétricas, cifrado y firma con GnuPG'),
         ('mantenimiento', 'ud05-terminacion/ud05-practicas/#práctica-52--borrado-seguro-de-copias-y-registros-y-desintegración-de-la-monitorización', 'Práctica 5.2 · Borrado seguro de copias y registros y desintegración de la monitorización'),
     ],
     'Fortificación y control de acceso': [
+        ('incidentes', 'ud01-prevencion/ud01-practicas/#práctica-12--la-normativa-del-puesto-comprobada', 'Práctica 1.2 · La normativa del puesto, comprobada'),
         ('sad', 'ud04/ud04-practicas/#práctica-42--usuarios-sudo-acl-y-contraseñas', 'Práctica 4.2 · Usuarios, sudo, ACL y contraseñas'),
         ('sad', 'ud04/ud04-practicas/#práctica-45--cifrado-de-datos-con-luks', 'Práctica 4.5 · Cifrado de datos con LUKS'),
         ('sad', 'ud05/ud05-practicas/#práctica-52--vlan-y-acl-entre-segmentos', 'Práctica 5.2 · VLAN y ACL entre segmentos'),
@@ -126,6 +129,9 @@ PRACTICAS = {
         ('integracion', 'ud01-repositorios/ud01-practicas/#práctica-13--accesos-a-la-medida-de-cada-integración', 'Práctica 1.3 · Accesos a la medida de cada integración'),
     ],
     'Monitorización, detección y respuesta': [
+        ('incidentes', 'ud02-deteccion/ud02-practicas/#práctica-22--el-siem-del-laboratorio-wazuh', 'Práctica 2.2 · El SIEM del laboratorio: Wazuh'),
+        ('incidentes', 'ud02-deteccion/ud02-practicas/#práctica-23--un-ids-en-el-servidor-web-suricata', 'Práctica 2.3 · Un IDS en el servidor web: Suricata'),
+        ('incidentes', 'ud04-respuesta/ud04-practicas/#práctica-42--respuesta-activa-con-wazuh', 'Práctica 4.2 · Respuesta activa con Wazuh'),
         ('sad', 'ud04/ud04-practicas/#práctica-49--monitorización-centralizada-con-wazuh', 'Práctica 4.9 · Monitorización centralizada con Wazuh'),
         ('sad', 'ud05/ud05-practicas/#práctica-53--detección-de-intrusiones-con-suricata', 'Práctica 5.3 · Detección de intrusiones con Suricata'),
         ('despliegue', 'ud05-seguridad-monitorizacion/ud05-practicas/#práctica-56--métricas-paneles-y-alertas-con-prometheus-y-grafana', 'Práctica 5.6 · Métricas, paneles y alertas con Prometheus y Grafana'),
@@ -138,6 +144,7 @@ PRACTICAS = {
         ('integracion', 'ud06-comunicacion/ud06-practicas/#práctica-63--notificaciones-de-la-ci-las-tareas-y-las-alertas', 'Práctica 6.3 · Notificaciones de la CI, las tareas y las alertas'),
     ],
     'Cortafuegos y segmentación de red': [
+        ('incidentes', 'ud03-investigacion/ud03-practicas/#práctica-37--contención-inicial', 'Práctica 3.7 · Contención inicial'),
         ('sad', 'ud04/ud04-practicas/#práctica-44--cortafuegos-local-y-verificación-con-nmap', 'Práctica 4.4 · Cortafuegos local y verificación con Nmap'),
         ('sad', 'ud06/ud06-practicas/#práctica-62--cortafuegos-con-nftables-y-política-drop', 'Práctica 6.2 · Cortafuegos con nftables y política drop'),
         ('sad', 'ud06/ud06-practicas/#práctica-67--cortafuegos-dedicado-opnsense-opcional', 'Práctica 6.7 · Cortafuegos dedicado: OPNsense (opcional)'),
@@ -151,6 +158,7 @@ PRACTICAS = {
         ('despliegue', 'ud05-seguridad-monitorizacion/ud05-practicas/#práctica-58--práctica-final-mitienda-en-alta-disponibilidad', 'Práctica 5.8 · Práctica final: MiTienda en alta disponibilidad'),
     ],
     'Riesgos, marco legal y protección de datos': [
+        ('incidentes', 'ud05-notificacion/ud05-practicas/#práctica-53--notificar-a-incibe-cert-y-a-la-aepd', 'Práctica 5.3 · Notificar a INCIBE-CERT y a la AEPD'),
         ('bbdd', 'ud01-introduccion/ud01-practicas/#práctica-15--auditoría-de-protección-de-datos', 'Práctica 1.5 · Auditoría de protección de datos'),
         ('sad', 'ud01/ud01-practicas/#práctica-18--plan-de-gestión-de-riesgos', 'Práctica 1.8 · Plan de gestión de riesgos'),
         ('mantenimiento', 'ud05-terminacion/ud05-practicas/#práctica-51--plan-de-baja-borrado-de-datos-personales-y-retirada-del-servicio', 'Práctica 5.1 · Plan de baja, borrado de datos personales y retirada del servicio'),
@@ -166,6 +174,7 @@ PRACTICAS = {
         ('devops', 'ud03-modelos-nube/ud03-practicas/#práctica-34--gobernanza-de-un-entorno-híbrido', 'Práctica 3.4 · Gobernanza de un entorno híbrido'),
     ],
     'Ciberseguridad: amenazas y protección': [
+        ('incidentes', 'ud01-prevencion/ud01-practicas/#práctica-14--simulacro-de-phishing-en-el-laboratorio', 'Práctica 1.4 · Simulacro de phishing en el laboratorio'),
         ('digitalizacion', 'ud06/08-ejercicios/', 'Ejercicios'),
         ('digitalizacion', 'ud06/09-tareas-planes-de-gestion-de-riesgos/', 'Tareas. Planes de gestión de riesgos'),
         ('sad', 'ud01/ud01-practicas/#práctica-15--análisis-de-un-correo-de-phishing', 'Práctica 1.5 · Análisis de un correo de phishing'),
@@ -232,6 +241,7 @@ PRACTICAS = {
         ('sad', 'ud06/ud06-practicas/#práctica-611--autenticación-centralizada-con-freeradius', 'Práctica 6.11 · Autenticación centralizada con FreeRADIUS'),
     ],
     'Registros (logs) y auditoría': [
+        ('incidentes', 'ud03-investigacion/ud03-practicas/#práctica-33--análisis-de-registros-el-caso-web', 'Práctica 3.3 · Análisis de registros: el caso «web»'),
         ('iaw', 'ud07-ofimatica-web/ud07-practicas/#práctica-74--seguridad-del-acceso-y-de-las-comparticiones', 'Práctica 7.4 · Seguridad del acceso y de las comparticiones'),
         ('sad', 'ud04/ud04-practicas/#práctica-47--auditoría-integridad-y-antimalware', 'Práctica 4.7 · Auditoría, integridad y antimalware'),
         ('sad', 'ud06/ud06-practicas/#práctica-64--endurecimiento-tcpip-registro-y-diagnóstico', 'Práctica 6.4 · Endurecimiento TCP/IP, registro y diagnóstico'),
