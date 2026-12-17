@@ -14,7 +14,7 @@
             },
             {
               "nombre": "Programación",
-              "a": "",
+              "a": "pro",
               "corto": "PRO"
             },
             {
@@ -24,18 +24,13 @@
             },
             {
               "nombre": "Lenguajes de marcas y sistemas de gestión de información",
-              "a": "",
+              "a": "lmsgi",
               "corto": "LMSGI"
             },
             {
               "nombre": "Entornos de desarrollo",
               "a": "",
               "corto": "ED"
-            },
-            {
-              "nombre": "Digitalización aplicada a los sectores productivos",
-              "a": "digitalizacion",
-              "corto": "Digitalización"
             },
             {
               "nombre": "Itinerario personal para la empleabilidad I",
@@ -102,6 +97,11 @@
               ]
             },
             {
+              "nombre": "Digitalización aplicada a los sectores productivos",
+              "a": "digitalizacion",
+              "corto": "Digitalización"
+            },
+            {
               "nombre": "Sostenibilidad aplicada al sistema productivo",
               "a": "",
               "corto": "Sostenibilidad"
@@ -139,7 +139,7 @@
             },
             {
               "nombre": "Programación",
-              "a": "",
+              "a": "pro",
               "corto": "PRO"
             },
             {
@@ -149,18 +149,13 @@
             },
             {
               "nombre": "Lenguajes de marcas y sistemas de gestión de información",
-              "a": "",
+              "a": "lmsgi",
               "corto": "LMSGI"
             },
             {
               "nombre": "Entornos de desarrollo",
               "a": "",
               "corto": "ED"
-            },
-            {
-              "nombre": "Digitalización aplicada a los sectores productivos",
-              "a": "digitalizacion",
-              "corto": "Digitalización"
             },
             {
               "nombre": "Itinerario personal para la empleabilidad I",
@@ -217,6 +212,11 @@
               ]
             },
             {
+              "nombre": "Digitalización aplicada a los sectores productivos",
+              "a": "digitalizacion",
+              "corto": "Digitalización"
+            },
+            {
               "nombre": "Sostenibilidad aplicada al sistema productivo",
               "a": "",
               "corto": "Sostenibilidad"
@@ -269,7 +269,7 @@
             },
             {
               "nombre": "Lenguajes de marcas y sistemas de gestión de información",
-              "a": "",
+              "a": "lmsgi",
               "corto": "LMSGI"
             },
             {

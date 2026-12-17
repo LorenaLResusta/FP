@@ -42,9 +42,9 @@
    "id": "digitalizacion",
    "corto": "Digitalización",
    "nombre": "Digitalización aplicada a los sectores productivos",
-   "curso": "Ciclos de grado superior",
+   "curso": "2.º DAM, DAW y ASIR",
    "url": "https://lorenalresusta.github.io/Digitalizacion/",
-   "nivel": 1,
+   "nivel": 2,
    "val": false,
    "ciclos": [
     "asir",
@@ -93,11 +93,38 @@
    "corto": "AD",
    "nombre": "Acceso a datos",
    "curso": "2.º DAM",
-   "url": "https://lorenalresusta.github.io/Acceso-Datos/",
+   "url": "https://lorenalresusta.github.io/Acceso--Datos/",
    "nivel": 2,
    "val": false,
    "ciclos": [
     "dam"
+   ]
+  },
+  {
+   "id": "pro",
+   "corto": "PRO",
+   "nombre": "Programación",
+   "curso": "1.º DAM y DAW",
+   "url": "https://lorenalresusta.github.io/Programacion/",
+   "nivel": 1,
+   "val": false,
+   "ciclos": [
+    "dam",
+    "daw"
+   ]
+  },
+  {
+   "id": "lmsgi",
+   "corto": "LMSGI",
+   "nombre": "Lenguajes de marcas y sistemas de gestión de información",
+   "curso": "1.º DAM, DAW y ASIR",
+   "url": "https://lorenalresusta.github.io/LM/",
+   "nivel": 1,
+   "val": false,
+   "ciclos": [
+    "asir",
+    "dam",
+    "daw"
    ]
   },
   {
@@ -251,8 +278,8 @@
      "propio": true
     },
     {
-     "a": "digitalizacion",
-     "grupo": "Común a los ciclos de grado superior",
+     "a": "lmsgi",
+     "grupo": "1.º curso",
      "propio": true
     },
     {
@@ -267,6 +294,11 @@
     },
     {
      "a": "sad",
+     "grupo": "2.º curso",
+     "propio": true
+    },
+    {
+     "a": "digitalizacion",
      "grupo": "2.º curso",
      "propio": true
     },
@@ -339,12 +371,22 @@
      "propio": true
     },
     {
-     "a": "digitalizacion",
-     "grupo": "Común a los ciclos de grado superior",
+     "a": "pro",
+     "grupo": "1.º curso",
+     "propio": true
+    },
+    {
+     "a": "lmsgi",
+     "grupo": "1.º curso",
      "propio": true
     },
     {
      "a": "acceso",
+     "grupo": "2.º curso",
+     "propio": true
+    },
+    {
+     "a": "digitalizacion",
      "grupo": "2.º curso",
      "propio": true
     },
@@ -417,8 +459,18 @@
      "propio": true
     },
     {
+     "a": "pro",
+     "grupo": "1.º curso",
+     "propio": true
+    },
+    {
+     "a": "lmsgi",
+     "grupo": "1.º curso",
+     "propio": true
+    },
+    {
      "a": "digitalizacion",
-     "grupo": "Común a los ciclos de grado superior",
+     "grupo": "2.º curso",
      "propio": true
     },
     {
@@ -3267,7 +3319,7 @@
      "ruta": "ud03/",
      "texto": "UD03 · Computación en la nube",
      "texto_val": "UD03 · Computació en el núvol",
-     "nivel": 1
+     "nivel": 2
     },
     {
      "a": "iaw",
@@ -3281,7 +3333,7 @@
      "ruta": "ud03/03-3-servicios-en-la-nube/#31-iaas-infraestructura-como-servicio",
      "texto": "UD03 · IaaS, PaaS y SaaS",
      "texto_val": "UD03 · IaaS, PaaS i SaaS",
-     "nivel": 1
+     "nivel": 2
     },
     {
      "a": "iaw",
@@ -3325,7 +3377,7 @@
      "ruta": "ud03/10-guia-de-entrega-ud03/",
      "texto": "Guía de entrega (UD03)",
      "texto_val": "Guía de entrega (UD03)",
-     "nivel": 1
+     "nivel": 2
     },
     {
      "a": "iaw",
@@ -3397,7 +3449,7 @@
      "ruta": "ud05/",
      "texto": "UD05 · Big data",
      "texto_val": "UD05 · Big data",
-     "nivel": 1
+     "nivel": 2
     },
     {
      "a": "bbdd",
@@ -3418,7 +3470,7 @@
      "ruta": "ud05/05-5-almacenamiento-de-big-data-en-la-nube/#52-modelos-data-warehouse-data-lake-y-lakehouse",
      "texto": "UD05 · Data warehouse, data lake y lakehouse",
      "texto_val": "UD05 · Data warehouse, data lake i lakehouse",
-     "nivel": 1
+     "nivel": 2
     },
     {
      "a": "bbdd-nube",
@@ -3470,7 +3522,7 @@
      "ruta": "ud06/",
      "texto": "UD06 · Ciberseguridad",
      "texto_val": "UD06 · Ciberseguretat",
-     "nivel": 1
+     "nivel": 2
     },
     {
      "a": "sad",
@@ -3521,14 +3573,14 @@
      "ruta": "ud06/08-ejercicios/",
      "texto": "Ejercicios",
      "texto_val": "Ejercicios",
-     "nivel": 1
+     "nivel": 2
     },
     {
      "a": "digitalizacion",
      "ruta": "ud06/09-tareas-planes-de-gestion-de-riesgos/",
      "texto": "Tareas. Planes de gestión de riesgos",
      "texto_val": "Tareas. Planes de gestión de riesgos",
-     "nivel": 1
+     "nivel": 2
     },
     {
      "a": "sad",
@@ -4008,7 +4060,7 @@
      "ruta": "ud05/05-5-almacenamiento-de-big-data-en-la-nube/#54-diseño-del-almacenamiento-particionado-replicación-y-rendimiento",
      "texto": "UD05 · Particionado y replicación",
      "texto_val": "UD05 · Particionament i replicació",
-     "nivel": 1
+     "nivel": 2
     },
     {
      "a": "asgbd",
@@ -4395,7 +4447,7 @@
      "ruta": "ud06/05-5-contrasenas-y-autenticacion/#53-autenticación-multifactor-mfa",
      "texto": "UD06 · Autenticación multifactor",
      "texto_val": "UD06 · Autenticació multifactor",
-     "nivel": 1
+     "nivel": 2
     },
     {
      "a": "integracion",
