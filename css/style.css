@@ -195,7 +195,7 @@ body:has(.menu a[href="master.html"][aria-current]) .portada h1 { background: no
 .camino .ciclo-grafo li::before, .camino ul.esp li::before { content: none; display: none; }
 /* Especialización por curso: columnas por curso y módulos sin apuntes en gris */
 .cursos-grafo { grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); column-gap: 1.2rem; row-gap: 1.6rem; }
-.cursos-grafo h3 a { color: var(--texto); text-decoration: none; }
+.camino .cursos-grafo h3 a { display: inline; padding: 0; border: 0; color: var(--texto); text-decoration: none; }
 .cursos-grafo h3 a:hover { text-decoration: underline; }
 .cursos-grafo h3 small { font-weight: 400; letter-spacing: 0; text-transform: none; }
 @media (max-width: 40rem) { .cursos-grafo { display: grid; } }
