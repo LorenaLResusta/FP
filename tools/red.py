@@ -20,13 +20,13 @@ from practicas import PRACTICAS  # noqa: E402
 
 # Nivel de cada asignatura en el recorrido: 1 base (1.º curso), 2 refuerzo (2.º ASIR), 3 ampliación (especialización)
 NIVEL = {"gbd": 1, "redes": 1, "bbdd": 1, "digitalizacion": 1, "iaw": 2, "asgbd": 2, "sad": 2, "devops": 3, "despliegue": 3, "integracion": 3, "incidentes": 3, "mantenimiento": 3, "bbdd-nube": 3,
-         "curso-docker": 1, "curso-kubernetes": 2}
+         "curso-git": 1, "curso-docker": 1, "curso-kubernetes": 2}
 # Webs con los mismos apuntes en valenciano (content.val con la misma estructura): sus páginas en valenciano enlazan a /val/
 VAL = {"gbd", "bbdd", "iaw", "bbdd-nube"}
 TRAD = json.loads((Path(__file__).parent / "traduccions_val.json").read_text(encoding="utf-8"))
 CORTO = {"gbd": "GBD", "redes": "PAR", "bbdd": "BBDD", "digitalizacion": "Digitalización", "iaw": "IAW", "asgbd": "ASGBD", "sad": "SAD",
          "devops": "DevOps", "despliegue": "Despliegue", "integracion": "Integración continua", "incidentes": "Incidentes", "mantenimiento": "Mantenimiento", "bbdd-nube": "BBDD nube",
-         "curso-docker": "Curso de Docker", "curso-kubernetes": "Curso de Kubernetes"}
+         "curso-git": "Curso de Git", "curso-docker": "Curso de Docker", "curso-kubernetes": "Curso de Kubernetes"}
 
 
 def ident(nombre):
@@ -94,7 +94,7 @@ datos = {
 }
 # El mapa de conocimientos (mapa.html) lleva los mismos conceptos incrustados entre dos marcas
 CLAVE_MAPA = {"digitalizacion": "dig", "devops": "dvo", "integracion": "ci", "incidentes": "inc", "despliegue": "des", "mantenimiento": "man", "bbdd-nube": "nub",
-              "curso-docker": "dkr", "curso-kubernetes": "k8s"}
+              "curso-git": "git", "curso-docker": "dkr", "curso-kubernetes": "k8s"}
 mapa = Path(__file__).resolve().parent.parent / "mapa.html"
 html = mapa.read_text(encoding="utf-8")
 ini, fin = "const C=[\n", "/*CONCEPTOS:fin*/"
