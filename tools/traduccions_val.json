@@ -371,5 +371,7 @@
  "UD04 · Listas de control de acceso en el router": "UD04 · Llistes de control d'accés en el router",
  "UD03 · Consola, Telnet y SSH en conmutadores": "UD03 · Consola, Telnet i SSH en commutadors",
  "UD02 · Monitorización con SNMP": "UD02 · Monitoratge amb SNMP",
- "UD03 · Copias de la configuración por TFTP": "UD03 · Còpies de la configuració per TFTP"
+ "UD03 · Copias de la configuración por TFTP": "UD03 · Còpies de la configuració per TFTP",
+ "Simulador de inyección SQL y OWASP Top 10:2025": "Simulador d'injecció SQL i OWASP Top 10:2025",
+ "Qué normas te tocan, reales decretos y reloj del incidente": "Quines normes et toquen, reials decrets i rellotge de l'incident"
 }
