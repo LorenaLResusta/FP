@@ -77,7 +77,7 @@ ASIGNATURAS = {
     },
     "hacking": {
         "nombre": "Hacking ético", "codigo": "5025", "curso": "Curso de especialización", "horas": "120 h",
-        "web": GH + "Normativa-Seguridad/hacking/",
+        "web": GH + "Hacking-Etico/",
         "resumen": "Auditorías autorizadas, redes inalámbricas, redes y sistemas, acceso persistente y aplicaciones web, con casos reales, simuladores y laboratorio en local.",
         "temas": ["Autorización", "Wi-Fi", "Inyección SQL", "OWASP", "Casos reales"],
     },
@@ -209,6 +209,7 @@ CONCEPTOS = [
         ("gbd", "tema1-introduccion/teoria/#72-gestión-segura-de-las-contraseñas-hashing-y-sal", "Tema 1 · Hashing y sal"),
         ("sad", "ud03/ud03-teoria/#45-almacenamiento-seguro-de-contraseñas", "UD03 · Almacenamiento seguro de contraseñas"),
         ("iaw", "ud02-php/ud02-teoria/#9-autenticación-y-control-de-acceso-ce-ra5h", "UD02 · password_hash y password_verify en PHP"),
+        ("hacking", "ud04-postexplotacion/ud04-teoria/#2-cómo-se-guardan-las-contraseñas", "UD04 · Cómo se auditan las contraseñas"),
         ("iaw", "ud03-php-bases-datos/ud03-practicas/#práctica-36--usuarios-de-la-aplicación-en-la-base-de-datos", "UD03 · Usuarios de la aplicación en MariaDB")]),
     ("Seguridad de aplicaciones web", "XSS, CSRF e inyección SQL: cómo se atacan y cómo se prueban.", [
         ("iaw", "ud02-php/ud02-teoria/#71-las-tres-reglas-de-los-datos-de-entrada", "UD02 · Validar, escapar y XSS"),
@@ -217,7 +218,7 @@ CONCEPTOS = [
         ("sad", "ud06/ud06-teoria/#78-waf-cortafuegos-de-aplicación-web", "UD06 · WAF"),
         ("mantenimiento", "ud02-validacion-sistema/ud02-teoria/#63-pruebas-de-seguridad-con-owasp-zap", "UD02 · Pruebas con OWASP ZAP"),
         ("integracion", "ud02-validacion/ud02-teoria/#5-seguridad-del-código-sast", "UD02 · Análisis de seguridad del código (SAST)"),
-        ("hacking", "", "Simulador de inyección SQL y OWASP Top 10:2025"),
+        ("hacking", "ud05-web/ud05-teoria/#5-owasp-top-10-edición-2025", "UD05 · OWASP Top 10 e inyección SQL"),
         ("acceso", "ud02-conectores/ud02-teoria/#6-modificar-datos-preparedstatement", "UD02 · PreparedStatement frente a la inyección SQL")]),
     ("Servidores web, HTTPS y proxy inverso", "Un punto de entrada con TLS que reparte las peticiones entre aplicaciones.", [
         ("sad", "ud03/ud03-teoria/#7-protocolos-seguros-tls-https-y-acme", "UD03 · TLS, HTTPS y ACME"),
@@ -276,6 +277,7 @@ CONCEPTOS = [
         ("iaw", "ud01-servidores-web/ud01-practicas/#práctica-14--https-y-endurecimiento", "UD01 · Certificados en Apache y cabeceras HSTS"),
         ("mantenimiento", "ud05-terminacion/ud05-teoria/#4-borrado-seguro-y-sus-límites", "UD05 · Borrado seguro y criptográfico")]),
     ("Fortificación y control de acceso", "Mínimo privilegio en el sistema operativo, en el contenedor y en el clúster.", [
+        ("hacking", "ud03-explotacion/ud03-teoria/#5-escalada-de-privilegios", "UD03 · Escalada de privilegios y su corrección"),
         ("incidentes", "ud01-prevencion/ud01-teoria/#3-normativa-de-protección-del-puesto-de-trabajo", "UD01 · Normativa del puesto de trabajo"),
         ("sad", "ud04/", "UD04 · Fortificación de hosts"),
         ("iaw", "ud01-servidores-web/ud01-teoria/#81-permisos-de-ficheros", "UD01 · Permisos del servidor web, nunca 777"),
@@ -291,6 +293,7 @@ CONCEPTOS = [
         ("devops", "ud04-repositorios/ud04-teoria/#3-acceso-usuarios-perfiles-y-credenciales", "UD04 · Usuarios, perfiles y credenciales del repositorio"),
         ("integracion", "ud01-repositorios/ud01-teoria/#4-autenticación-y-autorización-de-las-integraciones", "UD01 · Permisos mínimos de las integraciones")]),
     ("Monitorización, detección y respuesta", "Observar el sistema, detectar lo anormal y actuar.", [
+        ("hacking", "ud02-reconocimiento/ud02-teoria/#7-la-huella-en-el-defensor", "UD02 · La huella que deja cada técnica"),
         ("incidentes", "ud02-deteccion/ud02-teoria/#3-dónde-mirar-fuentes-y-herramientas-de-detección", "UD02 · SIEM e IDS: Wazuh y Suricata"),
         ("incidentes", "ud04-respuesta/ud04-teoria/#1-los-playbooks", "UD04 · Playbooks de respuesta a incidentes"),
         ("sad", "ud05/", "UD05 · Monitorización y detección"),
@@ -315,6 +318,7 @@ CONCEPTOS = [
         ('curso-docker', 'ud06-redes/', 'UD06 · Redes de Docker'),
         ('despliegue', 'ud04-redes-almacenamiento/', 'UD04 · Redes y almacenamiento en Kubernetes')]),
     ("Cortafuegos y segmentación de red", "Del cortafuegos perimetral a las políticas de red entre contenedores.", [
+        ("hacking", "ud04-postexplotacion/ud04-teoria/#4-pivotaje", "UD04 · Pivotaje y segmentación"),
         ("incidentes", "ud03-investigacion/ud03-teoria/#5-contención", "UD03 · Aislar un equipo comprometido"),
         ("sad", "ud06/", "UD06 · Seguridad perimetral"),
         ("iaw", "ud01-servidores-web/ud01-practicas/#práctica-14--https-y-endurecimiento", "UD01 · ufw y acceso solo desde la red del laboratorio"),
@@ -365,6 +369,7 @@ CONCEPTOS = [
         ("bbdd-nube", "ud07-analitica-olap/ud07-teoria/#11-data-lake-almacén-de-datos-y-lakehouse", "UD07 · Data lake, almacén de datos y lakehouse"),
         ("bbdd", "ud06-consultas/ud06-teoria-avanzada/#9-funciones-analíticas", "UD06 · Funciones analíticas en SQL")]),
     ("Ciberseguridad: amenazas y protección", "Las amenazas a una organización digital y cómo se protege un sistema real.", [
+        ("hacking", "ud01-fundamentos/ud01-teoria/#6-las-fases-de-un-ataque", "UD01 · Fases y tipos de ataque"),
         ("incidentes", "ud02-deteccion/ud02-teoria/#1-la-taxonomía-de-incidentes", "UD02 · Taxonomía de incidentes"),
         ("incidentes", "ud01-prevencion/ud01-teoria/#4-el-factor-humano-y-la-ingeniería-social", "UD01 · Ingeniería social y concienciación"),
         ("digitalizacion", "ud06/", "UD06 · Ciberseguridad"), ("sad", "ud01/", "UD01 · Riesgos, amenazas y marco legal"),
@@ -408,6 +413,7 @@ CONCEPTOS = [
         ("despliegue", "ud04-redes-almacenamiento/ud04-teoria/#33-metallb-loadbalancer-fuera-de-la-nube", "UD04 · MetalLB: LoadBalancer fuera de la nube"),
         ("despliegue", "ud04-redes-almacenamiento/ud04-practicas/#práctica-44--services-y-loadbalancer-con-metallb", "UD04 · Services y LoadBalancer")]),
     ("SSH y acceso remoto seguro", "Entrar en un servidor sin contraseñas, con claves, y cerrar la puerta a los intentos de fuerza bruta.", [
+        ("hacking", "ud04-postexplotacion/ud04-teoria/#1-administración-remota-desde-la-línea-de-comandos", "UD04 · Administración remota y su abuso"),
         ("sad", "ud06/ud06-teoria/#9-acceso-remoto-seguro-y-aaa", "UD06 · Acceso remoto seguro y AAA"),
         ("sad", "ud04/ud04-practicas/#práctica-43--ssh-seguro-y-fail2ban", "UD04 · SSH seguro y Fail2ban"),
         ("sad", "ud06/ud06-practicas/#práctica-69--protocolos-seguros-y-ssh-avanzado", "UD06 · SSH avanzado"),
@@ -420,6 +426,7 @@ CONCEPTOS = [
         ("sad", "ud06/ud06-practicas/#práctica-610--vpn-de-acceso-remoto-con-wireguard", "UD06 · VPN de acceso remoto con WireGuard"),
         ("bbdd-nube", "ud06-nube-hibrida/ud06-practicas/#práctica-62--vpn-wireguard-entre-la-oficina-y-la-vpc", "UD06 · VPN WireGuard entre la oficina y la VPC")]),
     ("Autenticación y MFA", "Demostrar quién eres: contraseñas, segundo factor y autenticación centralizada.", [
+        ("hacking", "ud05-web/ud05-teoria/#2-autenticación-y-sesiones", "UD05 · Autenticación web y sus debilidades"),
         ("incidentes", "ud01-prevencion/ud01-teoria/#4-el-factor-humano-y-la-ingeniería-social", "UD01 · Phishing y fatiga de MFA"),
         ("gbd", "tema1-introduccion/teoria/#71-control-de-acceso-autenticación-y-cifrado", "Tema 1 · Control de acceso y autenticación"),
         ("bbdd", "ud09-nosql/ud09-teoria/#101-autenticación-el-problema-real", "UD09 · Autenticación en MongoDB"),
