@@ -193,3 +193,19 @@ body:has(.menu a[href="master.html"][aria-current]) .portada h1 { background: no
 .camino ul.esp a small { font-weight: 400; font-size: .72rem; color: var(--suave); }
 @media (max-width: 40rem) { .ciclo-grafo { display: block; } .ciclo-grafo .col + .col { margin-top: 1.2rem; } .ciclo-grafo .flechas { display: none; } }
 .camino .ciclo-grafo li::before, .camino ul.esp li::before { content: none; display: none; }
+/* Especialización por curso: columnas por curso y módulos sin apuntes en gris */
+.cursos-grafo { grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); column-gap: 1.2rem; row-gap: 1.6rem; }
+.camino .cursos-grafo h3 a { display: inline; padding: 0; border: 0; color: var(--texto); text-decoration: none; }
+.cursos-grafo h3 a:hover { text-decoration: underline; }
+.cursos-grafo h3 small { font-weight: 400; letter-spacing: 0; text-transform: none; }
+@media (max-width: 40rem) { .cursos-grafo { display: grid; } }
+.asignatura.sin { border-style: dashed; border-top-style: solid; border-top-color: var(--borde); color: var(--suave); }
+.asignatura.sin h3 { color: var(--suave); }
+.ce-datos { color: var(--suave); margin: -.4rem 0 1rem; }
+.esp-cursos { display: grid; gap: .7rem; }
+.esp-curso { display: grid; grid-template-columns: 10rem 1fr; gap: .8rem; align-items: center; }
+.esp-curso h4 { margin: 0; font-size: .9rem; }
+.camino .esp-curso h4 a { display: inline; padding: 0; border: 0; text-decoration: none; }
+@media (max-width: 40rem) { .esp-curso { grid-template-columns: 1fr; gap: .35rem; } }
+.esp-curso h4 a:hover { text-decoration: underline; }
+.camino ul.esp li.sin a { border-style: dashed; color: var(--suave); font-weight: 400; font-size: .85rem; justify-content: center; }
