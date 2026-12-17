@@ -1116,6 +1116,56 @@ CURIOSIDADES = {
               "Wikipedia · 2015 Ukraine power grid hack", "https://en.wikipedia.org/wiki/2015_Ukraine_power_grid_hack"),
         ],
     },
+    "hacking": {
+        "ud01-fundamentos": [
+            i("sabias", "«Hacker» naci\u00f3 en un club de maquetas de tren",
+              "La palabra, en su sentido original de resolver un problema de forma ingeniosa, se populariz\u00f3 en los a\u00f1os 60 en el Tech Model Railroad Club del MIT, cuyos miembros \u00abhackeaban\u00bb los rel\u00e9s del circuito de trenes antes de pasarse a los primeros ordenadores.",
+              "Wikipedia \u00b7 Tech Model Railroad Club", "https://en.wikipedia.org/wiki/Tech_Model_Railroad_Club"),
+            i("caso", "El joven que fren\u00f3 WannaCry y acab\u00f3 detenido",
+              "En mayo de 2017 el investigador Marcus Hutchins par\u00f3 el ransomware WannaCry registrando por 10 d\u00f3lares el dominio \u00abinterruptor\u00bb que el gusano consultaba. Meses despu\u00e9s fue detenido en EE. UU. por un malware que hab\u00eda escrito a\u00f1os antes. El mismo conocimiento salva y condena: lo que marca la diferencia es el permiso y la intenci\u00f3n.",
+              "BBC News \u00b7 Marcus Hutchins, the WannaCry hero", "https://www.bbc.com/news/technology-49397626"),
+        ],
+        "ud02-reconocimiento": [
+            i("sabias", "Un buscador solo para dispositivos conectados",
+              "John Matherly lanz\u00f3 Shodan en 2009: en vez de p\u00e1ginas web, indexa los servicios que responden en Internet (c\u00e1maras, routers, SCADA). Permite ver, sin tocar nada, qu\u00e9 expone una organizaci\u00f3n, y por eso se le ha llamado \u00abel buscador m\u00e1s aterrador de Internet\u00bb.",
+              "Wikipedia \u00b7 Shodan (website)", "https://en.wikipedia.org/wiki/Shodan_(website)"),
+            i("caso", "Una app de deporte revel\u00f3 bases militares secretas",
+              "En 2018 el mapa de calor p\u00fablico de Strava, hecho con los recorridos de sus usuarios, dibuj\u00f3 las rondas de soldados en bases militares no reconocidas de zonas en conflicto. Nadie \u00abatac\u00f3\u00bb nada: toda la informaci\u00f3n era p\u00fablica. Es la mejor lecci\u00f3n de hasta d\u00f3nde llega el reconocimiento pasivo.",
+              "The Guardian \u00b7 Strava heatmap reveals secret US army bases", "https://www.theguardian.com/world/2018/jan/28/fitness-tracking-app-gives-away-location-of-secret-us-army-bases"),
+        ],
+        "ud03-explotacion": [
+            i("sabias", "Metasploit empez\u00f3 como el proyecto de una sola persona",
+              "H. D. Moore cre\u00f3 Metasploit en 2003 para reunir exploits en una herramienta com\u00fan; en 2009 lo adquiri\u00f3 Rapid7. Hoy es el marco de explotaci\u00f3n m\u00e1s usado, tanto por atacantes como por los equipos que prueban sus propias defensas.",
+              "Wikipedia \u00b7 Metasploit", "https://en.wikipedia.org/wiki/Metasploit"),
+            i("caso", "El servidor FTP que vino con puerta trasera de f\u00e1brica",
+              "En 2011 alguien alter\u00f3 el c\u00f3digo fuente del servidor vsftpd 2.3.4 en su web oficial: si el usuario de acceso conten\u00eda una carita \u00ab:)\u00bb, se abr\u00eda una consola en el puerto 6200. Es el ejemplo cl\u00e1sico de ataque a la cadena de suministro, y la vulnerabilidad que se practica en el laboratorio.",
+              "Wikipedia \u00b7 vsftpd (puerta trasera de 2011)", "https://en.wikipedia.org/wiki/Vsftpd"),
+        ],
+        "ud04-postexplotacion": [
+            i("sabias", "La lista de contrase\u00f1as m\u00e1s usada sali\u00f3 de una brecha real",
+              "El fichero \u00abrockyou.txt\u00bb que viene en Kali son los millones de contrase\u00f1as que quedaron al descubierto cuando en 2009 se filtr\u00f3, en texto plano, la base de datos de la empresa RockYou. Desde entonces es el diccionario de referencia para auditar contrase\u00f1as.",
+              "Wikipedia \u00b7 RockYou", "https://en.wikipedia.org/wiki/RockYou"),
+            i("caso", "LinkedIn guard\u00f3 millones de contrase\u00f1as sin sal",
+              "En 2012 se filtraron los hashes de contrase\u00f1as de LinkedIn, guardados con SHA-1 y sin sal. Al no haber sal, bast\u00f3 compararlos con tablas precalculadas para recuperar millones en poco tiempo. Es la demostraci\u00f3n perfecta de por qu\u00e9 la sal y una funci\u00f3n lenta no son opcionales.",
+              "Wikipedia \u00b7 2012 LinkedIn hack", "https://en.wikipedia.org/wiki/2012_LinkedIn_hack"),
+        ],
+        "ud05-web": [
+            i("sabias", "La inyecci\u00f3n SQL se document\u00f3 en una revista underground",
+              "El primer art\u00edculo que explic\u00f3 la inyecci\u00f3n SQL lo firm\u00f3 Jeff Forristal (\u00abrain.forest.puppy\u00bb) en la revista Phrack en 1998. M\u00e1s de 25 a\u00f1os despu\u00e9s sigue en lo m\u00e1s alto de OWASP: el fallo se conoce desde hace d\u00e9cadas, pero se repite en cada proyecto que no lo tiene en cuenta.",
+              "Wikipedia \u00b7 SQL injection (historia)", "https://en.wikipedia.org/wiki/SQL_injection"),
+            i("caso", "Una comilla y una multa de 400 000 libras",
+              "En 2015 un ataque de inyecci\u00f3n SQL contra TalkTalk expuso datos de unos 157 000 clientes. La autoridad brit\u00e1nica de protecci\u00f3n de datos impuso a la empresa una multa de 400 000 libras por no haber protegido una web con una vulnerabilidad conocida y corregible.",
+              "ICO \u00b7 TalkTalk cyber attack fine (2016)", "https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2016/10/talktalk-gets-record-400-000-fine-for-failing-to-prevent-october-2015-attack/"),
+        ],
+        "ud06-inalambricas": [
+            i("sabias", "WEP se rompi\u00f3 a los dos a\u00f1os de nacer",
+              "En 2001, Fluhrer, Mantin y Shamir publicaron un ataque que recupera la clave WEP capturando suficiente tr\u00e1fico, porque su vector de inicializaci\u00f3n se repite. Por eso WEP est\u00e1 muerto desde hace m\u00e1s de veinte a\u00f1os, aunque todav\u00eda aparezca en alg\u00fan router olvidado.",
+              "Wikipedia \u00b7 Wired Equivalent Privacy", "https://en.wikipedia.org/wiki/Wired_Equivalent_Privacy"),
+            i("caso", "El mayor robo de tarjetas de su \u00e9poca entr\u00f3 por el Wi-Fi",
+              "El robo de datos de TJX (la matriz de tiendas como TK Maxx), descubierto en 2007, comprometi\u00f3 unos 45 millones de tarjetas. Los atacantes entraron aprovechando el cifrado WEP, ya d\u00e9bil, de la red inal\u00e1mbrica de una tienda. Fue durante a\u00f1os la mayor brecha conocida.",
+              "Wikipedia \u00b7 TJX Companies (brecha de seguridad)", "https://en.wikipedia.org/wiki/TJX_Companies"),
+        ],
+    },
 }
 
 # Carpeta del repositorio de cada asignatura y su carpeta de contenido en castellano
@@ -1128,6 +1178,7 @@ REPOS = {
     "devops": ("Metodologia-DevOps", "content.es"), "integracion": ("Integracion-Continua", "content.es"),
     "redes": ("Planificacion-Redes", "content.es"), "acceso": ("Acceso--Datos", "content.es"),
     "incidentes": ("Incidentes-Seguridad", "content.es"), "normativa": ("Normativa-Seguridad", "content.es"),
+    "hacking": ("Hacking-Etico", "content.es"),
 }
 
 
