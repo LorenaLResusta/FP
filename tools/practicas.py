@@ -332,3 +332,16 @@ for _c, _ps in {
     'Tareas programadas': [('curso-kubernetes', 'ud08-salud-recursos/ud08-practicas/#ejercicio-84--copia-nocturna', 'Ejercicio 8.4 · Copia nocturna con un CronJob')],
 }.items():
     PRACTICAS.setdefault(_c, []).extend(_ps)
+
+# Curso de apoyo «Git desde cero»
+for _c, _ps in {
+    'Control de versiones con Git': [('curso-git', 'ud04-ramas/ud04-practicas/#ejercicio-43--tu-primer-conflicto', 'Ejercicio 4.3 · Tu primer conflicto'),
+                                     ('curso-git', 'ud06-equipo/ud06-practicas/#ejercicio-62--una-pr-revisada', 'Ejercicio 6.2 · Una pull request revisada'),
+                                     ('curso-git', 'ud07-reescribir/ud07-practicas/#ejercicio-72--limpiar-antes-de-la-pr', 'Ejercicio 7.2 · Limpiar la rama con rebase interactivo'),
+                                     ('curso-git', 'ud08-herramientas/ud08-practicas/#ejercicio-84--caza-del-commit-culpable', 'Ejercicio 8.4 · Caza del commit culpable con bisect')],
+    'Secretos y configuración': [('curso-git', 'ud08-herramientas/ud08-practicas/#ejercicio-82--un-hook-que-guarda-secretos', 'Ejercicio 8.2 · Un hook que bloquea secretos'),
+                                 ('curso-git', 'ud09-buenas-practicas/ud09-practicas/#ejercicio-93--el-secreto-que-se-escapó-sin-subir', 'Ejercicio 9.3 · El secreto que se escapó')],
+    'SSH y acceso remoto seguro': [('curso-git', 'ud05-remotos/ud05-practicas/#ejercicio-51--tu-clave-ssh', 'Ejercicio 5.1 · Tu clave SSH para GitHub')],
+    'Integración y entrega continuas (CI/CD)': [('curso-git', 'ud06-equipo/ud06-practicas/#reto-66--main-protegida', 'Reto 6.6 · main protegida con un ruleset')],
+}.items():
+    PRACTICAS.setdefault(_c, []).extend(_ps)
