@@ -3132,10 +3132,10 @@
    "id": "c-riesgos-marco-legal-y-proteccion-de-datos",
    "rel": [
     "c-fortificacion-y-control-de-acceso",
+    "c-ciberseguridad-amenazas-y-proteccion",
     "c-copias-de-seguridad-y-recuperacion",
     "c-monitorizacion-deteccion-y-respuesta",
-    "c-actualizaciones-y-vulnerabilidades",
-    "c-ciberseguridad-amenazas-y-proteccion"
+    "c-actualizaciones-y-vulnerabilidades"
    ],
    "nombre": "Riesgos, marco legal y protección de datos",
    "desc": "Qué obliga la ley y cómo se cumple al operar y al dar de baja un servicio.",
@@ -3165,9 +3165,30 @@
     },
     {
      "a": "normativa",
-     "ruta": "#normativa",
-     "texto": "Qué normas te tocan, reales decretos y reloj del incidente",
-     "texto_val": "Quines normes et toquen, reials decrets i rellotge de l'incident",
+     "ruta": "ud04-datos/ud04-teoria/#2-conceptos-principios-y-derechos",
+     "texto": "UD04 · Principios del RGPD, bases y derechos",
+     "texto_val": "UD04 · Principis del RGPD, bases i drets",
+     "nivel": 3
+    },
+    {
+     "a": "normativa",
+     "ruta": "ud04-datos/ud04-teoria/#4-análisis-de-riesgos-y-evaluación-de-impacto",
+     "texto": "UD04 · Análisis de riesgos y EIPD",
+     "texto_val": "UD04 · Anàlisi de riscos i AIPD",
+     "nivel": 3
+    },
+    {
+     "a": "normativa",
+     "ruta": "ud03-penal/ud03-teoria/#1-cuándo-responde-penalmente-una-empresa",
+     "texto": "UD03 · Responsabilidad penal de la empresa",
+     "texto_val": "UD03 · Responsabilitat penal de l'empresa",
+     "nivel": 3
+    },
+    {
+     "a": "normativa",
+     "ruta": "ud05-ciberseguridad/ud05-teoria/#1-el-mapa-normativo",
+     "texto": "UD05 · Mapa normativo: ENS, NIS2, CRA y DORA",
+     "texto_val": "UD05 · Mapa normatiu: ENS, NIS2, CRA i DORA",
      "nivel": 3
     },
     {
@@ -3240,6 +3261,34 @@
      "ruta": "ud05-terminacion/ud05-practicas/#práctica-51--plan-de-baja-borrado-de-datos-personales-y-retirada-del-servicio",
      "texto": "Práctica 5.1 · Plan de baja, borrado de datos personales y retirada del servicio",
      "texto_val": "Práctica 5.1 · Plan de baja, borrado de datos personales y retirada del servicio",
+     "nivel": 3
+    },
+    {
+     "a": "normativa",
+     "ruta": "ud04-datos/ud04-practicas/#práctica-41--registro-de-actividades-de-tratamiento",
+     "texto": "Práctica 4.1 · Registro de actividades de tratamiento",
+     "texto_val": "Práctica 4.1 · Registro de actividades de tratamiento",
+     "nivel": 3
+    },
+    {
+     "a": "normativa",
+     "ruta": "ud04-datos/ud04-practicas/#práctica-43--nextcloud-con-privacidad-por-defecto",
+     "texto": "Práctica 4.3 · Nextcloud con privacidad por defecto",
+     "texto_val": "Práctica 4.3 · Nextcloud con privacidad por defecto",
+     "nivel": 3
+    },
+    {
+     "a": "normativa",
+     "ruta": "ud04-datos/ud04-practicas/#práctica-44--análisis-de-riesgos-y-eipd",
+     "texto": "Práctica 4.4 · Análisis de riesgos y EIPD",
+     "texto_val": "Práctica 4.4 · Análisis de riesgos y EIPD",
+     "nivel": 3
+    },
+    {
+     "a": "normativa",
+     "ruta": "ud02-sistema/ud02-practicas/#práctica-23--matriz-de-riesgos-de-cumplimiento",
+     "texto": "Práctica 2.3 · Matriz de riesgos de cumplimiento",
+     "texto_val": "Práctica 2.3 · Matriz de riesgos de cumplimiento",
      "nivel": 3
     }
    ]
@@ -3446,8 +3495,8 @@
     "c-autenticacion-y-mfa",
     "c-fortificacion-y-control-de-acceso",
     "c-monitorizacion-deteccion-y-respuesta",
-    "c-actualizaciones-y-vulnerabilidades",
-    "c-cortafuegos-y-segmentacion-de-red"
+    "c-riesgos-marco-legal-y-proteccion-de-datos",
+    "c-actualizaciones-y-vulnerabilidades"
    ],
    "nombre": "Ciberseguridad: amenazas y protección",
    "desc": "Las amenazas a una organización digital y cómo se protege un sistema real.",
@@ -3495,9 +3544,23 @@
      "texto": "UD05 · Seguridad de contenedores",
      "texto_val": "UD05 · Seguretat de contenidors",
      "nivel": 3
+    },
+    {
+     "a": "normativa",
+     "ruta": "ud05-ciberseguridad/ud05-teoria/#2-el-esquema-nacional-de-seguridad",
+     "texto": "UD05 · Esquema Nacional de Seguridad",
+     "texto_val": "UD05 · Esquema Nacional de Seguretat",
+     "nivel": 3
     }
    ],
    "practicas": [
+    {
+     "a": "normativa",
+     "ruta": "ud05-ciberseguridad/ud05-practicas/#práctica-53--aplicabilidad-y-controles-ens-nis2-y-cra",
+     "texto": "Práctica 5.3 · Aplicabilidad y controles: ENS, NIS2 y CRA",
+     "texto_val": "Práctica 5.3 · Aplicabilidad y controles: ENS, NIS2 y CRA",
+     "nivel": 3
+    },
     {
      "a": "incidentes",
      "ruta": "ud01-prevencion/ud01-practicas/#práctica-14--simulacro-de-phishing-en-el-laboratorio",
