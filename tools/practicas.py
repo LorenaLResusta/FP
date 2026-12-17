@@ -97,6 +97,7 @@ PRACTICAS = {
         ('mantenimiento', 'ud04-backup-actualizaciones/ud04-practicas/#práctica-43--prueba-de-restauración-en-el-clúster-pruebas', 'Práctica 4.3 · Prueba de restauración en el clúster «pruebas»'),
         ('asgbd', 'tema4-automatizacion/practicas/#práctica-41--copia-nocturna-de-edugest', 'Práctica 4.1 · Copia nocturna de EduGest'),
         ('integracion', 'ud01-repositorios/ud01-practicas/#práctica-15--copia-programada-y-restauración-comprobada', 'Práctica 1.5 · Copia programada y restauración comprobada'),
+        ('redes', 'ud03-conmutadores/ud03-practicas/#práctica-33--guardar-copiar-y-restaurar-la-configuración', 'Práctica 3.3 · Guardar, copiar y restaurar la configuración'),
     ],
     'Almacenamiento de objetos (S3)': [
         ('mantenimiento', 'ud04-backup-actualizaciones/ud04-practicas/#práctica-42--medio-externo-retención-y-copia-del-clúster-con-velero', 'Práctica 4.2 · Medio externo, retención y copia del clúster con Velero'),
@@ -136,11 +137,14 @@ PRACTICAS = {
         ('devops', 'ud06-automatizacion/ud06-practicas/#práctica-64--métricas-paneles-e-informe-de-capacidad', 'Práctica 6.4 · Métricas, paneles e informe de capacidad'),
         ('devops', 'ud06-automatizacion/ud06-practicas/#práctica-65--acciones-automáticas-ante-errores', 'Práctica 6.5 · Acciones automáticas ante errores'),
         ('integracion', 'ud06-comunicacion/ud06-practicas/#práctica-63--notificaciones-de-la-ci-las-tareas-y-las-alertas', 'Práctica 6.3 · Notificaciones de la CI, las tareas y las alertas'),
+        ('redes', 'ud02-integracion/ud02-practicas/#práctica-29--vigilar-la-red-con-snmp', 'Práctica 2.9 · Vigilar la red con SNMP'),
     ],
     'Cortafuegos y segmentación de red': [
         ('sad', 'ud04/ud04-practicas/#práctica-44--cortafuegos-local-y-verificación-con-nmap', 'Práctica 4.4 · Cortafuegos local y verificación con Nmap'),
         ('sad', 'ud06/ud06-practicas/#práctica-62--cortafuegos-con-nftables-y-política-drop', 'Práctica 6.2 · Cortafuegos con nftables y política drop'),
         ('sad', 'ud06/ud06-practicas/#práctica-67--cortafuegos-dedicado-opnsense-opcional', 'Práctica 6.7 · Cortafuegos dedicado: OPNsense (opcional)'),
+        ('redes', 'ud05-vlan/ud05-practicas/#práctica-51--crear-vlan-y-asignar-puertos', 'Práctica 5.1 · Crear VLAN y asignar puertos'),
+        ('redes', 'ud04-routers/ud04-practicas/#práctica-48--listas-de-control-de-acceso', 'Práctica 4.8 · Listas de control de acceso'),
     ],
     'Virtualización y alta disponibilidad': [
         ('sad', 'ud06/ud06-practicas/#práctica-68--alta-disponibilidad-y-recuperación-del-perímetro', 'Práctica 6.8 · Alta disponibilidad y recuperación del perímetro'),
@@ -218,6 +222,7 @@ PRACTICAS = {
         ('mantenimiento', 'ud03-extraccion-datos/ud03-practicas/#práctica-32--accesos-fallidos-y-fuerza-bruta', 'Práctica 3.2 · Accesos fallidos y fuerza bruta'),
         ('mantenimiento', 'ud03-extraccion-datos/ud03-practicas/#reto--registro-de-ssh-en-loki', 'Reto · Registro de SSH en Loki'),
         ('bbdd-nube', 'ud06-nube-hibrida/ud06-practicas/#práctica-61--túneles-ssh', 'Práctica 6.1 · Túneles SSH'),
+        ('redes', 'ud03-conmutadores/ud03-practicas/#práctica-32--acceso-por-consola-y-por-ssh', 'Práctica 3.2 · Acceso por consola y por SSH'),
     ],
     'VPN y WireGuard': [
         ('sad', 'ud06/ud06-practicas/#práctica-610--vpn-de-acceso-remoto-con-wireguard', 'Práctica 6.10 · VPN de acceso remoto con WireGuard'),
@@ -320,5 +325,11 @@ for _c, _ps in {
                                  ('curso-kubernetes', 'ud05-configuracion/ud05-practicas/#ejercicio-51--la-aplicación-de-socios-en-su-espacio-de-nombres', 'Ejercicio 5.1 · ConfigMap y Secret para la aplicación')],
     'Monitorización, detección y respuesta': [('curso-kubernetes', 'ud08-salud-recursos/ud08-practicas/#ejercicio-81--sondas-para-la-foguera', 'Ejercicio 8.1 · Sondas para la foguera')],
     'Tareas programadas': [('curso-kubernetes', 'ud08-salud-recursos/ud08-practicas/#ejercicio-84--copia-nocturna', 'Ejercicio 8.4 · Copia nocturna con un CronJob')],
+    'Redes IP: direccionamiento y enrutamiento': [
+        ('redes', 'ud02-integracion/ud02-practicas/#práctica-23--subredes-ipv4-a-mano', 'Práctica 2.3 · Subredes IPv4 a mano'),
+        ('redes', 'ud04-routers/ud04-practicas/#práctica-44--rutas-estáticas-entre-tres-sedes', 'Práctica 4.4 · Rutas estáticas entre tres sedes'),
+        ('redes', 'ud06-enrutamiento/ud06-practicas/#práctica-66--ospf-de-área-única', 'Práctica 6.6 · OSPF de área única'),
+        ('redes', 'ud07-acceso-internet/ud07-practicas/#práctica-73--pat-y-redirección-de-puertos', 'Práctica 7.3 · PAT y redirección de puertos'),
+    ],
 }.items():
     PRACTICAS.setdefault(_c, []).extend(_ps)

@@ -343,5 +343,21 @@
  "UD06 · Flujos de mantenimiento programados": "UD06 · Fluxos de manteniment programats",
  "UD06 · Métricas DORA": "UD06 · Mètriques DORA",
  "UD06 · Métricas, rendimiento y capacidad": "UD06 · Mètriques, rendiment i capacitat",
- "UD06 · Niveles de servicio y límites de consumo": "UD06 · Nivells de servei i límits de consum"
+ "UD06 · Niveles de servicio y límites de consumo": "UD06 · Nivells de servei i límits de consum",
+ "Redes IP: direccionamiento y enrutamiento": "Xarxes IP: adreçament i encaminament",
+ "Cómo se reparten las direcciones IP y cómo encuentra un paquete su camino: de la LAN del aula a las redes de contenedores.": "Com es reparteixen les adreces IP i com troba un paquet el seu camí: de la LAN de l'aula a les xarxes de contenidors.",
+ "UD02 · Direccionamiento IPv4 y subredes": "UD02 · Adreçament IPv4 i subxarxes",
+ "UD02 · Direccionamiento IPv6": "UD02 · Adreçament IPv6",
+ "UD04 · Rutas estáticas": "UD04 · Rutes estàtiques",
+ "UD05 · Enrutamiento entre VLAN": "UD05 · Encaminament entre VLAN",
+ "UD06 · OSPF": "UD06 · OSPF",
+ "UD07 · NAT y PAT": "UD07 · NAT i PAT",
+ "UD05 · Seguridad en redes": "UD05 · Seguretat en xarxes",
+ "UD06 · Redes de Docker": "UD06 · Xarxes de Docker",
+ "UD04 · Redes y almacenamiento en Kubernetes": "UD04 · Xarxes i emmagatzematge en Kubernetes",
+ "UD05 · Segmentar la red con VLAN": "UD05 · Segmentar la xarxa amb VLAN",
+ "UD04 · Listas de control de acceso en el router": "UD04 · Llistes de control d'accés en el router",
+ "UD03 · Consola, Telnet y SSH en conmutadores": "UD03 · Consola, Telnet i SSH en commutadors",
+ "UD02 · Monitorización con SNMP": "UD02 · Monitoratge amb SNMP",
+ "UD03 · Copias de la configuración por TFTP": "UD03 · Còpies de la configuració per TFTP"
 }
