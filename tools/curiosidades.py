@@ -2,8 +2,8 @@
 
 Fuente de verdad. `python3 tools/curiosidades.py` genera tools/fp_curiosidades.json
 y, si las webs están clonadas al lado (../GBD, ../Docker…), copia a cada una su
-data/fp_curiosidades.json con solo sus páginas. Cada unidad lleva una curiosidad
-(«sabias») y un caso real («caso»), con una fuente pública que lo respalda.
+data/fp_curiosidades.json con solo sus páginas. Cada unidad lleva parejas de curiosidad
+(«sabias») y caso real («caso»), una o más, cada una con una fuente pública que la respalda.
 La clave es la carpeta de la unidad; el script elige su primera página de teoría.
 """
 import json, os, sys
@@ -206,6 +206,12 @@ CURIOSIDADES = {
             i(C, "WannaCry",
               "En mayo de 2017 el ransomware WannaCry infectó más de 200 000 equipos en unos 150 países, entre ellos de Telefónica y del servicio de salud británico. Aprovechaba un fallo de Windows que ya tenía parche desde marzo.",
               "Wikipedia · WannaCry", "https://es.wikipedia.org/wiki/WannaCry"),
+            i(S, "El primer virus de PC traía dirección y teléfono",
+              "Brain (1986), considerado el primer virus para PC compatibles, lo escribieron dos hermanos de Lahore (Pakistán). Dentro del sector de arranque dejaron sus nombres, la dirección de su tienda y tres números de teléfono, e invitaban a llamarles «para vacunarse».",
+              "Wikipedia · Brain (computer virus)", "https://en.wikipedia.org/wiki/Brain_(computer_virus)"),
+            i(C, "Uber y el «sí» a la enésima notificación",
+              "En septiembre de 2022 un atacante compró en la web oscura la contraseña de una persona contratada por Uber y empezó a pedir accesos sin parar. Cada intento le llegaba como una notificación de doble factor, hasta que la víctima aceptó una. Es la «fatiga de MFA»: el segundo factor también hay que diseñarlo bien (número de verificación, límite de intentos).",
+              "Uber Newsroom · Security update (2022)", "https://www.uber.com/newsroom/security-update/"),
         ],
         "UD02": [
             i(S, "La regla 3-2-1",
@@ -214,6 +220,12 @@ CURIOSIDADES = {
             i(C, "El incendio de OVHcloud en Estrasburgo",
               "En marzo de 2021 un incendio destruyó el centro de datos SBG2 de OVHcloud. Muchos clientes que tenían las copias en el mismo edificio que los servidores lo perdieron todo: la copia «fuera de la oficina» de la regla 3-2-1 no era teoría.",
               "Wikipedia · OVHcloud", "https://es.wikipedia.org/wiki/OVHcloud"),
+            i(S, "En RAID, la «I» era de «barato»",
+              "El artículo de Berkeley que popularizó el RAID (Patterson, Gibson y Katz, 1987-1988) se titulaba «A Case for Redundant Arrays of Inexpensive Disks»: varios discos baratos podían igualar a uno caro y además tolerar fallos. Con los años los fabricantes cambiaron «Inexpensive» por «Independent».",
+              "UC Berkeley EECS · A Case for RAID (informe técnico)", "https://www2.eecs.berkeley.edu/Pubs/TechRpts/1987/CSD-87-391.html"),
+            i(C, "8 000 bitcoins en un vertedero",
+              "En 2013 James Howells tiró a la basura un disco duro viejo que guardaba la cartera con unos 8 000 bitcoins que había minado en 2009. Acabó en el vertedero de Newport (Gales) y nunca lo ha podido recuperar. Un inventario de soportes y un borrado o destrucción controlados evitan tirar (o filtrar) lo que no toca.",
+              "Wikipedia · Bitcoin buried in Newport landfill", "https://en.wikipedia.org/wiki/Bitcoin_buried_in_Newport_landfill"),
         ],
         "UD03": [
             i(S, "Antes de Turing, Polonia",
@@ -222,6 +234,12 @@ CURIOSIDADES = {
             i(C, "Heartbleed",
               "En 2014 se descubrió un fallo en OpenSSL que permitía leer trozos de memoria de servidores HTTPS, incluidas claves privadas y contraseñas. Afectó a una parte enorme de los servidores seguros de Internet y obligó a renovar certificados en masa.",
               "Wikipedia · Heartbleed", "https://es.wikipedia.org/wiki/Heartbleed"),
+            i(S, "La clave pública se inventó en secreto",
+              "En 1973 Clifford Cocks, matemático del servicio de inteligencia británico GCHQ, ideó un sistema prácticamente igual a RSA, cuatro años antes que Rivest, Shamir y Adleman. Se mantuvo clasificado y no se reconoció públicamente hasta 1997.",
+              "Wikipedia · Clifford Cocks", "https://en.wikipedia.org/wiki/Clifford_Cocks"),
+            i(C, "La PlayStation 3 y un número que no era aleatorio",
+              "En el congreso de hackers CCC de 2010 el grupo fail0verflow mostró cómo obtener la clave privada ECDSA con la que Sony firmaba el software de la PS3. El fallo no estaba en el algoritmo: Sony usaba el mismo número «aleatorio» en todas las firmas, y con dos firmas basta para despejar la clave.",
+              "Wikipedia · PlayStation 3 homebrew", "https://en.wikipedia.org/wiki/PlayStation_3_homebrew"),
         ],
         "UD04": [
             i(S, "El gusano que creó el CERT",
@@ -230,6 +248,12 @@ CURIOSIDADES = {
             i(C, "Equifax y un parche de dos meses",
               "En 2017 atacantes entraron en Equifax por una vulnerabilidad de Apache Struts que tenía parche desde hacía dos meses. Se expusieron datos de unos 147 millones de personas. Fortificar es, sobre todo, parchear a tiempo.",
               "Wikipedia · 2017 Equifax data breach", "https://en.wikipedia.org/wiki/2017_Equifax_data_breach"),
+            i(S, "sudo tiene más de 40 años",
+              "sudo nació hacia 1980 en la Universidad de Buffalo (Nueva York), escrito por Bob Coggeshall y Cliff Spencer para que el personal pudiera hacer tareas de administración sin compartir la contraseña de root. Es el principio de mínimo privilegio hecho comando.",
+              "Hackaday · Interview: Inventing the Unix sudo command", "https://hackaday.com/2014/05/28/interview-inventing-the-unix-sudo-command/"),
+            i(C, "Baron Samedit: diez años de fallo en sudo",
+              "En enero de 2021 Qualys publicó CVE-2021-3156: un desbordamiento de memoria en sudo, presente desde 2011, que permitía a cualquier usuario local convertirse en root sin estar en sudoers. Afectaba a Ubuntu, Debian, Fedora y muchas más; por eso las actualizaciones de seguridad no se aplazan.",
+              "Qualys · CVE-2021-3156 (Baron Samedit)", "https://blog.qualys.com/vulnerabilities-threat-research/2021/01/26/cve-2021-3156-heap-based-buffer-overflow-in-sudo-baron-samedit"),
         ],
         "UD05": [
             i(S, "Un descuadre de 75 céntimos",
@@ -238,6 +262,12 @@ CURIOSIDADES = {
             i(C, "Las alertas que nadie atendió en Target",
               "En 2013 el sistema de detección de la cadena Target avisó del malware que robaba tarjetas, pero nadie reaccionó a tiempo. Se robaron datos de unos 40 millones de tarjetas. Detectar no basta: hay que responder.",
               "CBS News · Target ignored hacking warnings", "https://www.cbsnews.com/news/target-ignored-systems-hacking-warnings-report-says/"),
+            i(S, "Wireshark se llamaba Ethereal",
+              "Gerald Combs creó Ethereal en 1998. En 2006 cambió de trabajo y la marca «Ethereal» se quedó con su antigua empresa, así que el proyecto pasó a llamarse Wireshark. Hoy es el analizador de protocolos más usado del mundo.",
+              "Wireshark · A Brief History Of Wireshark", "https://www.wireshark.org/docs/wsug_html_chunked/ChIntroHistory.html"),
+            i(C, "TJX: 45 millones de tarjetas por una wifi WEP",
+              "La mayor brecha de tarjetas de su época (TJX, dueña de T.J. Maxx y TK Maxx, 2007) empezó en el aparcamiento de una tienda Marshalls de Minnesota: los atacantes rompieron la wifi protegida con WEP y desde ahí llegaron a la red central. Se llevaron datos de más de 45 millones de tarjetas.",
+              "InfoWorld · TJX data heist confirmed as largest ever", "https://www.infoworld.com/article/2662419/tjx-data-heist-confirmed-as-largest-ever.html"),
         ],
         "UD06": [
             i(S, "El nombre viene de la construcción",
@@ -246,6 +276,12 @@ CURIOSIDADES = {
             i(C, "Colonial Pipeline y una VPN sin doble factor",
               "En 2021 un ransomware paró el mayor oleoducto de combustible de EE. UU. Los atacantes entraron por una cuenta de VPN antigua con una contraseña filtrada y sin autenticación de doble factor.",
               "Wikipedia · Colonial Pipeline ransomware attack", "https://en.wikipedia.org/wiki/Colonial_Pipeline_ransomware_attack"),
+            i(S, "La DMZ toma su nombre de la geopolítica",
+              "Una zona desmilitarizada es una franja entre dos estados donde no se permiten operaciones militares. En redes, la DMZ es esa tierra de nadie entre Internet y la red interna: ahí van los servidores públicos, y un cortafuegos controla lo que cruza hacia cada lado.",
+              "Wikipedia · DMZ (computing)", "https://en.wikipedia.org/wiki/DMZ_(computing)"),
+            i(C, "Un casino hackeado por el termómetro de una pecera",
+              "La directora general de Darktrace contó en 2018 que unos atacantes entraron en la red de un casino a través del termómetro conectado de la pecera del vestíbulo y, desde ahí, se llevaron la base de datos de grandes apostantes. Segmentar la red (los dispositivos IoT en su propia zona) habría cortado el camino.",
+              "Security Affairs · Casino hacked through a fish tank", "https://securityaffairs.com/71433/hacking/fish-tank-hack.html"),
         ],
         "UD07": [
             i(S, "Cinco nueves",
@@ -254,6 +290,12 @@ CURIOSIDADES = {
             i(C, "British Airways y un enchufe",
               "En mayo de 2017 un técnico desconectó y volvió a conectar la alimentación de un centro de datos de British Airways. El pico de tensión dañó servidores y dejó en tierra a unos 75 000 pasajeros. La redundancia también hay que probarla.",
               "Data Center Knowledge · BA power supply", "https://datacenterknowledge.com/energy-power-supply/british-airways-engineer-wrongly-disconnected-data-center-power-supply"),
+            i(S, "Ordenadores que no se paran nunca",
+              "Tandem Computers (1974) diseñó sus equipos NonStop con procesadores, discos y controladoras duplicados para que un fallo no detuviera el servicio. Cajeros, bancos y bolsas confiaron en ellos: en 2002 procesaban el 95 % de las operaciones bursátiles del mundo.",
+              "Wikipedia · Tandem Computers", "https://en.wikipedia.org/wiki/Tandem_Computers"),
+            i(C, "73 horas sin Roblox",
+              "En octubre de 2021 Roblox estuvo caído 73 horas. Un cambio en Consul, el sistema que usaban para descubrir servicios, guardar secretos y coordinar todo, lo saturó; y como todo dependía de Consul, todo cayó. Su informe lo resume: Consul era un punto único de fallo.",
+              "Roblox · Return to Service 10/28-10/31 2021", "https://about.roblox.com/newsroom/2022/01/roblox-return-to-service-10-28-10-31-2021"),
         ],
     },
     "asgbd": {
@@ -454,6 +496,12 @@ CURIOSIDADES = {
             i(C, "Borg, el abuelo de Kubernetes",
               "Google gestionó durante más de una década sus servicios con un sistema interno llamado Borg. En 2015 publicó cómo funcionaba, y muchas ideas de Kubernetes (pods, etiquetas, planificador) vienen de ahí.",
               "Google Research · Large-scale cluster management at Google with Borg", "https://research.google/pubs/large-scale-cluster-management-at-google-with-borg/"),
+            i(S, "¿Por qué K8s?",
+              "Es un numerónimo: entre la «K» y la «s» de Kubernetes hay ocho letras. Lo mismo pasa con i18n (internationalization) o a11y (accessibility).",
+              "kubernetes.io · Overview", "https://kubernetes.io/docs/concepts/overview/"),
+            i(C, "Un clúster de 7 500 nodos para entrenar IA",
+              "OpenAI contó en 2021 cómo había escalado un único clúster de Kubernetes hasta 7 500 nodos para entrenar modelos como GPT-3, CLIP o DALL·E. Para llegar ahí tuvo que ajustar etcd, el servidor de API y la monitorización.",
+              "OpenAI · Scaling Kubernetes to 7,500 nodes", "https://openai.com/index/scaling-kubernetes-to-7500-nodes/"),
         ],
         "ud02-pods": [
             i(S, "Un pod es una manada de ballenas",
@@ -462,6 +510,12 @@ CURIOSIDADES = {
             i(C, "Pokémon GO",
               "En 2016 Pokémon GO funcionaba sobre Google Kubernetes Engine. El tráfico del lanzamiento fue unas 50 veces mayor que el previsto y el clúster tuvo que crecer sobre la marcha.",
               "Google Cloud Blog · Bringing Pokémon GO to life", "https://cloud.google.com/blog/products/containers-kubernetes/bringing-pokemon-go-to-life-on-google-cloud"),
+            i(S, "En cada pod hay un contenedor que no hace nada",
+              "Cada pod arranca un contenedor mínimo, «pause», que solo crea y mantiene los espacios de nombres (red, IPC…) que comparten los demás contenedores del pod. Por eso todos los contenedores de un pod tienen la misma IP y se hablan por localhost.",
+              "Ian Lewis · The Almighty Pause Container", "https://www.ianlewis.org/en/almighty-pause-container"),
+            i(C, "El CERN analiza el LHC con Kubernetes",
+              "El CERN, que genera petabytes de datos con el Gran Colisionador de Hadrones, usa Kubernetes para lanzar sus trabajos de análisis: aprovisionar un nuevo clúster pasó de horas a minutos y puede añadir capacidad en la nube pública cuando la necesita.",
+              "kubernetes.io · Case study: CERN", "https://kubernetes.io/case-studies/cern/"),
         ],
         "ud03-deployments": [
             i(S, "Despliegues canario",
@@ -470,6 +524,12 @@ CURIOSIDADES = {
             i(C, "440 millones en 45 minutos",
               "En 2012 Knight Capital desplegó a mano código nuevo en 7 de sus 8 servidores. El octavo reactivó una función antigua que lanzó millones de órdenes de bolsa por error. Perdió 440 millones de dólares en 45 minutos.",
               "Wikipedia · Knight Capital Group", "https://en.wikipedia.org/wiki/Knight_Capital_Group"),
+            i(S, "Un Deployment recuerda 10 versiones",
+              "Cada vez que cambias la plantilla de un Deployment se crea un ReplicaSet nuevo y el anterior se queda con 0 réplicas. Por defecto se guardan 10 (.spec.revisionHistoryLimit): son las versiones a las que puedes volver con kubectl rollout undo.",
+              "kubernetes.io · Deployments", "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"),
+            i(C, "Un cambio a todo el planeta a la vez",
+              "El 12 de junio de 2025 una política con campos vacíos se replicó en segundos a todas las regiones de Google Cloud y provocó un fallo en Service Control que tumbó durante horas servicios de Google y de sus clientes. El código nuevo no estaba tras un feature flag ni se desplegó de forma gradual: justo lo que hace un rolling update o un canario.",
+              "Google Cloud Service Health · Incident report (jun. 2025)", "https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW"),
         ],
         "ud04-services": [
             i(S, "Cada Service tiene nombre DNS",
@@ -478,6 +538,12 @@ CURIOSIDADES = {
             i(C, "Seis horas sin Facebook",
               "El 4 de octubre de 2021 un cambio de configuración retiró las rutas BGP de los servidores DNS de Facebook. Facebook, Instagram y WhatsApp desaparecieron de Internet unas seis horas. Sin nombres que resolver, nadie encuentra el servicio.",
               "Engineering at Meta · Outage details", "https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/"),
+            i(S, "Los NodePort viven entre 30000 y 32767",
+              "Si no eliges puerto, un Service de tipo NodePort recibe uno del rango 30000-32767, que se puede cambiar con la opción --service-node-port-range del servidor de API. Así no choca con los puertos habituales de los nodos.",
+              "kubernetes.io · Service", "https://kubernetes.io/docs/concepts/services-networking/service/"),
+            i(C, "Monzo: un banco caído por el descubrimiento de servicios",
+              "En octubre de 2017 el banco británico Monzo se quedó sin pagos. Un fallo de Kubernetes impidió que linkerd (su malla de servicios) supiera dónde estaban los pods y, al reiniciarlo, una incompatibilidad de versiones extendió el problema a toda la plataforma. Lo contaron en abierto en la KubeCon de 2018.",
+              "InfoQ · Monzo Outage Post Mortem", "https://www.infoq.com/news/2017/11/Monzo-Outage-Post-Mortem"),
         ],
         "ud05-configuracion": [
             i(S, "Un Secret no está cifrado",
@@ -486,6 +552,12 @@ CURIOSIDADES = {
             i(C, "La consola de Tesla",
               "En 2018 investigadores de RedLock encontraron una consola de Kubernetes de Tesla sin contraseña. Dentro había credenciales de AWS, y alguien ya las usaba para minar criptomonedas.",
               "CNBC · Hackers hijack Tesla's cloud", "https://www.cnbc.com/2018/02/21/hackers-hijack-teslas-cloud-system-to-mine-cryptocurrency-redlock.html"),
+            i(S, "Un ConfigMap no pasa de 1 MiB",
+              "Los datos de un ConfigMap no pueden superar 1 MiB, porque se guardan en etcd junto al resto del estado del clúster. Para ficheros grandes hay que montar un volumen o usar un almacén externo.",
+              "kubernetes.io · ConfigMaps", "https://kubernetes.io/docs/concepts/configuration/configmap/"),
+            i(C, "Codecov y las variables de entorno",
+              "En 2021 unos atacantes modificaron el script de subida de Codecov que miles de proyectos ejecutaban en su integración continua. Durante dos meses envió a un servidor ajeno las variables de entorno de cada ejecución, con tokens y claves dentro. Por eso los secretos se limitan a lo que cada proceso necesita y se rotan.",
+              "Codecov · Security update (abril 2021)", "https://about.codecov.io/security-update/"),
         ],
         "ud06-almacenamiento": [
             i(S, "StatefulSet se llamaba PetSet",
@@ -494,6 +566,12 @@ CURIOSIDADES = {
             i(C, "Mascotas o ganado",
               "La metáfora «pets vs cattle» (servidores mascota, que se cuidan uno a uno, frente a ganado, que se sustituye) la popularizó Randy Bias a partir de una charla de Bill Baker. Los volúmenes persistentes existen para que los datos sobrevivan aunque el pod sea «ganado».",
               "Cloudscaling · The history of pets vs cattle", "https://cloudscaling.com/blog/cloud-computing/the-history-of-pets-vs-cattle/"),
+            i(S, "Borrar el PVC puede borrar el disco",
+              "Los volúmenes creados de forma dinámica por una StorageClass heredan su reclaimPolicy, que por defecto es Delete: al borrar el PersistentVolumeClaim se borra también el disco. Para datos importantes conviene Retain.",
+              "kubernetes.io · Persistent Volumes", "https://kubernetes.io/docs/concepts/storage/persistent-volumes/"),
+            i(C, "Zalando y cientos de PostgreSQL en Kubernetes",
+              "La tienda online Zalando publicó como software libre su operador de PostgreSQL, que crea clústeres con réplicas, copias y conmutación por error a partir de un manifiesto. Lo usa para gestionar sus propias bases de datos dentro de Kubernetes.",
+              "GitHub · zalando/postgres-operator", "https://github.com/zalando/postgres-operator"),
         ],
         "ud07-ingress": [
             i(S, "Gateway API, el sucesor de Ingress",
@@ -502,6 +580,12 @@ CURIOSIDADES = {
             i(C, "IngressNightmare",
               "En marzo de 2025 se publicó CVE-2025-1974, una vulnerabilidad crítica (9,8) del controlador ingress-nginx que permitía ejecutar código y leer los Secrets de todo el clúster. Miles de clústeres expuestos tuvieron que actualizar con urgencia.",
               "Kubernetes Blog · ingress-nginx CVE-2025-1974", "https://kubernetes.io/blog/2025/03/24/ingress-nginx-cve-2025-1974/"),
+            i(S, "Ingress NGINX se jubila",
+              "En noviembre de 2025 Kubernetes anunció la retirada del controlador Ingress NGINX, uno de los más usados: mantenimiento mínimo hasta marzo de 2026 y después ni parches de seguridad. La recomendación es migrar a Gateway API o a otro controlador.",
+              "kubernetes.io · Ingress NGINX Retirement", "https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/"),
+            i(C, "Let's Encrypt revoca 3 millones de certificados",
+              "En marzo de 2020 Let's Encrypt descubrió un fallo al comprobar los registros CAA y tuvo que revocar unos 3 millones de certificados en pocos días. Quien usaba renovación automática (como cert-manager en un Ingress) apenas lo notó; quien los renovaba a mano tuvo prisas.",
+              "Let's Encrypt · 2020.02.29 CAA Rechecking Bug", "https://community.letsencrypt.org/t/2020-02-29-caa-rechecking-bug/114591"),
         ],
         "ud08-salud-recursos": [
             i(S, "¿Por qué el código 137?",
@@ -510,6 +594,12 @@ CURIOSIDADES = {
             i(C, "Una expresión regular al 100 % de CPU",
               "El 2 de julio de 2019 una regla con una expresión regular mal escrita disparó al 100 % la CPU de los servidores de Cloudflare en todo el mundo durante 27 minutos. Los límites y las sondas existen para contener estos fallos.",
               "Cloudflare Blog · Details of the July 2, 2019 outage", "https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/"),
+            i(S, "Primero se desaloja a los BestEffort",
+              "Según sus requests y limits, cada pod tiene una clase de calidad de servicio: Guaranteed, Burstable o BestEffort. Cuando un nodo se queda sin recursos, Kubernetes desaloja primero los BestEffort (sin requests ni limits), luego los Burstable.",
+              "kubernetes.io · Pod Quality of Service Classes", "https://kubernetes.io/docs/concepts/workloads/pods/pod-qos/"),
+            i(C, "Una actualización de systemd apagó Datadog",
+              "El 8 de marzo de 2023 una actualización de seguridad de systemd se instaló sola en decenas de miles de nodos de Datadog. Al reiniciarse la red se borraron las rutas que necesitaba Cilium, la red de sus clústeres de Kubernetes, y la plataforma tardó más de un día en recuperarse.",
+              "Datadog · 2023-03-08 Incident", "https://www.datadoghq.com/blog/2023-03-08-multiregion-infrastructure-connectivity-issue/"),
         ],
         "ud09-helm-buenas-practicas": [
             i(S, "Helm 3 eliminó Tiller",
@@ -518,6 +608,20 @@ CURIOSIDADES = {
             i(C, "El día de Pi que se cayó Reddit",
               "El 14 de marzo de 2023 Reddit estuvo caído más de cinco horas tras actualizar Kubernetes a la 1.24: una etiqueta de nodo había cambiado de nombre y una configuración antigua dejó de funcionar. Prueba las actualizaciones en un entorno de pruebas.",
               "r/RedditEng · You broke Reddit: the Pi-Day outage", "https://www.reddit.com/r/RedditEng/comments/11xx5o0/you_broke_reddit_the_piday_outage/"),
+            i(S, "Helm nació en 2015",
+              "Helm nació el 15 de octubre de 2015 en la empresa Deis y se presentó en la primera KubeCon, en San Francisco. Su nombre sigue la metáfora náutica de Kubernetes: el timón con el que se maneja el barco.",
+              "Helm blog · A History of Helm", "https://helm.sh/blog/helm-3-preview-pt1/"),
+            i(C, "Spotify borró su clúster de producción (dos veces)",
+              "En la KubeCon Europe de 2019 un ingeniero de Spotify contó cómo habían borrado por error casi todos sus clústeres de producción, y dos veces. Casi nadie lo notó porque la plataforma anterior seguía funcionando en paralelo. Después pasaron a describir los clústeres con Terraform y a practicar copias y restauraciones con Velero.",
+              "KubeCon EU 2019 · How Spotify Accidentally Deleted All its Kube Clusters (diapositivas)", "https://raw.githack.com/sbueringer/kubecon-slides/master/slides/2019-kubecon-eu/Keynote%20How%20Spotify%20Accidentally%20Deleted%20All%20its%20Kube%20Clusters%20with%20No%20User%20Impact%20-%20David%20Xia,%20Infrastructure%20Engineer,%20Spotify%20-%20KubeCon%20Europe%202019%20Keynote%20-%20David%20Xia%20-%20How%20Spotify%20Accidentally%20Deleted%20All%20Its%20Kube%20Clusters%20with%20No%20User%20Impac.pdf"),
+        ],
+        "ud10-proyecto": [
+            i(S, "Un examen de Kubernetes con la terminal abierta",
+              "La certificación CKA (Certified Kubernetes Administrator) de la Linux Foundation y la CNCF no es un test: se resuelve en una terminal, arreglando y desplegando cosas en clústeres reales con tiempo limitado. Un proyecto como este es el mejor entrenamiento.",
+              "CNCF · Certified Kubernetes Administrator (CKA)", "https://www.cncf.io/training/certification/cka/"),
+            i(C, "Una colección de desastres para aprender",
+              "Henning Jacobs (Zalando) reunió en k8s.af decenas de informes públicos de fallos con Kubernetes: DNS, límites de CPU, etcd, actualizaciones… Leer cómo fallaron otros es la forma más barata de no repetirlo en tu proyecto.",
+              "Kubernetes Failure Stories (k8s.af)", "https://k8s.af/"),
         ],
     },
     "despliegue": {
@@ -928,6 +1032,90 @@ CURIOSIDADES = {
               "Wikipedia · npm left-pad incident", "https://en.wikipedia.org/wiki/Npm_left-pad_incident"),
         ],
     },
+    "incidentes": {
+        "ud01-prevencion": [
+            i(S, "«Phishing» viene de «phreaking»",
+              "Los primeros ataques de phishing se dirigieron en 1995 contra cuentas de AOL, y la palabra ya salía en la prensa en 1997. Se escribe con «ph» por los «phreakers», que manipulaban las redes telefónicas.",
+              "Wikipedia · Phishing", "https://en.wikipedia.org/wiki/Phishing"),
+            i(C, "Una paga extra que era un simulacro",
+              "En diciembre de 2020 GoDaddy envió a su plantilla un correo que prometía una paga de Navidad de 650 dólares. Era una prueba de phishing: unas 500 personas hicieron clic y tuvieron que repetir la formación. La polémica enseña que un simulacro también debe respetar a quien lo recibe.",
+              "Engadget · GoDaddy phishing test with fake holiday bonus", "https://www.engadget.com/godaddy-sent-fake-phising-email-promising-holiday-bonus-220756457.html"),
+        ],
+        "ud02-deteccion": [
+            i(S, "ATT&CK nació en un laboratorio",
+              "MITRE creó el primer modelo ATT&CK en septiembre de 2013 en FMX, una red de pruebas donde emulaba atacantes para mejorar la detección tras una intrusión. Lo publicó en mayo de 2015 y hoy es el idioma común de los SOC.",
+              "MITRE · ATT&CK: Design and Philosophy", "https://attack.mitre.org/docs/ATTACK_Design_and_Philosophy_March_2020.pdf"),
+            i(C, "Una falta de ortografía frenó un robo de 1 000 millones",
+              "En 2016 unos atacantes usaron SWIFT para ordenar desde el banco central de Bangladesh transferencias por casi 1 000 millones de dólares. Una iba a una «fandation» en lugar de «foundation»: la errata levantó sospechas y se pararon la mayoría, aunque 81 millones se perdieron.",
+              "CNBC · How a hacker's typo helped stop a billion dollar bank heist", "https://www.cnbc.com/2016/03/10/how-a-hackers-typo-helped-stop-a-billion-dollar-bank-heist.html"),
+        ],
+        "ud03-investigacion": [
+            i(S, "Los metadatos de un disquete",
+              "El asesino en serie BTK envió en 2005 un disquete a la policía de Wichita (EE. UU.). Los metadatos del documento Word que contenía indicaban «Christ Lutheran Church» y el nombre «Dennis»: bastó para llegar a Dennis Rader. Una evidencia digital siempre dice más de lo que parece.",
+              "CBS News · Computer trail led to BTK suspect", "https://www.cbsnews.com/news/computer-trail-led-to-btk-suspect"),
+            i(C, "Code Spaces: las copias estaban en la misma consola",
+              "En 2014 un atacante entró en la consola de AWS de Code Spaces, que alojaba repositorios de código, y pidió un rescate. Mientras la empresa intentaba recuperar el control, borró servidores, datos y también las copias, que estaban en la misma cuenta. La empresa no sobrevivió.",
+              "InfoWorld · Murder in the Amazon cloud", "https://www.infoworld.com/article/2608076/murder-in-the-amazon-cloud.html"),
+        ],
+        "ud04-respuesta": [
+            i(S, "Descifradores gratis antes de pagar",
+              "No More Ransom, iniciativa de la policía de los Países Bajos, Europol, Kaspersky y McAfee, ofrece gratis herramientas para descifrar ficheros de muchas familias de ransomware. Antes de pensar en pagar, toca mirar si tu variante tiene solución.",
+              "No More Ransom · About the project", "https://www.nomoreransom.org/en/about-the-project.html"),
+            i(C, "La universidad que recuperó su rescate con beneficios",
+              "La Universidad de Maastricht pagó en 2019 unos 197 000 € en bitcoins para recuperar sus sistemas. La policía neerlandesa congeló parte de ese pago, que entonces valía unos 40 000 €; cuando se lo devolvió en 2022, gracias a la subida del bitcoin, valía unos 500 000 €.",
+              "Fortune · University of Maastricht recovered bitcoin ransom", "https://fortune.com/2022/07/06/university-of-maastricht-recovered-bitcoin-paid-in-ransomware-attackand-worth-510000-twice-value-at-time/"),
+        ],
+        "ud05-notificacion": [
+            i(S, "La primera ley de notificar brechas fue de California",
+              "La ley SB 1386 de California (aprobada en 2002, en vigor en 2003) fue la primera en obligar a avisar a las personas cuyos datos personales se habían filtrado. Inspiró leyes en casi todos los estados de EE. UU. y, años después, el artículo 34 del RGPD.",
+              "Wikipedia · California Senate Bill 1386 (2002)", "https://en.wikipedia.org/wiki/California_Senate_Bill_1386_(2002)"),
+            i(C, "Yahoo calló dos años y le costó 35 millones",
+              "Yahoo sufrió en 2014 el robo de datos de cientos de millones de cuentas, pero no lo contó hasta 2016, en plena venta a Verizon. La SEC estadounidense le impuso en 2018 una multa de 35 millones de dólares por no informar a tiempo a sus inversores.",
+              "SEC · Altaba (Yahoo) to pay $35 million (2018)", "https://www.sec.gov/news/press-release/2018-71"),
+        ],
+    },
+    "normativa": {
+        "ud01-cumplimiento": [
+            i(S, "El buen gobierno corporativo tiene informe fundacional",
+              "El Informe Cadbury («Financial Aspects of Corporate Governance», Reino Unido, 1992) recomendó que ninguna persona concentrara el poder de decisión, consejeros independientes y comisiones de auditoría. Sus ideas están en los códigos de buen gobierno de medio mundo.",
+              "Wikipedia · Cadbury Report", "https://en.wikipedia.org/wiki/Cadbury_Report"),
+            i(C, "Un ingeniero de Volkswagen, 40 meses de cárcel",
+              "En el escándalo de las emisiones (2015), Volkswagen instaló un software que detectaba cuándo el coche estaba en el banco de pruebas para contaminar menos solo entonces. En 2017 un ingeniero que participó, James Liang, fue condenado en EE. UU. a 40 meses de prisión: obedecer órdenes no exime de la ética profesional.",
+              "U.S. Department of Justice · Volkswagen engineer sentenced", "https://www.justice.gov/opa/pr/volkswagen-engineer-sentenced-his-role-conspiracy-cheat-us-emissions-tests"),
+        ],
+        "ud02-sistema": [
+            i(S, "ISO 31000 vino de las antípodas",
+              "La norma ISO 31000 se publicó el 13 de noviembre de 2009 tomando como base una norma de Australia y Nueva Zelanda, la AS/NZS 4360:2004. Se revisó en 2018 y es la referencia para gestionar cualquier tipo de riesgo.",
+              "Wikipedia · ISO 31000", "https://en.wikipedia.org/wiki/ISO_31000"),
+            i(C, "Fukushima: un muro para 5,7 metros",
+              "La central de Fukushima Daiichi estaba diseñada para resistir un tsunami de unos 5,7 metros; el de marzo de 2011 superó los 14. La operadora TEPCO reconoció en 2012 que había subestimado ese riesgo por miedo a los costes y a la reacción pública.",
+              "World Nuclear News · Fukushima faced 14-metre tsunami", "https://world-nuclear-news.org/Articles/Fukushima-faced-14-metre-tsunami"),
+        ],
+        "ud03-penal": [
+            i(S, "Un índice para medir la corrupción",
+              "Transparency International publica desde 1995 el Índice de Percepción de la Corrupción, que puntúa a 182 países y territorios de 0 (muy corrupto) a 100 (muy limpio). Es uno de los datos que miran las empresas al evaluar el riesgo de soborno de un mercado.",
+              "Transparency International · Corruption Perceptions Index", "https://www.transparency.org/en/cpi"),
+            i(C, "LuxLeaks: condenado y después reconocido como denunciante",
+              "Antoine Deltour, empleado de PwC, filtró en 2014 cientos de acuerdos fiscales de multinacionales con Luxemburgo. Fue condenado, pero en 2018 el tribunal supremo luxemburgués anuló la condena al reconocerlo como denunciante. Casos así impulsaron la directiva europea de protección de informantes.",
+              "Phys.org · LuxLeaks whistleblower's conviction overturned", "https://phys.org/news/2018-01-luxleaks-whistleblower-conviction-overturned.html"),
+        ],
+        "ud04-datos": [
+            i(S, "La primera ley de protección de datos es de 1970",
+              "El estado alemán de Hesse aprobó en 1970 la Hessisches Datenschutzgesetz, considerada la primera ley de protección de datos del mundo. Alemania tuvo ley federal en 1977; España no tuvo la suya hasta la LORTAD de 1992.",
+              "IAPP · Privacy Law and History: WWII-Forward", "https://iapp.org/news/a/2013-03-01-privacy-law-and-history-wwii-forward"),
+            i(C, "LaLiga y el micrófono del móvil",
+              "En 2019 la AEPD multó a LaLiga con 250 000 € porque su app activaba el micrófono y la ubicación de los móviles para detectar bares que emitían partidos sin licencia. No se sancionó la tecnología, sino que no informara con claridad a los usuarios cada vez que el micrófono escuchaba.",
+              "Xataka · LaLiga, multada con 250.000 euros", "https://www.xataka.com/privacidad/laliga-multada-250-000-euros-su-forma-comunicar-uso-microfono-para-detectar-emisiones-ilegales"),
+        ],
+        "ud05-ciberseguridad": [
+            i(S, "ISO 27001 empezó siendo británica",
+              "La norma BS 7799, publicada por la British Standards Institution en 1995, es el origen de la familia ISO 27000: su segunda parte se convirtió en la ISO/IEC 27001 en noviembre de 2005.",
+              "Wikipedia · BS 7799", "https://en.wikipedia.org/wiki/BS_7799"),
+            i(C, "El primer apagón causado por un ciberataque",
+              "El 23 de diciembre de 2015 unos atacantes tomaron el control remoto de sistemas de tres distribuidoras eléctricas ucranianas y dejaron sin luz a unos 230 000 clientes durante varias horas. Es el primer ciberataque con éxito reconocido contra una red eléctrica, y el motivo de normas como NIS2 para infraestructuras críticas.",
+              "Wikipedia · 2015 Ukraine power grid hack", "https://en.wikipedia.org/wiki/2015_Ukraine_power_grid_hack"),
+        ],
+    },
 }
 
 # Carpeta del repositorio de cada asignatura y su carpeta de contenido en castellano
@@ -939,6 +1127,7 @@ REPOS = {
     "bbdd-nube": ("BBDD-Nube", "content.es"), "digitalizacion": ("Digitalizacion", "content"),
     "devops": ("Metodologia-DevOps", "content.es"), "integracion": ("Integracion-Continua", "content.es"),
     "redes": ("Planificacion-Redes", "content.es"), "acceso": ("Acceso--Datos", "content.es"),
+    "incidentes": ("Incidentes-Seguridad", "content.es"), "normativa": ("Normativa-Seguridad", "content.es"),
 }
 
 
@@ -961,7 +1150,7 @@ def main():
         raiz = next((os.path.join(base, n) for n in (repo, repo.lower()) if os.path.isdir(os.path.join(base, n))), None)
         paginas = {}
         for u, items in unidades.items():
-            assert len(items) == 2 and {x["tipo"] for x in items} == {S, C}, (sid, u)
+            assert len(items) % 2 == 0 and [x["tipo"] for x in items] == [S, C] * (len(items) // 2), (sid, u)
             clave = pagina(os.path.join(raiz, cont), u) if raiz else u
             paginas[clave] = items
         todo[sid] = paginas
