@@ -14,6 +14,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from datos import ASIGNATURAS, CICLOS, CONCEPTOS  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parent.parent
+URL = "https://lorenalresusta.github.io/FP/"
 
 
 # Sección «Curiosidades y casos reales» de la portada (datos en js/curiosidades.js, de tools/curiosidades.py)
@@ -35,6 +36,53 @@ def anterior_siguiente(activo):
     return f'<nav class="pn" aria-label="Navegación entre páginas">{ant}{sig}</nav>'
 
 
+def json_ld(titulo, activo, descripcion):
+    """Datos estructurados (schema.org) de cada página del portal."""
+    url = URL + ("" if activo == "inicio" else f"{activo}.html")
+    d = {"@context": "https://schema.org", "@type": "WebSite" if activo == "inicio" else "CollectionPage",
+         "name": "Apuntes de FP de Informática" if activo == "inicio" else titulo, "url": url,
+         "description": descripcion, "inLanguage": "es-ES",
+         "author": {"@type": "Person", "name": "Lorena López Resusta"}}
+    if activo != "inicio":
+        d["isPartOf"] = {"@type": "WebSite", "name": "Apuntes de FP de Informática", "url": URL}
+    c = next((c for c in CICLOS if c["id"] == activo), None)
+    if c:
+        claves = [k for _, ks in c["grupos"] for k in ks]
+        d["about"] = {"@type": "EducationalOccupationalProgram", "name": c["nombre"], "educationalProgramMode": c["tipo"]}
+        d["hasPart"] = [{"@type": "Course", "name": ASIGNATURAS[k]["nombre"], "url": ASIGNATURAS[k]["web"],
+                         "courseCode": ASIGNATURAS[k]["codigo"], "description": ASIGNATURAS[k]["resumen"]} for k in claves]
+    return json.dumps(d, ensure_ascii=False).replace("</", "<\\/")
+
+
+def llms():
+    """llms.txt: el portal en texto plano para asistentes de IA (https://llmstxt.org)."""
+    out = ["# Apuntes de FP de Informática", "",
+           "> Portal de apuntes de Formación Profesional de Informática (curso 2026/27): ciclos, asignaturas y conceptos comunes. "
+           "Cada web de asignatura tiene su propio llms.txt y una versión en texto plano (index.txt) de cada página.", "",
+           "## Páginas del portal", ""]
+    for h, t, k in secuencia():
+        out.append(f"- [{t}]({URL}{'' if h == 'index.html' else h})")
+    for c in CICLOS:
+        out += ["", f"## {c['sigla']} · {c['nombre']} ({c['tipo']})", ""]
+        for grupo, ks in c["grupos"]:
+            for k in ks:
+                a = ASIGNATURAS[k]
+                cod = f"módulo {a['codigo']}" if a["codigo"][:1].isdigit() else a["codigo"]
+                out.append(f"- [{a['nombre']}]({a['web']}) · {grupo} · {cod}: {a['resumen']} Mapa: {a['web']}llms.txt")
+    out += ["", "## Conceptos comunes entre asignaturas", "",
+            f"Detalle con enlaces a cada apartado: {URL}conceptos.html y {URL}mapa.html", ""]
+    for nombre, desc, enl, *_ in CONCEPTOS:
+        donde = sorted({ASIGNATURAS[x[0]]["nombre"] for x in enl if x[0] in ASIGNATURAS})
+        out.append(f"- {nombre}: {desc} ({', '.join(donde)})")
+    return "\n".join(out) + "\n"
+
+
+def sitemap():
+    urls = [URL + ("" if h == "index.html" else h) for h, _, _ in secuencia()]
+    cuerpo = "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls)
+    return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{cuerpo}</urlset>\n'
+
+
 def pagina(titulo, activo, cuerpo, descripcion, pie=""):
     menu = "\n".join(
         f'    <a href="{h}"{" aria-current=\"page\"" if k == activo else ""}>{e(t)}</a>' for h, t, k in secuencia())
@@ -46,6 +94,8 @@ def pagina(titulo, activo, cuerpo, descripcion, pie=""):
 <title>{e(titulo)} · Apuntes de FP de Informática</title>
 <meta name="description" content="{e(descripcion)}">
 <link rel="stylesheet" href="css/style.css">
+<link rel="alternate" type="text/plain" href="llms.txt" title="Mapa del portal en texto plano">
+<script type="application/ld+json">{json_ld(titulo, activo, descripcion)}</script>
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -121,10 +171,10 @@ def camino_lineal(c):
         if not p["propio"] and not fuera:
             fuera = True
             pasos.append(f'<li class="sep">{e(p["grupo"])}</li>')
-        pasos.append(f'<li class="{"fuera" if not p["propio"] else ""}"><a href="{a["url"]}"><small>{e(p["grupo"] if p["propio"] else a["curso"])}</small>{e(a["corto"])}</a></li>')
+        pasos.append(f'<li class="{"fuera" if not p["propio"] else ""}"><a href="{a["url"]}" title="{e(a.get("nombre", a["corto"]))}"><small>{e(p["grupo"] if p["propio"] else a["curso"])}</small>{e(a["corto"])}</a></li>')
     antes = ""
     if cr.get("antes"):
-        antes = '<p class="vienes">Vienes de ' + ", ".join(f'<a href="{x["url"].rsplit("/", 1)[1]}">{e(x["sigla"])}</a>' for x in cr["antes"]) + "</p>"
+        antes = '<p class="vienes">Vienes de ' + ", ".join(f'<a href="{x["url"].rsplit("/", 1)[1]}" title="{e(next((c["nombre"] for c in CICLOS if c["sigla"] == x["sigla"]), x["sigla"]))}">{e(x["sigla"])}</a>' for x in cr["antes"]) + "</p>"
     return f"""  <section class="camino">
     <h2>El camino del ciclo</h2>
     <p>De la primera asignatura a la especialización. En los apuntes de cada una tienes esta misma barra arriba, con la asignatura anterior y la siguiente.</p>
@@ -160,11 +210,11 @@ def camino(c):
     esp = ""
     if fuera:
         esp = (f'<h3 class="despues">{e(fuera[0]["grupo"])}</h3><ul class="esp">'
-               + "".join(f'<li><a href="{asig[p["a"]]["url"]}"><small>{e(asig[p["a"]]["curso"])}</small>{e(asig[p["a"]]["corto"])}</a></li>' for p in fuera)
+               + "".join(f'<li><a href="{asig[p["a"]]["url"]}" title="{e(asig[p["a"]].get("nombre", asig[p["a"]]["corto"]))}"><small>{e(asig[p["a"]]["curso"])}</small>{e(asig[p["a"]]["corto"])}</a></li>' for p in fuera)
                + "</ul>")
     antes = ""
     if cr.get("antes"):
-        antes = '<p class="vienes">Vienes de ' + ", ".join(f'<a href="{x["url"].rsplit("/", 1)[1]}">{e(x["sigla"])}</a>' for x in cr["antes"]) + "</p>"
+        antes = '<p class="vienes">Vienes de ' + ", ".join(f'<a href="{x["url"].rsplit("/", 1)[1]}" title="{e(next((c["nombre"] for c in CICLOS if c["sigla"] == x["sigla"]), x["sigla"]))}">{e(x["sigla"])}</a>' for x in cr["antes"]) + "</p>"
     return f"""  <section class="camino">
     <h2>El camino del ciclo</h2>
     <p>Los módulos de primero y de segundo. Cada flecha une un módulo de primero con uno de segundo que se apoya en él; los que no tienen flecha no dependen de ninguno. Los módulos con apuntes llevan enlace. Pasa el ratón por un módulo para ver solo sus flechas.</p>
@@ -255,6 +305,9 @@ def main():
     for c in CICLOS:
         (RAIZ / f"{c['id']}.html").write_text(ciclo(c), encoding="utf-8")
     (RAIZ / "conceptos.html").write_text(conceptos(), encoding="utf-8")
+    (RAIZ / "llms.txt").write_text(llms(), encoding="utf-8")
+    (RAIZ / "sitemap.xml").write_text(sitemap(), encoding="utf-8")
+    (RAIZ / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {URL}sitemap.xml\n", encoding="utf-8")
     print("Generadas:", ", ".join(["index.html"] + [f"{c['id']}.html" for c in CICLOS] + ["conceptos.html"]))
 
 
