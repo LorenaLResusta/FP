@@ -119,7 +119,7 @@ ASIGNATURAS = {
     },
     "acceso": {
         "nombre": "Acceso a datos", "codigo": "0486", "curso": "2.º DAM", "horas": "120 h",
-        "web": GH + "Acceso-Datos/",
+        "web": GH + "Acceso--Datos/",
         "resumen": "Ficheros (texto, binarios, XML y JSON), JDBC, mapeo objeto-relacional con JPA e Hibernate, bases de datos de objetos, bases documentales (BaseX y MongoDB) y componentes de acceso a datos.",
         "temas": ["Ficheros, XML y JSON", "JDBC", "JPA e Hibernate", "MongoDB", "Componentes"],
     },

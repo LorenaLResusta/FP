@@ -938,7 +938,7 @@ REPOS = {
     "despliegue": ("Despliegue-Contenedores", "content.es"), "mantenimiento": ("Mantenimiento-Contenedores", "content.es"),
     "bbdd-nube": ("BBDD-Nube", "content.es"), "digitalizacion": ("Digitalizacion", "content"),
     "devops": ("Metodologia-DevOps", "content.es"), "integracion": ("Integracion-Continua", "content.es"),
-    "redes": ("Planificacion-Redes", "content.es"), "acceso": ("Acceso-Datos", "content.es"),
+    "redes": ("Planificacion-Redes", "content.es"), "acceso": ("Acceso--Datos", "content.es"),
 }
 
 
