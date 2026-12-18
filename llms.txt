@@ -51,6 +51,7 @@
 - [Git desde cero](https://lorenalresusta.github.io/Git/) · Cursos de apoyo: Git y contenedores desde cero · Curso de apoyo: Curso práctico de Git y GitHub sin conocimientos previos: commits, historia, ramas y conflictos, remotos, pull requests y revisión, rebase, hooks, bisect y buenas prácticas. Mapa: https://lorenalresusta.github.io/Git/llms.txt
 - [Docker desde cero](https://lorenalresusta.github.io/Docker/) · Cursos de apoyo: Git y contenedores desde cero · Curso de apoyo: Curso práctico para aprender Docker sin conocimientos previos: contenedores, imágenes, Dockerfile, volúmenes, redes, Compose y buenas prácticas. Mapa: https://lorenalresusta.github.io/Docker/llms.txt
 - [Kubernetes desde cero](https://lorenalresusta.github.io/Kubernetes/) · Cursos de apoyo: Git y contenedores desde cero · Curso de apoyo: Curso práctico de Kubernetes con k3d partiendo de Docker: pods, Deployments, Services, configuración, almacenamiento, Ingress, escalado, Helm y seguridad. Mapa: https://lorenalresusta.github.io/Kubernetes/llms.txt
+- [Píldoras formativas](https://lorenalresusta.github.io/Pildoras/) · Píldoras formativas: una herramienta o técnica cada vez · Píldoras: Lecciones breves sobre una sola herramienta o técnica, con explicación animada, práctica guiada y autoevaluación: SSH y claves, YAML y JSON, subnetting IPv4 y Wireshark. Mapa: https://lorenalresusta.github.io/Pildoras/llms.txt
 
 ## Máster · Máster de Profesorado de Secundaria (Especialidad de Informática · Universidad de Alicante)
 
