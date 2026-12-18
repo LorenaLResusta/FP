@@ -69,6 +69,7 @@ PRACTICAS = {
         ('mantenimiento', 'ud02-validacion-sistema/ud02-practicas/#práctica-25--prueba-de-seguridad-con-owasp-zap', 'Práctica 2.5 · Prueba de seguridad con OWASP ZAP'),
         ('integracion', 'ud02-validacion/ud02-practicas/#práctica-24--análisis-de-seguridad-con-semgrep-y-codeql', 'Práctica 2.4 · Análisis de seguridad con Semgrep y CodeQL'),
         ('integracion', 'ud02-validacion/ud02-practicas/#práctica-25--reto-el-módulo-de-búsqueda', 'Práctica 2.5 · Reto: el módulo de búsqueda'),
+        ('redes-nube', 'ud07-seguridad-perimetral/ud07-practicas/#práctica-72--un-waf-delante-de-la-web', 'Práctica 7.2 · Un WAF delante de la web'),
     ],
     'Servidores web, HTTPS y proxy inverso': [
         ('iaw', 'ud01-servidores-web/ud01-practicas/#práctica-11--apache-y-hosts-virtuales', 'Práctica 1.1 · Apache y hosts virtuales'),
@@ -162,6 +163,8 @@ PRACTICAS = {
         ('sad', 'ud06/ud06-practicas/#práctica-67--cortafuegos-dedicado-opnsense-opcional', 'Práctica 6.7 · Cortafuegos dedicado: OPNsense (opcional)'),
         ('redes', 'ud05-vlan/ud05-practicas/#práctica-51--crear-vlan-y-asignar-puertos', 'Práctica 5.1 · Crear VLAN y asignar puertos'),
         ('redes', 'ud04-routers/ud04-practicas/#práctica-48--listas-de-control-de-acceso', 'Práctica 4.8 · Listas de control de acceso'),
+        ('redes-nube', 'ud01-redes-virtuales/ud01-practicas/#práctica-14--reglas-por-función', 'Práctica 1.4 · Reglas por función en la VPC'),
+        ('redes-nube', 'ud07-seguridad-perimetral/ud07-practicas/#práctica-71--cortafuegos-de-inspección-en-el-camino', 'Práctica 7.1 · Cortafuegos de inspección en el camino'),
     ],
     'Virtualización y alta disponibilidad': [
         ('sad', 'ud06/ud06-practicas/#práctica-68--alta-disponibilidad-y-recuperación-del-perímetro', 'Práctica 6.8 · Alta disponibilidad y recuperación del perímetro'),
@@ -240,6 +243,8 @@ PRACTICAS = {
     'Balanceo de carga': [
         ('sad', 'ud07/ud07-practicas/#práctica-74--balanceo-con-haproxy', 'Práctica 7.4 · Balanceo con HAProxy'),
         ('despliegue', 'ud04-redes-almacenamiento/ud04-practicas/#práctica-44--services-y-loadbalancer-con-metallb', 'Práctica 4.4 · Services y LoadBalancer con MetalLB'),
+        ('redes-nube', 'ud04-balanceo-escalado/ud04-practicas/#práctica-41--un-balanceador-con-reglas', 'Práctica 4.1 · Un balanceador con reglas'),
+        ('redes-nube', 'ud04-balanceo-escalado/ud04-practicas/#práctica-42--autoescalado-bajo-carga', 'Práctica 4.2 · Autoescalado bajo carga'),
     ],
     'SSH y acceso remoto seguro': [
         ('sad', 'ud01/ud01-practicas/#práctica-12--inventario-y-revisión-básica-de-seguridad', 'Práctica 1.2 · Inventario y revisión básica de seguridad'),
@@ -257,6 +262,8 @@ PRACTICAS = {
         ('bbdd-nube', 'ud06-nube-hibrida/ud06-practicas/#práctica-61--túneles-ssh', 'Práctica 6.1 · Túneles SSH'),
         ('bbdd-nube', 'ud06-nube-hibrida/ud06-practicas/#práctica-62--vpn-wireguard-entre-la-oficina-y-la-vpc', 'Práctica 6.2 · VPN WireGuard entre la oficina y la VPC'),
         ('bbdd-nube', 'ud06-nube-hibrida/ud06-practicas/#práctica-65--infraestructura-híbrida-verificada', 'Práctica 6.5 · Infraestructura híbrida verificada'),
+        ('redes-nube', 'ud06-redes-hibridas/ud06-practicas/#práctica-62--ipsec-entre-la-oficina-y-la-nube', 'Práctica 6.2 · IPsec entre la oficina y la nube'),
+        ('redes-nube', 'ud06-redes-hibridas/ud06-practicas/#práctica-64--wireguard-para-teletrabajar', 'Práctica 6.4 · WireGuard para teletrabajar'),
     ],
     'Autenticación y MFA': [
         ('iaw', 'ud02-php/ud02-practicas/#práctica-25--inicio-de-sesión-con-roles', 'Práctica 2.5 · Inicio de sesión con roles'),
@@ -271,6 +278,7 @@ PRACTICAS = {
         ('mantenimiento', 'ud03-extraccion-datos/ud03-practicas/#práctica-31--registros-centralizados-y-revisión-diaria-programada', 'Práctica 3.1 · Registros centralizados y revisión diaria programada'),
         ('mantenimiento', 'ud03-extraccion-datos/ud03-practicas/#reto--registro-de-ssh-en-loki', 'Reto · Registro de SSH en Loki'),
         ('asgbd', 'tema3-control-acceso/practicas/#práctica-34--auditoría-de-notas-y-revisión-de-seguridad', 'Práctica 3.4 · Auditoría de notas'),
+        ('redes-nube', 'ud08-monitorizacion/ud08-practicas/#práctica-81--registros-de-flujo-y-athena', 'Práctica 8.1 · Registros de flujo y Athena'),
     ],
     'Tareas programadas': [
         ('bbdd', 'ud08-plsql/ud08-practicas/#práctica-87--tareas-programadas', 'Práctica 8.7 · Tareas programadas'),
@@ -331,6 +339,7 @@ PRACTICAS = {
         ('devops', 'ud06-automatizacion/ud06-practicas/#práctica-61--ansible-desde-cero', 'Práctica 6.1 · Ansible desde cero'),
         ('integracion', 'ud04-artefactos/ud04-practicas/#práctica-44--ciclo-de-vida-de-la-infraestructura', 'Práctica 4.4 · Ciclo de vida de la infraestructura'),
         ('bbdd-nube', 'ud04-bases-datos/ud04-practicas/#práctica-41--rds-postgresql-con-opentofu', 'Práctica 4.1 · RDS PostgreSQL con OpenTofu'),
+        ('redes-nube', 'ud01-redes-virtuales/ud01-practicas/#práctica-13--la-misma-vpc-con-opentofu', 'Práctica 1.3 · La misma VPC con OpenTofu'),
     ],
 }
 
@@ -358,6 +367,7 @@ for _c, _ps in {
         ('redes', 'ud04-routers/ud04-practicas/#práctica-44--rutas-estáticas-entre-tres-sedes', 'Práctica 4.4 · Rutas estáticas entre tres sedes'),
         ('redes', 'ud06-enrutamiento/ud06-practicas/#práctica-66--ospf-de-área-única', 'Práctica 6.6 · OSPF de área única'),
         ('redes', 'ud07-acceso-internet/ud07-practicas/#práctica-73--pat-y-redirección-de-puertos', 'Práctica 7.3 · PAT y redirección de puertos'),
+        ('redes-nube', 'ud06-redes-hibridas/ud06-practicas/#práctica-61--laboratorio-de-routers-con-frrouting', 'Práctica 6.1 · Laboratorio de routers con FRRouting'),
     ],
 }.items():
     PRACTICAS.setdefault(_c, []).extend(_ps)
