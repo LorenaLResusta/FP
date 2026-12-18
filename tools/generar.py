@@ -274,9 +274,20 @@ def especializacion(c):
         for m in k["modulos"]:
             u = url_asig(m["a"]) if m["a"] else None
             cuerpo = f'<b>{e(m["cod"])}</b><span>{e(m["nombre"])}</span>'
-            lis.append(f'<li><a href="{u}">{cuerpo}</a></li>' if u else f'<li class="sin"><div>{cuerpo}</div></li>')
+            if u:
+                lis.append(f'<li><a href="{u}">{cuerpo}</a></li>')
+            elif m.get("sai"):
+                lis.append(f'<li class="sai"><a href="sai.html#{m["cod"]}" title="Especialidad SAI">{cuerpo}<em>SAI</em></a></li>')
+            else:
+                lis.append(f'<li class="sin"><div>{cuerpo}</div></li>')
             if u and m["a"] in ASIGNATURAS:
                 tarjetas.append(tarjeta_asignatura(m["a"]))
+            elif m.get("sai"):
+                tarjetas.append(f"""      <article class="asignatura sin sai">
+        <p class="datos">Módulo {e(m['cod'])} · {e(m['horas'])}</p>
+        <h3>{e(m['nombre'])}</h3>
+        <p><a href="sai.html#{m['cod']}">Especialidad SAI</a>: este módulo lo imparte el profesorado de Sistemas y Aplicaciones Informáticas.</p>
+      </article>""")
             else:
                 tarjetas.append(f"""      <article class="asignatura sin">
         <p class="datos">Módulo {e(m['cod'])} · {e(m['horas'])}</p>
@@ -307,6 +318,34 @@ def especializacion(c):
     <div class="ciclo-grafo cursos-grafo">{''.join(cols)}</div>
   </section>"""
     return vista, secciones
+
+
+def sai():
+    """Página «Especialidad SAI»: los módulos de cursos de especialización que no imparte la especialidad de Informática."""
+    d = cursos_gva()
+    bloques = []
+    for k in d["cursos"]:
+        ms = [m for m in k["modulos"] if m.get("sai")]
+        if not ms:
+            continue
+        tarj = "\n".join(f"""      <article class="asignatura sin sai" id="{m['cod']}">
+        <p class="datos">Módulo {e(m['cod'])} · {e(m['horas'])}</p>
+        <h3>{e(m['nombre'])}</h3>
+        <p>Especialidad SAI.</p>
+      </article>""" for m in ms)
+        bloques.append(f"""  <section>
+    <h2>{e(k['nombre'])}</h2>
+    <p class="ce-datos">{len(ms)} de {len(k['modulos'])} módulos · <a href="especializacion.html#{slug(k['corto'])}">Ver el curso completo</a></p>
+    <div class="asignaturas">
+{tarj}
+    </div>
+  </section>""")
+    cuerpo = f"""<header class="portada">
+  <h1>Especialidad SAI</h1>
+  <p>Estos módulos de los cursos de especialización los imparte el profesorado de la especialidad de <strong>Sistemas y Aplicaciones Informáticas (SAI)</strong>, no el de Informática. Por eso estos apuntes no los desarrollan.</p>
+</header>
+{chr(10).join(bloques)}"""
+    return pagina("Especialidad SAI", "especializacion", cuerpo, "Módulos de los cursos de especialización que corresponden a la especialidad de Sistemas y Aplicaciones Informáticas.")
 
 
 def ciclo(c):
@@ -381,6 +420,7 @@ def main():
     for c in CICLOS:
         (RAIZ / f"{c['id']}.html").write_text(ciclo(c), encoding="utf-8")
     (RAIZ / "conceptos.html").write_text(conceptos(), encoding="utf-8")
+    (RAIZ / "sai.html").write_text(sai(), encoding="utf-8")
     (RAIZ / "llms.txt").write_text(llms(), encoding="utf-8")
     (RAIZ / "sitemap.xml").write_text(sitemap(), encoding="utf-8")
     (RAIZ / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {URL}sitemap.xml\n", encoding="utf-8")
