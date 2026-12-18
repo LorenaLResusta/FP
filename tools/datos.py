@@ -111,6 +111,12 @@ ASIGNATURAS = {
         "resumen": "Curso práctico de Git y GitHub sin conocimientos previos: commits, historia, ramas y conflictos, remotos, pull requests y revisión, rebase, hooks, bisect y buenas prácticas.",
         "temas": ["Commits", "Ramas", "Pull requests", "Rebase", "Hooks"],
     },
+    "pildoras": {
+        "nombre": "Píldoras formativas", "codigo": "Píldoras", "curso": "Cuando las necesites, en cualquier ciclo", "horas": "35-45 min cada una",
+        "web": GH + "Pildoras/",
+        "resumen": "Lecciones breves sobre una sola herramienta o técnica, con explicación animada, práctica guiada y autoevaluación: SSH y claves, YAML y JSON, subnetting IPv4 y Wireshark.",
+        "temas": ["SSH y claves", "YAML y JSON", "Subnetting IPv4", "Wireshark"],
+    },
     "bbdd-nube": {
         "nombre": "Administración de bases de datos y almacenamiento en la nube", "codigo": "5162", "curso": "Curso de especialización", "horas": "100 h",
         "web": GH + "BBDD-Nube/",
@@ -158,7 +164,8 @@ CICLOS = [
      "grupos": [("Ciberseguridad en entornos de las tecnologías de la información (RD 479/2020)", ["incidentes", "hacking", "normativa"]),
                 ("Despliegue de productos software en contenedores (RD 144/2026)", ["devops", "despliegue", "integracion", "mantenimiento"]),
                 ("Recursos y servicios en la nube (RD 145/2026)", ["bbdd-nube"]),
-                ("Cursos de apoyo: Git y contenedores desde cero", ["curso-git", "curso-docker", "curso-kubernetes"])]},
+                ("Cursos de apoyo: Git y contenedores desde cero", ["curso-git", "curso-docker", "curso-kubernetes"]),
+                ("Píldoras formativas: una herramienta o técnica cada vez", ["pildoras"])]},
     {"id": "master", "sigla": "Máster", "icono": "🎓", "color": "#6b6b6b",
      "nombre": "Máster de Profesorado de Secundaria", "tipo": "Especialidad de Informática · Universidad de Alicante",
      "grupos": [("Bloque II", ["aei"])]},
