@@ -15,21 +15,24 @@
      "nombre": "Bastionado de redes y sistemas",
      "horas": "210 h",
      "a": "",
-     "repo": "Bastionado-Redes-Sistemas"
+     "sai": true,
+     "url": "https://lorenalresusta.github.io/FP/sai.html#5022"
     },
     {
      "cod": "5023",
      "nombre": "Puesta en producción segura",
      "horas": "120 h",
      "a": "",
-     "repo": "Puesta-Produccion-Segura"
+     "sai": true,
+     "url": "https://lorenalresusta.github.io/FP/sai.html#5023"
     },
     {
      "cod": "5024",
      "nombre": "Análisis forense informático",
      "horas": "120 h",
      "a": "",
-     "repo": "Analisis-Forense"
+     "sai": true,
+     "url": "https://lorenalresusta.github.io/FP/sai.html#5024"
     },
     {
      "cod": "5025",
@@ -73,7 +76,8 @@
      "nombre": "Definición de flujos de procesos de despliegue continuo",
      "horas": "150 h",
      "a": "",
-     "repo": "Despliegue-Continuo"
+     "sai": true,
+     "url": "https://lorenalresusta.github.io/FP/sai.html#5168"
     },
     {
      "cod": "5169",
@@ -93,14 +97,16 @@
      "nombre": "Fundamentos y configuración inicial de servicios en la nube",
      "horas": "130 h",
      "a": "",
-     "repo": "Nube-Fundamentos"
+     "sai": true,
+     "url": "https://lorenalresusta.github.io/FP/sai.html#5160"
     },
     {
      "cod": "5161",
      "nombre": "Administración de recursos de computación en la nube",
      "horas": "180 h",
      "a": "",
-     "repo": "Nube-Computacion"
+     "sai": true,
+     "url": "https://lorenalresusta.github.io/FP/sai.html#5161"
     },
     {
      "cod": "5162",
@@ -120,7 +126,8 @@
      "nombre": "Despliegue de servicios administrados en la nube",
      "horas": "90 h",
      "a": "",
-     "repo": "Nube-Servicios-Administrados"
+     "sai": true,
+     "url": "https://lorenalresusta.github.io/FP/sai.html#5164"
     }
    ],
    "corto": "Nube"
@@ -155,14 +162,16 @@
      "nombre": "Sistemas de big data",
      "horas": "90 h",
      "a": "",
-     "repo": "BigData-Sistemas"
+     "sai": true,
+     "url": "https://lorenalresusta.github.io/FP/sai.html#5074"
     },
     {
      "cod": "5075",
      "nombre": "Big data aplicado",
      "horas": "120 h",
      "a": "",
-     "repo": "BigData-Aplicado"
+     "sai": true,
+     "url": "https://lorenalresusta.github.io/FP/sai.html#5075"
     }
    ],
    "corto": "IA y big data"
@@ -176,14 +185,16 @@
      "nombre": "Programación y motores de videojuegos",
      "horas": "150 h",
      "a": "",
-     "repo": "Videojuegos-Motores"
+     "sai": true,
+     "url": "https://lorenalresusta.github.io/FP/sai.html#5048"
     },
     {
      "cod": "5049",
      "nombre": "Diseño gráfico 2D y 3D",
      "horas": "150 h",
      "a": "",
-     "repo": "Videojuegos-Diseno-2D-3D"
+     "sai": true,
+     "url": "https://lorenalresusta.github.io/FP/sai.html#5049"
     },
     {
      "cod": "5050",
@@ -197,7 +208,8 @@
      "nombre": "Realidad virtual y realidad aumentada",
      "horas": "90 h",
      "a": "",
-     "repo": "Videojuegos-RV-RA"
+     "sai": true,
+     "url": "https://lorenalresusta.github.io/FP/sai.html#5051"
     },
     {
      "cod": "5052",

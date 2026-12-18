@@ -209,3 +209,9 @@ body:has(.menu a[href="master.html"][aria-current]) .portada h1 { background: no
 @media (max-width: 40rem) { .esp-curso { grid-template-columns: 1fr; gap: .35rem; } }
 .esp-curso h4 a:hover { text-decoration: underline; }
 .camino ul.esp li.sin a { border-style: dashed; color: var(--suave); font-weight: 400; font-size: .85rem; justify-content: center; }
+
+/* Módulos de la especialidad SAI: enlazan a la página común, en gris y con borde discontinuo */
+.ciclo-grafo li.sai a { border-style: dashed; border-color: var(--borde); color: var(--suave); }
+.ciclo-grafo li.sai a b { color: var(--suave); }
+.ciclo-grafo li.sai em { font-style: normal; font-size: .7rem; font-weight: 700; margin-left: auto; align-self: center; padding: .05rem .45rem; border-radius: 99px; background: var(--borde); color: var(--suave); }
+.asignatura.sai a { font-weight: 600; }
