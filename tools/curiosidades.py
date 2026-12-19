@@ -1166,6 +1166,546 @@ CURIOSIDADES = {
               "Wikipedia \u00b7 TJX Companies (brecha de seguridad)", "https://en.wikipedia.org/wiki/TJX_Companies"),
         ],
     },
+    "ia-aa": {
+        "ud01-sistemas-inteligentes": [
+            {
+                "tipo": "sabias",
+                "titulo": "La IA tiene fecha de nacimiento",
+                "texto": "El término «inteligencia artificial» aparece por primera vez en la propuesta de un taller de verano en el Dartmouth College escrita en 1955 por John McCarthy, Marvin Minsky, Nathaniel Rochester y Claude Shannon. Pedían dos meses y diez personas para avanzar en que las máquinas usaran el lenguaje y mejoraran por sí mismas.",
+                "fuente": "Wikipedia · Conferencia de Dartmouth",
+                "url": "https://es.wikipedia.org/wiki/Conferencia_de_Dartmouth"
+            },
+            {
+                "tipo": "caso",
+                "titulo": "MYCIN acertaba más que muchos médicos",
+                "texto": "MYCIN, un sistema experto de la Universidad de Stanford de los años 70 con unas 600 reglas, recomendaba antibióticos para infecciones de la sangre. En una evaluación a ciegas sus propuestas se valoraron igual o mejor que las de especialistas, pero nunca se usó en hospitales: nadie sabía quién respondería si se equivocaba.",
+                "fuente": "Wikipedia · Mycin",
+                "url": "https://es.wikipedia.org/wiki/Mycin"
+            }
+        ],
+        "ud02-lenguaje-natural": [
+            {
+                "tipo": "sabias",
+                "titulo": "ELIZA engañó a su propia creadora… o casi",
+                "texto": "En 1966 Joseph Weizenbaum programó ELIZA, que imitaba a una psicoterapeuta devolviendo las frases del usuario en forma de pregunta. Su secretaria le pidió salir de la sala para «hablar en privado» con el programa. Weizenbaum pasó el resto de su vida advirtiendo de lo fácil que es atribuir comprensión a una máquina.",
+                "fuente": "Wikipedia · ELIZA",
+                "url": "https://es.wikipedia.org/wiki/ELIZA"
+            },
+            {
+                "tipo": "caso",
+                "titulo": "Un abogado citó sentencias que no existían",
+                "texto": "En 2023 un juez federal de Nueva York sancionó a dos abogados que presentaron un escrito con seis sentencias inventadas por ChatGPT, con nombres, números y citas que sonaban perfectamente reales. Ninguno las había comprobado.",
+                "fuente": "The New York Times · Avianca case",
+                "url": "https://www.nytimes.com/2023/06/22/nyregion/lawyers-chatgpt-schwartz-loduca.html"
+            }
+        ],
+        "ud03-etica-y-ley": [
+            {
+                "tipo": "sabias",
+                "titulo": "La IA ya tiene su propia agencia de supervisión en España",
+                "texto": "España creó en 2023 la Agencia Española de Supervisión de la Inteligencia Artificial (AESIA), con sede en A Coruña, la primera de su tipo en la Unión Europea. Es la autoridad que vigila que se cumpla el Reglamento europeo de IA en España.",
+                "fuente": "AESIA · Qué es la AESIA",
+                "url": "https://aesia.digital.gob.es/"
+            },
+            {
+                "tipo": "caso",
+                "titulo": "El algoritmo que penalizaba la palabra «women's»",
+                "texto": "Amazon abandonó en 2018 una herramienta experimental que puntuaba currículos: entrenada con diez años de contrataciones, mayoritariamente de hombres, había aprendido a restar puntos a los currículos que contenían la palabra «women's», como en «capitana del club de ajedrez femenino».",
+                "fuente": "Reuters · Amazon scraps secret AI recruiting tool",
+                "url": "https://www.reuters.com/article/us-amazon-com-jobs-automation-insight-idUSKCN1MK08G"
+            }
+        ],
+        "ud04-ia-debil-y-fuerte": [
+            {
+                "tipo": "sabias",
+                "titulo": "Deep Blue no sabía jugar a las damas",
+                "texto": "En 1997 el ordenador Deep Blue de IBM ganó una partida a seis al campeón mundial de ajedrez Gari Kaspárov. Era una IA débil en estado puro: evaluaba unos 200 millones de posiciones por segundo, pero no habría sabido mover una ficha de damas ni explicar por qué una jugada era bella.",
+                "fuente": "Wikipedia · Deep Blue",
+                "url": "https://es.wikipedia.org/wiki/Deep_Blue_(computadora)"
+            },
+            {
+                "tipo": "caso",
+                "titulo": "AlphaFold resolvió un problema de 50 años",
+                "texto": "AlphaFold, de DeepMind, predice la forma tridimensional de las proteínas a partir de su secuencia, un problema abierto desde los años 70. Sus creadores recibieron el Premio Nobel de Química de 2024. Sigue siendo IA débil: hace una sola cosa, extraordinariamente bien.",
+                "fuente": "NobelPrize.org · Nobel de Química 2024",
+                "url": "https://www.nobelprize.org/prizes/chemistry/2024/press-release/"
+            }
+        ],
+        "ud05-tipos-de-aprendizaje": [
+            {
+                "tipo": "sabias",
+                "titulo": "AlphaGo Zero aprendió solo, desde cero",
+                "texto": "En 2017 AlphaGo Zero aprendió a jugar al go únicamente jugando contra sí mismo, sin ver ni una partida humana: aprendizaje por refuerzo puro. En tres días superó a la versión que había ganado a Lee Sedol, entrenada con millones de jugadas de profesionales.",
+                "fuente": "DeepMind · AlphaGo Zero: Starting from scratch",
+                "url": "https://deepmind.google/discover/blog/alphago-zero-starting-from-scratch/"
+            },
+            {
+                "tipo": "caso",
+                "titulo": "El premio de un millón de dólares que nunca se usó",
+                "texto": "Netflix pagó en 2009 un millón de dólares al equipo que mejoró un 10 % su recomendador de películas. Nunca lo puso en producción completo: la mejora no compensaba la complejidad de mantener cientos de modelos combinados. Un modelo más preciso no siempre es un modelo mejor.",
+                "fuente": "Wired · Why Netflix never implemented the algorithm",
+                "url": "https://www.wired.com/2012/04/netflix-prize-costs/"
+            }
+        ]
+    },
+    "etl": {
+        "ud01-fuentes-de-datos": [
+            {
+                "tipo": "sabias",
+                "titulo": "CSV no tuvo norma hasta 2005",
+                "texto": "El formato CSV se usaba desde los años 70, pero no tuvo una especificación pública hasta la RFC 4180, de octubre de 2005. Por eso todavía hoy hay CSV con punto y coma, con comas decimales o con comillas raras: cada programa lo interpretaba a su manera.",
+                "fuente": "IETF · RFC 4180",
+                "url": "https://www.rfc-editor.org/rfc/rfc4180"
+            },
+            {
+                "tipo": "caso",
+                "titulo": "Un gen rebautizado por culpa de Excel",
+                "texto": "En 2020 el comité que nombra los genes humanos cambió el nombre de 27 genes, como MARCH1 o SEPT1, porque Excel los convertía automáticamente en fechas al abrir los ficheros. Un estudio de 2016 había encontrado errores de este tipo en una de cada cinco publicaciones de genética con hojas de cálculo.",
+                "fuente": "The Verge · Scientists rename human genes",
+                "url": "https://www.theverge.com/2020/8/6/21355674/human-genes-rename-microsoft-excel-misreading-dates"
+            }
+        ],
+        "ud02-extraer-sql": [
+            {
+                "tipo": "sabias",
+                "titulo": "SQL iba a llamarse SEQUEL",
+                "texto": "El lenguaje SQL nació en IBM a principios de los 70 con el nombre SEQUEL (Structured English Query Language). Tuvieron que acortarlo porque SEQUEL era una marca registrada de una empresa aeronáutica británica. Por eso mucha gente sigue pronunciándolo «sícuel».",
+                "fuente": "Wikipedia · SQL",
+                "url": "https://es.wikipedia.org/wiki/SQL"
+            },
+            {
+                "tipo": "caso",
+                "titulo": "Bobby Tables",
+                "texto": "La tira cómica xkcd número 327 muestra a una madre que llamó a su hijo «Robert'); DROP TABLE Students;--». El colegio borró su base de datos de alumnos al guardar el nombre sin parametrizar. Es la forma más famosa de explicar la inyección de SQL, y la web bobby-tables.com enseña a evitarla en cada lenguaje.",
+                "fuente": "xkcd · Exploits of a Mom",
+                "url": "https://xkcd.com/327/"
+            }
+        ],
+        "ud03-cargar-sql": [
+            {
+                "tipo": "sabias",
+                "titulo": "El almacén de datos tiene padre y madre",
+                "texto": "Bill Inmon defendió en 1990 un almacén corporativo normalizado del que se alimentan los análisis; Ralph Kimball, en 1996, construir el almacén a base de esquemas en estrella por áreas de negocio. Treinta años después, las dos escuelas siguen inspirando el diseño de casi todos los almacenes de datos.",
+                "fuente": "Wikipedia · Almacén de datos",
+                "url": "https://es.wikipedia.org/wiki/Almac%C3%A9n_de_datos"
+            },
+            {
+                "tipo": "caso",
+                "titulo": "Una carga que publicó contraseñas",
+                "texto": "En 2019 se descubrió que Facebook había guardado durante años cientos de millones de contraseñas de sus usuarios en texto plano en registros internos accesibles a miles de empleados. Los permisos y lo que se carga en cada tabla importan tanto como la consulta.",
+                "fuente": "Krebs on Security · Facebook stored passwords in plain text",
+                "url": "https://krebsonsecurity.com/2019/03/facebook-stored-hundreds-of-millions-of-user-passwords-in-plain-text-for-years/"
+            }
+        ],
+        "ud04-nosql": [
+            {
+                "tipo": "sabias",
+                "titulo": "El nombre NoSQL salió de una quedada",
+                "texto": "El término NoSQL se popularizó en 2009 como etiqueta para convocar en Twitter un encuentro en San Francisco sobre bases de datos distribuidas no relacionales. Hoy se interpreta como «Not only SQL», porque muchas bases NoSQL acabaron añadiendo lenguajes parecidos a SQL.",
+                "fuente": "Wikipedia · NoSQL",
+                "url": "https://es.wikipedia.org/wiki/NoSQL"
+            },
+            {
+                "tipo": "caso",
+                "titulo": "Miles de MongoDB secuestradas",
+                "texto": "En enero de 2017 atacantes borraron y pidieron rescate por los datos de decenas de miles de bases de datos MongoDB expuestas en internet sin contraseña, porque las versiones antiguas escuchaban en todas las interfaces sin autenticación por defecto. Activar la autenticación y no exponer el puerto 27017 lo habría evitado.",
+                "fuente": "BleepingComputer · MongoDB ransom attacks",
+                "url": "https://www.bleepingcomputer.com/news/security/mongodb-apocalypse-is-here-as-ransom-attacks-hit-10-000-servers/"
+            }
+        ],
+        "ud05-ficheros": [
+            {
+                "tipo": "sabias",
+                "titulo": "JSON se definió en una página",
+                "texto": "Douglas Crockford popularizó JSON a principios de los 2000 como subconjunto de la sintaxis de objetos de JavaScript. Toda su gramática cabe en la portada de json.org, y hoy está normalizado como ECMA-404 y RFC 8259.",
+                "fuente": "json.org · Introducción a JSON",
+                "url": "https://www.json.org/json-es.html"
+            },
+            {
+                "tipo": "caso",
+                "titulo": "La hoja de cálculo que perdió 16 000 positivos",
+                "texto": "En octubre de 2020 Inglaterra dejó de comunicar casi 16 000 casos positivos de covid porque la agencia de salud pasaba los resultados de los laboratorios a una plantilla en el antiguo formato .xls, que admite como máximo 65 536 filas. Las filas que no cabían se perdieron sin aviso.",
+                "fuente": "BBC · Excel: Why using Microsoft's tool caused Covid-19 results to be lost",
+                "url": "https://www.bbc.com/news/technology-54423988"
+            }
+        ],
+        "ud06-semantica-iot": [
+            {
+                "tipo": "sabias",
+                "titulo": "La web semántica tiene más de veinte años",
+                "texto": "Tim Berners-Lee, el creador de la web, publicó en 2001 con James Hendler y Ora Lassila el artículo «The Semantic Web» en Scientific American: una web en la que los datos tuvieran significado para las máquinas. Wikidata, con más de cien millones de elementos, es hoy uno de sus grandes logros.",
+                "fuente": "Wikipedia · Web semántica",
+                "url": "https://es.wikipedia.org/wiki/Web_sem%C3%A1ntica"
+            },
+            {
+                "tipo": "caso",
+                "titulo": "Un acuario por el que entraron a un casino",
+                "texto": "En 2017 unos atacantes accedieron a la red de un casino de Estados Unidos a través de un termómetro conectado del acuario del vestíbulo y extrajeron 10 GB de datos. Un sensor IoT mal aislado es una puerta de entrada a toda la red.",
+                "fuente": "Security Affairs · Casino hacked through a fish tank",
+                "url": "https://securityaffairs.com/71433/hacking/fish-tank-hack.html"
+            }
+        ],
+        "ud07-masivos-y-automatizacion": [
+            {
+                "tipo": "sabias",
+                "titulo": "MapReduce nació para indexar la web",
+                "texto": "Google publicó en 2004 el artículo de MapReduce, el modelo con el que repartía el procesamiento de la web entre miles de máquinas baratas. Hadoop lo copió en código abierto y Spark, nacido en la Universidad de California en Berkeley en 2009, lo hizo hasta cien veces más rápido trabajando en memoria.",
+                "fuente": "Google Research · MapReduce",
+                "url": "https://research.google/pubs/mapreduce-simplified-data-processing-on-large-clusters/"
+            },
+            {
+                "tipo": "caso",
+                "titulo": "Un error de carga que hundió una bolsa",
+                "texto": "En 2012 la empresa Knight Capital perdió 440 millones de dólares en 45 minutos porque un despliegue dejó código antiguo activo en uno de sus ocho servidores. Sin una ejecución automatizada, repetible y vigilada de los procesos, un solo paso olvidado puede ser catastrófico.",
+                "fuente": "SEC · Knight Capital Americas LLC",
+                "url": "https://www.sec.gov/newsroom/press-releases/2013-222"
+            }
+        ]
+    },
+    "depuracion": {
+        "ud01-conjuntos-y-aed": [
+            {
+                "tipo": "sabias",
+                "titulo": "Cuatro conjuntos con las mismas medias",
+                "texto": "En 1973 el estadístico Francis Anscombe publicó cuatro conjuntos de 11 puntos con la misma media, varianza, correlación y recta de regresión. Dibujados, no se parecen en nada: uno es una recta, otro una curva y otros dos dependen de un único punto atípico. Es el argumento clásico para mirar los datos antes de calcular.",
+                "fuente": "Wikipedia · Cuarteto de Anscombe",
+                "url": "https://es.wikipedia.org/wiki/Cuarteto_de_Anscombe"
+            },
+            {
+                "tipo": "caso",
+                "titulo": "Una sonda perdida por las unidades",
+                "texto": "En 1999 la NASA perdió la sonda Mars Climate Orbiter, de 125 millones de dólares, porque un equipo calculaba el impulso de los motores en libras-fuerza y otro lo leía como newtons. Nadie había documentado ni comprobado las unidades de esa variable. Una ficha de datos con unidades lo habría evitado.",
+                "fuente": "NASA · Mars Climate Orbiter",
+                "url": "https://science.nasa.gov/mission/mars-climate-orbiter/"
+            }
+        ],
+        "ud02-calidad-estadistica": [
+            {
+                "tipo": "sabias",
+                "titulo": "Reforzar los aviones donde no había agujeros",
+                "texto": "En la Segunda Guerra Mundial, el estadístico Abraham Wald estudió los impactos de bala de los aviones que volvían de las misiones. En vez de reforzar las zonas con más agujeros, recomendó reforzar las que no tenían ninguno: los aviones alcanzados ahí no habían vuelto. Es el sesgo de supervivencia: los datos que faltan también hablan.",
+                "fuente": "Wikipedia · Sesgo de supervivencia",
+                "url": "https://es.wikipedia.org/wiki/Sesgo_del_superviviente"
+            },
+            {
+                "tipo": "caso",
+                "titulo": "Reconocimiento facial que fallaba con unas caras más que con otras",
+                "texto": "En 2018 el estudio Gender Shades, de Joy Buolamwini y Timnit Gebru, comprobó que tres sistemas comerciales de clasificación facial fallaban menos del 1 % con hombres de piel clara y hasta un 35 % con mujeres de piel oscura. Los conjuntos de entrenamiento tenían muy poca cobertura de esos grupos.",
+                "fuente": "Gender Shades · MIT Media Lab",
+                "url": "http://gendershades.org/"
+            }
+        ],
+        "ud03-limpieza": [
+            {
+                "tipo": "sabias",
+                "titulo": "Null Island, la isla que no existe",
+                "texto": "En el golfo de Guinea, en la latitud 0 y longitud 0, hay una «isla» muy visitada en los mapas digitales: Null Island. Allí acaban los registros cuyas coordenadas ausentes se guardaron como cero. Es el ejemplo perfecto de por qué un ausente nunca debe convertirse en un 0 sin pensarlo.",
+                "fuente": "Wikipedia · Null Island",
+                "url": "https://en.wikipedia.org/wiki/Null_Island"
+            },
+            {
+                "tipo": "caso",
+                "titulo": "Unas filas olvidadas en una hoja de cálculo",
+                "texto": "En 2013 un estudiante de doctorado, Thomas Herndon, intentó reproducir un influyente artículo de los economistas Reinhart y Rogoff sobre deuda pública y crecimiento. Encontró que la hoja de cálculo dejaba fuera varias filas de países en una media, además de otras decisiones discutibles. Corregido, el resultado principal cambiaba bastante.",
+                "fuente": "BBC · Reinhart, Rogoff... and Herndon",
+                "url": "https://www.bbc.com/news/magazine-22223190"
+            }
+        ],
+        "ud04-variables-y-particiones": [
+            {
+                "tipo": "sabias",
+                "titulo": "Un millón de dólares y un test que nadie veía",
+                "texto": "Entre 2006 y 2009 Netflix ofreció un millón de dólares a quien mejorara un 10 % su sistema de recomendación. Para que nadie hiciera trampas, los equipos solo recibían la puntuación sobre una parte de las valoraciones ocultas; el ganador se decidió con otra parte que nadie había podido usar para ajustar. Es la idea de un conjunto de test que no se toca.",
+                "fuente": "Wikipedia · Netflix Prize",
+                "url": "https://en.wikipedia.org/wiki/Netflix_Prize"
+            },
+            {
+                "tipo": "caso",
+                "titulo": "La fuga de datos llega a la ciencia",
+                "texto": "En 2023 Sayash Kapoor y Arvind Narayanan, de la Universidad de Princeton, recopilaron cientos de artículos científicos de 17 disciplinas cuyos resultados con aprendizaje automático estaban afectados por fugas de datos: información del test o del futuro que se había colado en el entrenamiento y hacía parecer los modelos mucho mejores de lo que eran.",
+                "fuente": "Princeton · Leakage and the reproducibility crisis in ML-based science",
+                "url": "https://reproducible.cs.princeton.edu/"
+            }
+        ]
+    },
+    "modelos-aa": {
+        "ud01-correlaciones": [
+            {
+                "tipo": "sabias",
+                "titulo": "El queso y las sábanas",
+                "texto": "La web Spurious Correlations de Tyler Vigen colecciona correlaciones altísimas entre cosas que no tienen nada que ver, como el consumo de queso por persona y las muertes por enredarse en las sábanas en Estados Unidos. Con suficientes variables, siempre aparecen parejas que se mueven juntas por casualidad.",
+                "fuente": "Tyler Vigen · Spurious Correlations",
+                "url": "https://www.tylervigen.com/spurious-correlations"
+            },
+            {
+                "tipo": "caso",
+                "titulo": "El asma que «protegía» de la neumonía",
+                "texto": "En un estudio de los años 90 sobre riesgo de muerte por neumonía, un modelo aprendió que los pacientes con asma tenían menos riesgo. Era una correlación real en los datos, pero se debía a que a los asmáticos se les ingresaba directamente en cuidados intensivos. Rich Caruana lo contó en 2015 como ejemplo de por qué hay que entender las relaciones antes de usar un modelo.",
+                "fuente": "Caruana et al. · Intelligible Models for HealthCare (KDD 2015)",
+                "url": "https://dl.acm.org/doi/10.1145/2783258.2788613"
+            }
+        ],
+        "ud02-reduccion-dimension": [
+            {
+                "tipo": "sabias",
+                "titulo": "PCA tiene más de cien años",
+                "texto": "El análisis de componentes principales lo propuso Karl Pearson en 1901 en un artículo sobre las líneas y planos que mejor se ajustan a un conjunto de puntos, y Harold Hotelling le dio su forma moderna en 1933. Es una de las técnicas de aprendizaje automático más antiguas que se siguen usando a diario.",
+                "fuente": "Wikipedia · Análisis de componentes principales",
+                "url": "https://es.wikipedia.org/wiki/An%C3%A1lisis_de_componentes_principales"
+            },
+            {
+                "tipo": "caso",
+                "titulo": "Caras hechas de componentes",
+                "texto": "En 1991 Matthew Turk y Alex Pentland, del MIT, aplicaron PCA a fotos de caras: cada cara se podía describir como una combinación de unas pocas «caras propias» (eigenfaces). Fue uno de los primeros sistemas de reconocimiento facial que funcionaban de forma automática.",
+                "fuente": "Wikipedia · Eigenface",
+                "url": "https://en.wikipedia.org/wiki/Eigenface"
+            }
+        ],
+        "ud03-visualizar": [
+            {
+                "tipo": "sabias",
+                "titulo": "Un gráfico que cambió los hospitales",
+                "texto": "Florence Nightingale presentó en 1858 unos diagramas de áreas polares que mostraban que en la guerra de Crimea morían muchos más soldados por enfermedades evitables en los hospitales que por las heridas de batalla. Sus gráficos ayudaron a convencer al gobierno británico de reformar la sanidad militar.",
+                "fuente": "Wikipedia · Florence Nightingale",
+                "url": "https://es.wikipedia.org/wiki/Florence_Nightingale"
+            },
+            {
+                "tipo": "caso",
+                "titulo": "Los gráficos de la víspera del Challenger",
+                "texto": "La noche antes del lanzamiento del transbordador Challenger, en enero de 1986, los ingenieros discutieron si el frío afectaba a las juntas de los cohetes. Los gráficos que se presentaron no mostraban con claridad la relación entre temperatura y daños. Edward Tufte lo analizó después como ejemplo de cómo una mala representación puede ocultar una correlación decisiva.",
+                "fuente": "Wikipedia · Desastre del Challenger",
+                "url": "https://es.wikipedia.org/wiki/Desastre_del_transbordador_espacial_Challenger"
+            }
+        ],
+        "ud04-disenar-modelos": [
+            {
+                "tipo": "sabias",
+                "titulo": "No hay almuerzo gratis",
+                "texto": "El teorema «No free lunch», de David Wolpert, demuestra que, promediado sobre todos los problemas posibles, ningún algoritmo de aprendizaje es mejor que otro. En la práctica significa que no existe el mejor modelo: hay que ensayar varios con los datos de cada problema.",
+                "fuente": "Wikipedia · No free lunch theorem",
+                "url": "https://en.wikipedia.org/wiki/No_free_lunch_theorem"
+            },
+            {
+                "tipo": "caso",
+                "titulo": "El algoritmo que compraba casas demasiado caras",
+                "texto": "En noviembre de 2021 la inmobiliaria Zillow cerró su negocio de compra de viviendas, Zillow Offers, y anunció el despido de alrededor de una cuarta parte de su plantilla. Su modelo de precios había llevado a comprar miles de casas por más de lo que después podía venderlas.",
+                "fuente": "CNBC · Zillow to close home-buying business",
+                "url": "https://www.cnbc.com/2021/11/02/zillow-shares-plunge-after-announcing-it-will-close-home-buying-business.html"
+            }
+        ],
+        "ud05-evaluar-modelos": [
+            {
+                "tipo": "sabias",
+                "titulo": "La curva ROC viene del radar",
+                "texto": "La curva ROC (Receiver Operating Characteristic) nació en la Segunda Guerra Mundial para medir lo bien que los operadores de radar distinguían los aviones enemigos del ruido. Después pasó a la medicina y la psicología y hoy es una de las métricas más usadas en clasificación.",
+                "fuente": "Wikipedia · Curva ROC",
+                "url": "https://es.wikipedia.org/wiki/Curva_ROC"
+            },
+            {
+                "tipo": "caso",
+                "titulo": "Google Flu Trends se pasó de largo",
+                "texto": "Google Flu Trends estimaba la gripe a partir de las búsquedas. En la temporada 2012-2013 llegó a pronosticar aproximadamente el doble de consultas médicas por gripe de las que registraron los centros de control de enfermedades de Estados Unidos. Un estudio en Science de 2014 lo atribuyó, entre otras cosas, al sobreajuste y a no revisar el modelo con datos nuevos.",
+                "fuente": "Lazer et al. · The Parable of Google Flu (Science, 2014)",
+                "url": "https://www.science.org/doi/10.1126/science.1248506"
+            }
+        ]
+    },
+    "componentes-aa": {
+        "ud01-algoritmos": [
+            {
+                "tipo": "sabias",
+                "titulo": "La palabra «algoritmo» viene de un nombre propio",
+                "texto": "«Algoritmo» deriva del nombre del matemático persa Al-Juarismi, que en el siglo IX escribió en Bagdad un tratado sobre el cálculo con las cifras indias. Su obra, traducida al latín, difundió en Europa el sistema de numeración que usamos hoy.",
+                "fuente": "Wikipedia · Al-Juarismi",
+                "url": "https://es.wikipedia.org/wiki/Al-Juarismi"
+            },
+            {
+                "tipo": "caso",
+                "titulo": "Un algoritmo de 1959 que sigue en los navegadores",
+                "texto": "Edsger Dijkstra ideó en 1956 su algoritmo del camino más corto en unos veinte minutos, sentado en una terraza de Ámsterdam y sin papel, y lo publicó en 1959. Sus variantes, como A*, siguen siendo la base del cálculo de rutas en mapas y videojuegos.",
+                "fuente": "Wikipedia · Algoritmo de Dijkstra",
+                "url": "https://es.wikipedia.org/wiki/Algoritmo_de_Dijkstra"
+            }
+        ],
+        "ud02-objetos": [
+            {
+                "tipo": "sabias",
+                "titulo": "Python se llama así por un grupo de humor",
+                "texto": "Guido van Rossum empezó a programar Python en las Navidades de 1989 y le puso el nombre por el grupo de humor británico Monty Python, no por la serpiente. Por eso en muchos ejemplos de la documentación aparecen las palabras spam y eggs.",
+                "fuente": "Python · Preguntas frecuentes generales",
+                "url": "https://docs.python.org/es/3/faq/general.html#why-is-it-called-python"
+            },
+            {
+                "tipo": "caso",
+                "titulo": "El primer «bicho» informático era real",
+                "texto": "En 1947 el equipo de Grace Hopper encontró una polilla atrapada en un relé del ordenador Mark II de Harvard y la pegó en el cuaderno de registro con la nota «primer caso real de bug encontrado». El término ya se usaba en ingeniería, pero aquella página es la más famosa de la historia de la depuración.",
+                "fuente": "Smithsonian · Log book with computer bug",
+                "url": "https://americanhistory.si.edu/collections/object/nmah_334663"
+            }
+        ],
+        "ud03-bibliotecas-y-paquetes": [
+            {
+                "tipo": "sabias",
+                "titulo": "Once líneas que rompieron internet",
+                "texto": "En 2016 un programador retiró del registro npm sus paquetes, entre ellos left-pad, de solo once líneas, que rellenaba cadenas con espacios. Miles de proyectos que dependían de él, directa o indirectamente, dejaron de compilarse. Desde entonces, npm no permite retirar paquetes de los que dependen otros.",
+                "fuente": "Wikipedia · npm left-pad incident",
+                "url": "https://en.wikipedia.org/wiki/Npm_left-pad_incident"
+            },
+            {
+                "tipo": "caso",
+                "titulo": "Una puerta trasera en una biblioteca de compresión",
+                "texto": "En marzo de 2024 Andres Freund, un ingeniero que investigaba por qué SSH tardaba medio segundo más, descubrió una puerta trasera escondida en las versiones 5.6.0 y 5.6.1 de xz, una biblioteca de compresión presente en muchas distribuciones Linux. Alguien se había ganado durante años la confianza del proyecto para colarla. Elegir dependencias también es una cuestión de seguridad.",
+                "fuente": "Wikipedia · XZ Utils backdoor",
+                "url": "https://en.wikipedia.org/wiki/XZ_Utils_backdoor"
+            }
+        ],
+        "ud04-analisis-datos": [
+            {
+                "tipo": "sabias",
+                "titulo": "NumPy ayudó a fotografiar un agujero negro",
+                "texto": "La primera imagen de un agujero negro, publicada en 2019 por el Event Horizon Telescope, se procesó con software científico de Python como NumPy, SciPy, Matplotlib y Astropy. El artículo que presentó NumPy en Nature en 2020 lo cita como ejemplo de su papel en la ciencia.",
+                "fuente": "Nature · Array programming with NumPy (2020)",
+                "url": "https://www.nature.com/articles/s41586-020-2649-2"
+            },
+            {
+                "tipo": "caso",
+                "titulo": "Snow y el mapa del cólera",
+                "texto": "En 1854 el médico John Snow marcó en un mapa de Londres las muertes por cólera de un barrio y vio que se concentraban alrededor de una fuente pública de Broad Street. Convenció a las autoridades de quitar la palanca de la bomba. Es uno de los primeros ejemplos de descubrir conocimiento cruzando datos de distintas fuentes.",
+                "fuente": "Wikipedia · John Snow",
+                "url": "https://es.wikipedia.org/wiki/John_Snow"
+            }
+        ],
+        "ud05-redes-neuronales": [
+            {
+                "tipo": "sabias",
+                "titulo": "Un libro que congeló las redes neuronales",
+                "texto": "En 1969 Marvin Minsky y Seymour Papert publicaron «Perceptrons», donde demostraban que un perceptrón de una capa no puede aprender la función XOR. El libro contribuyó a que el interés por las redes neuronales cayera durante más de una década, hasta que en los años 80 se popularizó la retropropagación para entrenar redes multicapa.",
+                "fuente": "Wikipedia · Perceptrons (libro)",
+                "url": "https://en.wikipedia.org/wiki/Perceptrons_(book)"
+            },
+            {
+                "tipo": "caso",
+                "titulo": "Hopfield y Hinton, Nobel de Física",
+                "texto": "El Premio Nobel de Física de 2024 fue para John Hopfield y Geoffrey Hinton por sus descubrimientos fundamentales que permiten el aprendizaje automático con redes neuronales artificiales. A Hopfield se le reconoció precisamente la red asociativa que lleva su nombre, que verás en esta unidad.",
+                "fuente": "NobelPrize.org · Premio Nobel de Física 2024",
+                "url": "https://www.nobelprize.org/prizes/physics/2024/summary/"
+            }
+        ],
+        "ud06-documentacion": [
+            {
+                "tipo": "sabias",
+                "titulo": "El código se lee más que se escribe",
+                "texto": "Una de las ideas que guían Python, recogida en la PEP 8, es que el código se lee muchas más veces de las que se escribe. Por eso la guía de estilo da tanta importancia a los nombres, la sangría y los comentarios: están pensados para quien lo lea después, que muchas veces es uno mismo.",
+                "fuente": "Python · PEP 8",
+                "url": "https://peps.python.org/pep-0008/"
+            },
+            {
+                "tipo": "caso",
+                "titulo": "La sonda que se perdió por un guion",
+                "texto": "En 1962 la NASA destruyó la sonda Mariner 1 a los pocos minutos del lanzamiento porque se desvió de su rumbo. La investigación atribuyó el fallo a un error en la transcripción de una fórmula al programa de guiado: faltaba una barra sobre un símbolo en la especificación. Documentación y código deben coincidir.",
+                "fuente": "Wikipedia · Mariner 1",
+                "url": "https://es.wikipedia.org/wiki/Mariner_1"
+            }
+        ]
+    },
+    "analitica": {
+        "ud01-plataforma": [
+            {
+                "tipo": "sabias",
+                "titulo": "El origen de la expresión «computación en la nube»",
+                "texto": "Según una investigación de MIT Technology Review, la expresión «cloud computing» aparece ya en un plan de negocio interno de Compaq de 1996, que imaginaba vender servidores para los proveedores de servicios de internet. Se hizo popular una década después, cuando Amazon y Google empezaron a alquilar su capacidad de cálculo.",
+                "fuente": "MIT Technology Review · Who coined «cloud computing»?",
+                "url": "https://www.technologyreview.com/2011/10/31/257406/who-coined-cloud-computing/"
+            },
+            {
+                "tipo": "caso",
+                "titulo": "Una orden mal escrita que paró media internet",
+                "texto": "El 28 de febrero de 2017 una persona del equipo de Amazon S3 ejecutó una orden de mantenimiento con un parámetro equivocado y retiró muchos más servidores de los previstos en la región us-east-1. Durante unas cuatro horas fallaron miles de webs y servicios que dependían de ese almacenamiento. Amazon añadió después límites para que una sola orden no pudiera retirar tanta capacidad de golpe.",
+                "fuente": "AWS · Summary of the Amazon S3 service disruption",
+                "url": "https://aws.amazon.com/message/41926/"
+            }
+        ],
+        "ud02-automl": [
+            {
+                "tipo": "sabias",
+                "titulo": "FLAML: AutoML pensando en el coste",
+                "texto": "FLAML, la biblioteca de AutoML que usas en esta unidad, la presentó Microsoft Research en la conferencia MLSys de 2021. Su idea principal es que el coste de probar cada configuración importa: empieza por modelos baratos y solo explora los caros cuando parecen prometedores, por eso da buenos resultados con presupuestos de pocos minutos.",
+                "fuente": "Microsoft Research · FLAML: A Fast and Lightweight AutoML Library",
+                "url": "https://www.microsoft.com/en-us/research/publication/flaml-a-fast-and-lightweight-automl-library/"
+            },
+            {
+                "tipo": "caso",
+                "titulo": "El modelo que aprendió a descartar currículos de mujeres",
+                "texto": "En 2018 Reuters reveló que Amazon había abandonado una herramienta experimental de selección de personal que puntuaba currículos. Como se había entrenado con los currículos recibidos en diez años, mayoritariamente de hombres, penalizaba palabras como «women's». Un buen resultado en las métricas no basta: hay que revisar qué ha aprendido el modelo y con qué datos.",
+                "fuente": "Reuters · Amazon scraps secret AI recruiting tool",
+                "url": "https://www.reuters.com/article/us-amazon-com-jobs-automation-insight-idUSKCN1MK08G"
+            }
+        ],
+        "ud03-series-temporales": [
+            {
+                "tipo": "sabias",
+                "titulo": "Seis semanas para predecir seis horas",
+                "texto": "El matemático Lewis Fry Richardson hizo el primer pronóstico meteorológico numérico a mano, durante la Primera Guerra Mundial. Calcular la previsión de seis horas para una zona de Europa le llevó unas seis semanas, y el resultado fue muy erróneo. Aun así, su método es la base de los modelos que hoy se ejecutan en superordenadores.",
+                "fuente": "Wikipedia · Lewis Fry Richardson",
+                "url": "https://en.wikipedia.org/wiki/Lewis_Fry_Richardson"
+            },
+            {
+                "tipo": "caso",
+                "titulo": "Cuando los métodos sencillos ganaron",
+                "texto": "En la competición de pronóstico M4 de 2018, organizada por Spyros Makridakis con 100 000 series reales, los métodos estadísticos y sus combinaciones superaron a la mayoría de los métodos de aprendizaje automático puro. El ganador fue un híbrido de suavizado exponencial y red neuronal. Por eso en esta unidad siempre se compara con modelos de referencia sencillos.",
+                "fuente": "Wikipedia · Makridakis Competitions",
+                "url": "https://en.wikipedia.org/wiki/Makridakis_Competitions"
+            }
+        ],
+        "ud04-vision": [
+            {
+                "tipo": "sabias",
+                "titulo": "Resolver la visión en un verano",
+                "texto": "En 1966 Seymour Papert, del MIT, propuso a un grupo de estudiantes el «Summer Vision Project»: construir durante el verano un sistema que reconociera objetos en imágenes. El problema resultó tan difícil que la visión artificial no empezó a funcionar de verdad hasta las redes convolucionales profundas, casi cincuenta años después.",
+                "fuente": "MIT DSpace · The Summer Vision Project (AIM-100)",
+                "url": "https://dspace.mit.edu/handle/1721.1/6125"
+            },
+            {
+                "tipo": "caso",
+                "titulo": "Una etiqueta ofensiva que se arregló borrándola",
+                "texto": "En 2015 Google Fotos etiquetó como «gorilas» las fotos de dos personas negras. Google pidió disculpas y, según comprobó Wired en 2018, la solución fue impedir que el sistema usara las etiquetas de gorila, chimpancé o mono. Los sesgos de los datos de entrenamiento se convierten en errores graves cuando el modelo llega a producción.",
+                "fuente": "Wired · When it comes to gorillas, Google Photos remains blind",
+                "url": "https://www.wired.com/story/when-it-comes-to-gorillas-google-photos-remains-blind/"
+            }
+        ],
+        "ud05-voz-y-lenguaje": [
+            {
+                "tipo": "sabias",
+                "titulo": "Audrey, la máquina que reconocía números",
+                "texto": "En 1952 los Laboratorios Bell construyeron Audrey, un sistema que reconocía los dígitos del cero al nueve dichos en voz alta por una sola persona. Ocupaba un armario entero. Setenta años después, un modelo como Whisper transcribe decenas de idiomas en un portátil.",
+                "fuente": "Wikipedia · Speech recognition (historia)",
+                "url": "https://en.wikipedia.org/wiki/Speech_recognition#History"
+            },
+            {
+                "tipo": "caso",
+                "titulo": "Transcripciones que inventan frases",
+                "texto": "En 2024 una investigación de Associated Press recogió que varios investigadores habían encontrado frases inventadas, algunas con comentarios violentos o tratamientos médicos inexistentes, en transcripciones hechas con Whisper, incluso en herramientas usadas en hospitales. Por eso en esta unidad se mide el error de la transcripción y se revisan los tramos dudosos.",
+                "fuente": "Fortune (AP) · Whisper hallucinations in hospitals",
+                "url": "https://fortune.com/2024/10/26/openai-transcription-tool-whisper-hallucination-rate-ai-tools-hospitals-patients-doctors/"
+            }
+        ],
+        "ud06-asistentes": [
+            {
+                "tipo": "sabias",
+                "titulo": "ELIZA, el primer asistente conversacional",
+                "texto": "Entre 1964 y 1966 Joseph Weizenbaum programó en el MIT ELIZA, que imitaba a un psicoterapeuta con reglas sencillas que reformulaban las frases de la persona. Le sorprendió que muchas personas, incluida su secretaria, le atribuyeran comprensión y quisieran hablar con ella a solas. Era un asistente basado en reglas, como los de esta unidad.",
+                "fuente": "Wikipedia · ELIZA",
+                "url": "https://es.wikipedia.org/wiki/ELIZA"
+            },
+            {
+                "tipo": "caso",
+                "titulo": "La aerolínea que respondió por su chatbot",
+                "texto": "En febrero de 2024 un tribunal civil de la Columbia Británica obligó a Air Canada a compensar a un cliente al que el asistente de su web había informado mal sobre las tarifas por duelo. La aerolínea alegó que el chatbot era responsable de sus propias respuestas, y el tribunal lo rechazó: la empresa responde de toda la información de su web.",
+                "fuente": "CTV News · Air Canada's chatbot gave a B.C. man the wrong information",
+                "url": "https://www.ctvnews.ca/vancouver/article/air-canadas-chatbot-gave-a-bc-man-the-wrong-information-now-the-airline-has-to-pay-for-the-mistake/"
+            }
+        ]
+    },
 }
 
 # Carpeta del repositorio de cada asignatura y su carpeta de contenido en castellano
@@ -1179,6 +1719,12 @@ REPOS = {
     "redes": ("Planificacion-Redes", "content.es"), "acceso": ("Acceso--Datos", "content.es"),
     "incidentes": ("Incidentes-Seguridad", "content.es"), "normativa": ("Normativa-Seguridad", "content.es"),
     "hacking": ("Hacking-Etico", "content.es"),
+    "ia-aa": ("IA-Aprendizaje-Automatico", "content.es"),
+    "etl": ("ETL-Datos", "content.es"),
+    "depuracion": ("Depuracion-Datos", "content.es"),
+    "modelos-aa": ("Modelos-AA", "content.es"),
+    "componentes-aa": ("Componentes-AA", "content.es"),
+    "analitica": ("Analitica-Datos", "content.es"),
 }
 
 
