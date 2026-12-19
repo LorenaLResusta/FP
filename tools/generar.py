@@ -298,7 +298,7 @@ def especializacion(c):
         cols.append(f'<div class="col"><h3><a href="#{slug(k["corto"])}">{e(k["corto"])}</a> <small>{n}/{len(k["modulos"])}</small></h3><ol>{"".join(lis)}</ol></div>')
         secciones.append(f"""  <section id="{slug(k['corto'])}">
     <h2>{e(k['nombre'])}</h2>
-    <p class="ce-datos">{len(k['modulos'])} módulos · {n} con apuntes · <a href="{e(k['gva'])}" target="_blank" rel="noopener">Ficha del curso en la GVA ↗</a></p>
+    <p class="ce-datos">{len(k['modulos'])} módulos · {n} con apuntes · <a href="{e(k['gva'])}" target="_blank" rel="noopener">{"Real decreto en el BOE (sin currículo GVA todavía)" if k.get("ficha") == "boe" else "Ficha del curso en la GVA"} ↗</a></p>
     <div class="asignaturas">
 {chr(10).join(tarjetas)}
     </div>
