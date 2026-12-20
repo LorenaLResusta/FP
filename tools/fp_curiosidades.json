@@ -2832,5 +2832,331 @@
     "url": "https://www.ctvnews.ca/vancouver/article/air-canadas-chatbot-gave-a-bc-man-the-wrong-information-now-the-airline-has-to-pay-for-the-mistake/"
    }
   ]
+ },
+ "modelos-ia": {
+  "ud01-sistemas-inteligentes/ud01-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "Una máquina gana al campeón del mundo de ajedrez",
+    "texto": "En mayo de 1997 el ordenador Deep Blue de IBM venció a Garri Kaspárov, campeón del mundo, en una partida a seis. No aprendía de datos como los sistemas actuales: buscaba entre unos 200 millones de posiciones por segundo y las valoraba con reglas escritas por especialistas. Es un ejemplo clásico de búsqueda con heurísticas.",
+    "fuente": "Wikipedia · Deep Blue",
+    "url": "https://es.wikipedia.org/wiki/Deep_Blue_(computadora)"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Un millón de dólares por mejorar las recomendaciones un 10 %",
+    "texto": "En 2006 Netflix ofreció un premio de un millón de dólares al equipo que mejorase un 10 % su sistema de recomendación. Lo ganó en 2009 el equipo BellKor's Pragmatic Chaos, pero Netflix nunca llegó a usar la solución completa: el coste de ponerla en producción no compensaba la mejora. La técnica más brillante no siempre es la más eficiente para la empresa.",
+    "fuente": "Wikipedia · Netflix Prize",
+    "url": "https://en.wikipedia.org/wiki/Netflix_Prize"
+   }
+  ],
+  "ud02-resolver-problemas/ud02-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "A* nació para un robot",
+    "texto": "El algoritmo A* lo publicaron en 1968 Peter Hart, Nils Nilsson y Bertram Raphael, del Stanford Research Institute, para que el robot Shakey planificase sus movimientos por una habitación con obstáculos. Más de medio siglo después sigue calculando rutas en navegadores y videojuegos.",
+    "fuente": "Wikipedia · Algoritmo de búsqueda A*",
+    "url": "https://es.wikipedia.org/wiki/Algoritmo_de_b%C3%BAsqueda_A*"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "El metro que frena con lógica difusa",
+    "texto": "La línea Namboku del metro de Sendai (Japón), inaugurada en 1987, fue una de las primeras aplicaciones a gran escala de la lógica difusa: un sistema de Hitachi controla la aceleración y el frenado de los trenes con reglas imprecisas como las de un conductor experto. El resultado fue un viaje más suave y un menor consumo de energía.",
+    "fuente": "Wikipedia · Fuzzy control system",
+    "url": "https://en.wikipedia.org/wiki/Fuzzy_control_system"
+   }
+  ],
+  "ud03-lenguaje-natural/ud03-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "Sesenta frases que prometían traducirlo todo",
+    "texto": "En enero de 1954 IBM y la Universidad de Georgetown mostraron un ordenador que traducía del ruso al inglés unas sesenta frases con 250 palabras y seis reglas gramaticales. Los autores anunciaron que la traducción automática estaría resuelta en pocos años. Hicieron falta más de seis décadas y muchísimo trabajo de lingüistas.",
+    "fuente": "Wikipedia · Georgetown–IBM experiment",
+    "url": "https://en.wikipedia.org/wiki/Georgetown%E2%80%93IBM_experiment"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Un chatbot retirado en dieciséis horas",
+    "texto": "En marzo de 2016 Microsoft lanzó en Twitter a Tay, un chatbot que aprendía de las conversaciones. Varios usuarios se organizaron para enseñarle mensajes racistas y ofensivos, y Microsoft tuvo que desconectarlo unas dieciséis horas después. Un sistema de PLN que aprende de lo que le escriben necesita filtros y supervisión.",
+    "fuente": "Wikipedia · Tay (bot)",
+    "url": "https://es.wikipedia.org/wiki/Tay_(bot)"
+   }
+  ],
+  "ud04-robotica/ud04-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "La palabra robot viene del teatro",
+    "texto": "La palabra «robot» aparece por primera vez en la obra de teatro R.U.R. (Robots Universales Rossum), del escritor checo Karel Čapek, estrenada en 1921. Viene de *robota*, «trabajo forzado». Fue su hermano Josef quien le sugirió el nombre.",
+    "fuente": "Wikipedia · R.U.R.",
+    "url": "https://es.wikipedia.org/wiki/R.U.R."
+   },
+   {
+    "tipo": "caso",
+    "titulo": "El primer robot industrial, en una cadena de coches",
+    "texto": "En 1961 General Motors instaló en su planta de Ewing Township (Nueva Jersey) el Unimate, el primer robot industrial: un brazo hidráulico que sacaba piezas calientes de fundición y las soldaba a las carrocerías, un trabajo peligroso para las personas. Lo había diseñado George Devol y lo comercializó Joseph Engelberger.",
+    "fuente": "Wikipedia · Unimate",
+    "url": "https://en.wikipedia.org/wiki/Unimate"
+   }
+  ],
+  "ud05-sistemas-expertos/ud05-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "El primer sistema experto analizaba moléculas",
+    "texto": "DENDRAL, iniciado en 1965 en la Universidad de Stanford por Edward Feigenbaum, Bruce Buchanan, Joshua Lederberg y Carl Djerassi, deducía la estructura de moléculas orgánicas a partir de los datos de un espectrómetro de masas. Se considera el primer sistema experto: separaba por primera vez el conocimiento del químico del programa que razonaba con él.",
+    "fuente": "Wikipedia · Dendral",
+    "url": "https://es.wikipedia.org/wiki/Dendral"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "El sistema experto que configuraba ordenadores",
+    "texto": "En los años 80 la empresa DEC usaba XCON (también llamado R1), un sistema experto con miles de reglas, para configurar los pedidos de sus ordenadores VAX: qué componentes y cables necesitaba cada cliente. Se calcula que le ahorraba decenas de millones de dólares al año, pero mantener sus reglas al día era cada vez más difícil.",
+    "fuente": "Wikipedia · Xcon",
+    "url": "https://en.wikipedia.org/wiki/Xcon"
+   }
+  ],
+  "ud06-etica-y-ley/ud06-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "La primera ley general de IA del mundo",
+    "texto": "El Reglamento (UE) 2024/1689 de inteligencia artificial entró en vigor el 1 de agosto de 2024 y se aplica por fases: desde febrero de 2025 están prohibidas prácticas como la puntuación social, y la mayoría de obligaciones para los sistemas de alto riesgo llegan después. En España lo supervisa la AESIA, con sede en A Coruña.",
+    "fuente": "EUR-Lex · Reglamento (UE) 2024/1689",
+    "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32024R1689"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Reconocimiento facial que falla más con las mujeres negras",
+    "texto": "En 2018 el estudio Gender Shades, de Joy Buolamwini y Timnit Gebru (MIT Media Lab), probó tres sistemas comerciales de análisis facial. Al clasificar el género se equivocaban como mucho un 0,8 % con hombres de piel clara y hasta un 34,7 % con mujeres de piel oscura, porque los datos de entrenamiento casi no las incluían.",
+    "fuente": "MIT News · Study finds gender and skin-type bias in commercial AI systems",
+    "url": "https://news.mit.edu/2018/study-finds-gender-skin-type-bias-artificial-intelligence-systems-0212"
+   }
+  ]
+ },
+ "sistemas-aa": {
+  "ud01-ia-fuerte-debil/ud01-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "Una habitación que habla chino sin entenderlo",
+    "texto": "En 1980 el filósofo John Searle propuso un experimento mental: una persona encerrada en una habitación recibe frases en chino y, siguiendo un manual de reglas, devuelve respuestas perfectas sin entender una palabra. Para Searle, un ordenador que supera el test de Turing hace lo mismo: manipula símbolos sin comprenderlos. Es el argumento más citado contra la IA fuerte.",
+    "fuente": "Wikipedia · Habitación china",
+    "url": "https://es.wikipedia.org/wiki/Habitaci%C3%B3n_china"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "El ingeniero que creyó que su chatbot era consciente",
+    "texto": "En junio de 2022 un ingeniero de Google, Blake Lemoine, afirmó públicamente que el modelo conversacional LaMDA tenía sentimientos. Google lo negó y lo despidió poco después. La comunidad científica coincidió en que LaMDA era una IA débil muy buena imitando conversaciones. El caso muestra lo fácil que es confundir fluidez con comprensión.",
+    "fuente": "Wikipedia · LaMDA",
+    "url": "https://en.wikipedia.org/wiki/LaMDA"
+   }
+  ],
+  "ud02-sistemas-aa/ud02-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "La expresión «aprendizaje automático» nació jugando a las damas",
+    "texto": "Arthur Samuel, de IBM, popularizó el término *machine learning* en 1959 con un programa que jugaba a las damas y mejoraba jugando contra sí mismo. Llegó a ganar a buenos jugadores aficionados. Lo definió como dar a los ordenadores la capacidad de aprender sin ser programados explícitamente.",
+    "fuente": "Wikipedia · Arthur Samuel",
+    "url": "https://en.wikipedia.org/wiki/Arthur_Samuel_(computer_scientist)"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "El movimiento 37",
+    "texto": "En marzo de 2016 el programa AlphaGo, de DeepMind, ganó 4 a 1 al campeón Lee Sedol en el go, un juego con más posiciones posibles que átomos en el universo. En la segunda partida hizo un movimiento, el 37, que los expertos calificaron de error y resultó decisivo. AlphaGo combinaba redes neuronales con aprendizaje por refuerzo jugando millones de partidas contra sí mismo.",
+    "fuente": "Wikipedia · AlphaGo versus Lee Sedol",
+    "url": "https://en.wikipedia.org/wiki/AlphaGo_versus_Lee_Sedol"
+   }
+  ],
+  "ud03-supervisado/ud03-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "La regresión debe su nombre a la estatura de los hijos",
+    "texto": "Francis Galton estudió en 1886 la estatura de padres e hijos y vio que los hijos de padres muy altos eran, de media, algo menos altos que ellos, y los de padres muy bajos, algo más altos: «regresaban» hacia la media. De ahí viene el nombre de la regresión, que hoy usamos para predecir cualquier número.",
+    "fuente": "Wikipedia · Regression toward the mean",
+    "url": "https://en.wikipedia.org/wiki/Regression_toward_the_mean"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Comprar casas con un modelo que se equivocaba",
+    "texto": "La inmobiliaria estadounidense Zillow cerró en noviembre de 2021 su negocio de compra y venta de viviendas, Zillow Offers, tras perder cientos de millones de dólares. Su modelo de precios no supo prever bien el cambio del mercado y la empresa compró miles de casas por encima de lo que pudo venderlas. Un modelo validado en el pasado puede fallar cuando el mundo cambia.",
+    "fuente": "Wikipedia · Zillow",
+    "url": "https://en.wikipedia.org/wiki/Zillow"
+   }
+  ],
+  "ud04-no-supervisado/ud04-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "Encontrar lo raro aislándolo",
+    "texto": "El algoritmo Isolation Forest lo publicaron en 2008 Fei Tony Liu, Kai Ming Ting y Zhi-Hua Zhou. En lugar de describir cómo son los datos normales, corta los datos al azar y cuenta cuántos cortes hacen falta para aislar cada punto: los raros quedan solos enseguida. Es rápido, funciona con muchos datos y hoy es uno de los métodos de detección de anomalías más usados.",
+    "fuente": "Wikipedia · Isolation forest",
+    "url": "https://en.wikipedia.org/wiki/Isolation_forest"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Un mapa de puntos que cerró una fuente",
+    "texto": "En 1854, durante un brote de cólera en Londres, el médico John Snow marcó en un mapa las casas con muertes y vio que se agrupaban alrededor de una fuente de Broad Street. Convenció a las autoridades de quitar la manivela de la bomba y el brote remitió. Agrupar datos en el espacio para descubrir una causa es una de las primeras aplicaciones del análisis no supervisado.",
+    "fuente": "Wikipedia · John Snow",
+    "url": "https://es.wikipedia.org/wiki/John_Snow"
+   }
+  ],
+  "ud05-redes-neuronales/ud05-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "El perceptrón, la máquina que iba a caminar y hablar",
+    "texto": "En 1958 Frank Rosenblatt presentó el perceptrón, una neurona artificial que aprendía a distinguir formas, construida con hardware propio. La prensa llegó a anunciar una máquina que caminaría, hablaría y sería consciente. En 1969 Minsky y Papert demostraron que un perceptrón de una capa no puede aprender ni el XOR, y las redes neuronales cayeron en el olvido durante años.",
+    "fuente": "Wikipedia · Perceptrón",
+    "url": "https://es.wikipedia.org/wiki/Perceptr%C3%B3n"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "El año en que las redes convolucionales ganaron",
+    "texto": "En 2012 la red convolucional AlexNet, de Alex Krizhevsky, Ilya Sutskever y Geoffrey Hinton, ganó el concurso ImageNet de reconocimiento de imágenes con un error mucho menor que el segundo clasificado. La entrenaron con dos tarjetas gráficas. Aquel resultado puso en marcha la ola del aprendizaje profundo que llega hasta los modelos actuales.",
+    "fuente": "Wikipedia · AlexNet",
+    "url": "https://en.wikipedia.org/wiki/AlexNet"
+   }
+  ],
+  "ud06-calidad/ud06-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "No hay algoritmo que gane siempre",
+    "texto": "Los teoremas *no free lunch* de David Wolpert y William Macready (1997) demuestran que, promediando sobre todos los problemas posibles, ningún algoritmo de optimización es mejor que otro. En la práctica significa que no existe el mejor modelo en general: hay que probar y medir con los datos de cada problema.",
+    "fuente": "Wikipedia · No free lunch theorem",
+    "url": "https://en.wikipedia.org/wiki/No_free_lunch_theorem"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "La gripe que Google veía doble",
+    "texto": "Google Flu Trends estimaba la gripe a partir de las búsquedas en internet. En la temporada 2012-2013 llegó a predecir casi el doble de visitas médicas que las que registraron las autoridades sanitarias de Estados Unidos. El modelo se había ajustado a correlaciones casuales y no generalizó cuando cambiaron los hábitos de búsqueda. Google cerró el servicio en 2015.",
+    "fuente": "Wikipedia · Google Flu Trends",
+    "url": "https://en.wikipedia.org/wiki/Google_Flu_Trends"
+   }
+  ]
+ },
+ "programacion-ia": {
+  "ud01-lenguajes/ud01-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "Python se llama así por un programa de humor",
+    "texto": "Guido van Rossum empezó a escribir Python en las navidades de 1989 y publicó la primera versión en 1991. El nombre no viene de la serpiente, sino de Monty Python's Flying Circus, la serie de humor británica de la que era aficionado. Por eso en la documentación oficial abundan las referencias a sus sketches.",
+    "fuente": "Wikipedia · Python",
+    "url": "https://es.wikipedia.org/wiki/Python"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "El lenguaje que se inventó para la IA",
+    "texto": "John McCarthy, el mismo que acuñó la expresión «inteligencia artificial», creó Lisp en 1958 en el MIT pensando en la IA simbólica: listas, recursividad y programas que se manipulan a sí mismos. Durante décadas fue el lenguaje de la IA y aportó ideas como la recolección automática de basura que hoy usan Python, Java y JavaScript.",
+    "fuente": "Wikipedia · Lisp",
+    "url": "https://es.wikipedia.org/wiki/Lisp"
+   }
+  ],
+  "ud02-marcado/ud02-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "JSON no se inventó: se descubrió",
+    "texto": "Douglas Crockford popularizó JSON a principios de los años 2000 y suele decir que no lo inventó, sino que lo descubrió: es la forma de escribir objetos que JavaScript ya tenía. Se estandarizó como ECMA-404 en 2013 y hoy es el formato de casi todas las API web.",
+    "fuente": "Wikipedia · JSON",
+    "url": "https://es.wikipedia.org/wiki/JSON"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "El problema de Noruega",
+    "texto": "En la versión 1.1 de YAML, valores como `yes`, `no`, `on` u `off` se interpretan como verdadero o falso. Una lista de códigos de país con `NO` (Noruega) se convertía en `false` sin avisar. YAML 1.2 lo corrigió, pero muchas bibliotecas siguen el comportamiento antiguo, así que conviene poner comillas a los textos dudosos.",
+    "fuente": "Wikipedia · YAML",
+    "url": "https://en.wikipedia.org/wiki/YAML"
+   }
+  ],
+  "ud03-plataformas/ud03-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "Watson ganó un concurso de la tele",
+    "texto": "En febrero de 2011 el sistema Watson de IBM ganó a los dos mejores campeones de la historia del concurso estadounidense Jeopardy!, en el que hay que responder preguntas de cultura general formuladas con juegos de palabras. Después IBM convirtió Watson en una plataforma de servicios de IA en la nube para empresas.",
+    "fuente": "Wikipedia · Watson",
+    "url": "https://es.wikipedia.org/wiki/Watson_(inteligencia_artificial)"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "El asistente que envió una conversación privada",
+    "texto": "En mayo de 2018 una familia de Portland (Estados Unidos) descubrió que su altavoz con Alexa había grabado una conversación privada y la había enviado a un contacto de la agenda. Amazon explicó que el aparato había interpretado mal varias palabras como órdenes. El caso muestra los riesgos de privacidad de los asistentes que siempre escuchan.",
+    "fuente": "Wikipedia · Amazon Alexa",
+    "url": "https://en.wikipedia.org/wiki/Amazon_Alexa"
+   }
+  ],
+  "ud04-modelado-visual/ud04-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "KNIME nació en una universidad alemana",
+    "texto": "KNIME empezó a desarrollarse en 2004 en la Universidad de Constanza (Alemania) para analizar datos farmacéuticos, y se publicó como software libre en 2006. Hoy tiene miles de nodos para leer, transformar, modelar y visualizar datos sin programar, y una comunidad que comparte flujos de trabajo.",
+    "fuente": "Wikipedia · KNIME",
+    "url": "https://en.wikipedia.org/wiki/KNIME"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Un programa de estadística de 1968 vendido por más de mil millones",
+    "texto": "SPSS nació en 1968 en la Universidad de Stanford como paquete de estadística para ciencias sociales. Con los años añadió el modelado visual de datos y en 2009 IBM compró la empresa por unos 1 200 millones de dólares. Hoy forma parte de la oferta de analítica de IBM con SPSS Modeler.",
+    "fuente": "Wikipedia · SPSS",
+    "url": "https://en.wikipedia.org/wiki/SPSS"
+   }
+  ],
+  "ud05-redes-keras/ud05-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "TensorFlow fue antes un sistema interno de Google",
+    "texto": "Google usaba internamente un sistema llamado DistBelief para entrenar redes neuronales. En noviembre de 2015 publicó su sucesor, TensorFlow, como software libre. En pocos meses se convirtió en una de las bibliotecas de aprendizaje profundo más usadas del mundo.",
+    "fuente": "Wikipedia · TensorFlow",
+    "url": "https://es.wikipedia.org/wiki/TensorFlow"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Una interfaz que sobrevivió a sus motores",
+    "texto": "François Chollet publicó Keras en 2015 como una interfaz sencilla sobre otras bibliotecas como Theano. Cuando Theano dejó de mantenerse, Keras pasó a integrarse en TensorFlow, y desde Keras 3 (2023) vuelve a funcionar con varios motores: TensorFlow, JAX o PyTorch. El mismo código de red se ejecuta con cualquiera.",
+    "fuente": "Wikipedia · Keras",
+    "url": "https://en.wikipedia.org/wiki/Keras"
+   }
+  ],
+  "ud06-aplicacion/ud06-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "Un compañero que programa",
+    "texto": "GitHub presentó Copilot en junio de 2021, un asistente que propone líneas y funciones completas mientras se programa, entrenado con código público. Desde entonces los asistentes de código se han vuelto habituales, y con ellos la necesidad de revisar lo que proponen: pueden introducir errores sutiles o fallos de seguridad.",
+    "fuente": "Wikipedia · GitHub Copilot",
+    "url": "https://en.wikipedia.org/wiki/GitHub_Copilot"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "La aerolínea responsable de lo que dijo su chatbot",
+    "texto": "En febrero de 2024 un tribunal de Columbia Británica (Canadá) obligó a Air Canada a pagar a un cliente al que su chatbot había informado mal sobre un descuento. La aerolínea alegó que el chatbot era responsable de sus actos; el tribunal respondió que la empresa responde de toda la información de su web, la dé una página o un chatbot.",
+    "fuente": "American Bar Association · Moffatt v. Air Canada",
+    "url": "https://www.americanbar.org/groups/business_law/resources/business-law-today/2024-february/bc-tribunal-confirms-companies-remain-liable-information-provided-ai-chatbot/"
+   }
+  ],
+  "ud07-convergencia/ud07-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "Nueve páginas que crearon la cadena de bloques",
+    "texto": "En octubre de 2008 alguien con el seudónimo de Satoshi Nakamoto publicó un documento de nueve páginas que describía Bitcoin, un sistema de dinero electrónico sin banco central basado en una cadena de bloques. Su identidad sigue siendo desconocida, y la idea del registro encadenado se ha aplicado después a otros usos.",
+    "fuente": "Wikipedia · Bitcoin",
+    "url": "https://es.wikipedia.org/wiki/Bitcoin"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Cámaras domésticas que tumbaron medio internet",
+    "texto": "En octubre de 2016 la red de bots Mirai, formada por cientos de miles de cámaras y grabadores conectados con contraseñas de fábrica, lanzó un ataque de denegación de servicio contra el proveedor de DNS Dyn. Servicios como Twitter, Netflix o Spotify dejaron de funcionar durante horas en parte de Estados Unidos y Europa.",
+    "fuente": "Wikipedia · Mirai (malware)",
+    "url": "https://en.wikipedia.org/wiki/Mirai_(malware)"
+   }
+  ],
+  "ud08-automatizacion/ud08-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "La cuarta revolución industrial tiene fecha de nacimiento",
+    "texto": "El término Industria 4.0 se presentó en la feria de Hannover (Alemania) en 2011, como parte de una estrategia del Gobierno alemán para digitalizar la industria. Se llama así por considerarse la cuarta revolución industrial, después de la máquina de vapor, la electricidad y la informática.",
+    "fuente": "Wikipedia · Industria 4.0",
+    "url": "https://es.wikipedia.org/wiki/Industria_4.0"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Inventó la cámara digital y quebró por no apostar por ella",
+    "texto": "Un ingeniero de Kodak, Steven Sasson, construyó la primera cámara digital en 1975. La empresa, que ganaba mucho dinero con la película fotográfica, no apostó a fondo por la nueva tecnología y en 2012 se declaró en quiebra. Es el ejemplo clásico de un modelo de negocio que no se adapta a tiempo.",
+    "fuente": "Wikipedia · Kodak",
+    "url": "https://es.wikipedia.org/wiki/Kodak"
+   }
+  ]
  }
 }
