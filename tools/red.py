@@ -20,14 +20,14 @@ from practicas import PRACTICAS  # noqa: E402
 
 # Nivel de cada asignatura en el recorrido: 1 base (1.º curso), 2 refuerzo (2.º ASIR), 3 ampliación (especialización)
 NIVEL = {"gbd": 1, "redes": 1, "bbdd": 1, "digitalizacion": 2, "iaw": 2, "asgbd": 2, "sad": 2, "acceso": 2, "pro": 1, "lmsgi": 1, "devops": 3, "despliegue": 3, "integracion": 3, "incidentes": 3, "hacking": 3, "normativa": 3, "mantenimiento": 3, "bbdd-nube": 3, "redes-nube": 3,
-         "ia-aa": 3, "etl": 3, "depuracion": 3, "modelos-aa": 3, "componentes-aa": 3, "analitica": 3,
+         "ia-aa": 3, "etl": 3, "depuracion": 3, "modelos-aa": 3, "componentes-aa": 3, "analitica": 3, "modelos-ia": 3, "sistemas-aa": 3, "programacion-ia": 3,
          "curso-git": 1, "curso-docker": 1, "curso-kubernetes": 2, "pildoras": 1}
 # Webs con los mismos apuntes en valenciano (content.val con la misma estructura): sus páginas en valenciano enlazan a /val/
 VAL = {"gbd", "bbdd", "iaw", "bbdd-nube"}
 TRAD = json.loads((Path(__file__).parent / "traduccions_val.json").read_text(encoding="utf-8"))
 CORTO = {"gbd": "GBD", "redes": "PAR", "bbdd": "BBDD", "digitalizacion": "Digitalización", "iaw": "IAW", "asgbd": "ASGBD", "sad": "SAD", "acceso": "AD", "pro": "PRO", "lmsgi": "LMSGI",
          "devops": "DevOps", "despliegue": "Despliegue", "integracion": "Integración continua", "incidentes": "Incidentes", "hacking": "Hacking ético", "normativa": "Normativa", "mantenimiento": "Mantenimiento", "bbdd-nube": "BBDD nube", "redes-nube": "Redes nube",
-         "ia-aa": "IA y AA", "etl": "ETL", "depuracion": "Depuración", "modelos-aa": "Modelos AA", "componentes-aa": "Componentes AA", "analitica": "Analítica",
+         "ia-aa": "IA y AA", "etl": "ETL", "depuracion": "Depuración", "modelos-aa": "Modelos AA", "componentes-aa": "Componentes AA", "analitica": "Analítica", "modelos-ia": "Modelos IA", "sistemas-aa": "Sistemas AA", "programacion-ia": "Programación IA",
          "curso-git": "Curso de Git", "curso-docker": "Curso de Docker", "curso-kubernetes": "Curso de Kubernetes", "pildoras": "Píldoras formativas"}
 
 
@@ -96,7 +96,7 @@ datos = {
 }
 # El mapa de conocimientos (mapa.html) lleva los mismos conceptos incrustados entre dos marcas
 CLAVE_MAPA = {"digitalizacion": "dig", "devops": "dvo", "integracion": "ci", "incidentes": "inc", "hacking": "hac", "normativa": "nor", "despliegue": "des", "mantenimiento": "man", "bbdd-nube": "nub", "redes-nube": "rnu",
-              "ia-aa": "iaa", "etl": "etl", "depuracion": "dep", "modelos-aa": "mod", "componentes-aa": "cmp", "analitica": "ana",
+              "ia-aa": "iaa", "etl": "etl", "depuracion": "dep", "modelos-aa": "mod", "componentes-aa": "cmp", "analitica": "ana", "modelos-ia": "mia", "sistemas-aa": "saa", "programacion-ia": "pia",
               "curso-git": "git", "curso-docker": "dkr", "curso-kubernetes": "k8s", "pildoras": "pld"}
 mapa = Path(__file__).resolve().parent.parent / "mapa.html"
 html = mapa.read_text(encoding="utf-8")
