@@ -1706,6 +1706,146 @@ CURIOSIDADES = {
             }
         ]
     },
+    "pro": {
+        "ud01-toma-de-contacto": [
+            i(S, "El primer «Hola, mundo»",
+              "La costumbre de empezar con un programa que escribe «Hola, mundo» viene de Brian Kernighan: lo usó en 1972 en un tutorial del lenguaje B, y el libro de C de 1978 lo hizo famoso. Tu primer programa en C# sigue esa tradición.",
+              "Wikipedia · \"Hello, World!\" program", "https://en.wikipedia.org/wiki/%22Hello,_World!%22_program"),
+            i(C, "Un «bug» de verdad",
+              "El 9 de septiembre de 1947, el equipo del ordenador Harvard Mark II encontró una polilla atrapada en un relé. La pegaron en el cuaderno con la nota «primer caso real de un bicho encontrado». La palabra «bug» ya se usaba antes para los fallos, y por eso les hizo gracia.",
+              "Smithsonian · Log Book With Computer Bug", "https://www.si.edu/object/log-book-computer-bug:nmah_334663"),
+        ],
+        "ud02-estructuras-de-control": [
+            i(S, "La carta que arrinconó al goto",
+              "En 1968 Edsger Dijkstra publicó una carta titulada «Go To Statement Considered Harmful». Defendía que los saltos hacen los programas difíciles de seguir. Hoy casi todo se escribe con if, while y for.",
+              "Wikipedia · Considered harmful", "https://en.wikipedia.org/wiki/Considered_harmful"),
+            i(C, "Un if sin llaves en millones de iPhone",
+              "En 2014 Apple corrigió un fallo grave de seguridad en iOS: una línea «goto fail;» estaba repetida debajo de un if sin llaves. La segunda se ejecutaba siempre y se saltaba una comprobación de la conexión segura. Por eso conviene poner siempre las llaves.",
+              "ImperialViolet · Apple's SSL/TLS bug", "https://www.imperialviolet.org/2014/02/22/applebug.html"),
+        ],
+        "ud03-tipos-de-datos": [
+            i(S, "0,1 + 0,2 no es 0,3",
+              "En C#, 0.1 + 0.2 con double da 0.30000000000000004. No es un fallo del lenguaje: esos números no se pueden escribir de forma exacta en binario. Hay una web dedicada solo a esto, con el resultado en decenas de lenguajes.",
+              "0.30000000000000004.com", "https://0.30000000000000004.com/"),
+            i(C, "Un cohete perdido por una conversión",
+              "En 1996 el primer Ariane 5 se destruyó unos 40 segundos después de despegar. El programa intentó guardar un número de 64 bits con decimales en un entero de 16 bits, y no cabía. El código venía del Ariane 4, donde ese valor nunca era tan grande.",
+              "Wikipedia · Ariane flight V88", "https://en.wikipedia.org/wiki/Ariane_flight_V88"),
+        ],
+        "ud04-arrays-y-cadenas": [
+            i(S, "¿Por qué se empieza a contar en cero?",
+              "Dijkstra lo explicó en 1982 en una nota manuscrita: si un intervalo incluye el principio y excluye el final, al empezar en 0 los índices de N elementos cumplen 0 ≤ i < N. Es justo la condición que escribes en el for.",
+              "E. W. Dijkstra · Why numbering should start at zero", "https://www.cs.utexas.edu/~EWD/transcriptions/EWD08xx/EWD831.html"),
+            i(C, "Heartbleed: leer más allá del final",
+              "En 2014 se descubrió que OpenSSL, la biblioteca que protege buena parte de la web, no comprobaba la longitud que le pedían y devolvía memoria de más, a veces con contraseñas. En C# un array no te deja: salta IndexOutOfRangeException.",
+              "OWASP · Heartbleed Bug", "https://owasp.org/www-community/vulnerabilities/Heartbleed_Bug"),
+        ],
+        "ud05-funciones": [
+            i(S, "Un juego que duraría más que el universo",
+              "El matemático Édouard Lucas presentó las Torres de Hanói en 1883. Con recursividad se resuelven en pocas líneas, pero 64 discos piden 2⁶⁴ − 1 movimientos: a uno por segundo, unos 585 000 millones de años.",
+              "MacTutor · The Towers of Hanoi", "https://mathshistory.st-andrews.ac.uk/Extras/Hanoi/"),
+            i(C, "Dos programas que no hablaban la misma unidad",
+              "En 1999 la NASA perdió la sonda Mars Climate Orbiter: un programa entregaba los datos en unidades inglesas y otro los leía como si fueran métricas. Una función debe dejar claro qué recibe y qué devuelve, también las unidades.",
+              "NASA · The Mars Climate Orbiter Mishap", "https://sma.nasa.gov/docs/default-source/safety-messages/safetymessage-2009-08-01-themarsclimateorbitermishap.pdf"),
+        ],
+        "ud06-poo": [
+            i(S, "Los objetos nacieron para hacer simulaciones",
+              "Las clases, los objetos y la herencia aparecieron en Simula 67, creado en Noruega por Ole-Johan Dahl y Kristen Nygaard para simular sistemas reales. Ambos recibieron el premio Turing.",
+              "Wikipedia · Simula", "https://en.wikipedia.org/wiki/Simula"),
+            i(C, "Reutilizar código sin conocerlo",
+              "En 2012 la empresa Knight Capital perdió unos 440 millones de dólares en 45 minutos. Una actualización incompleta despertó un código antiguo que seguía en un servidor y que empezó a comprar y vender sin control.",
+              "Fortune · Why Knight lost $440 million in 45 minutes", "https://fortune.com/2012/08/02/why-knight-lost-440-million-in-45-minutes/"),
+        ],
+        "ud07-memoria-y-funcional": [
+            i(S, "La calculadora que trabajaba con una pila",
+              "La HP-35, de 1972, fue la primera calculadora científica de bolsillo y no tenía tecla «=». Usaba una pila: para sumar tecleabas los dos números y después el signo +, que sacaba los dos y dejaba el resultado.",
+              "Wikipedia · HP-35", "https://en.wikipedia.org/wiki/HP-35"),
+            i(C, "Bloquear una web llenando un diccionario",
+              "En 2011 dos investigadores demostraron que se podía dejar sin servicio una web enviándole claves preparadas para chocar en su tabla hash: el diccionario se volvía lentísimo. Microsoft publicó un parche urgente para ASP.NET esa misma semana.",
+              "SANS · Hash collisions vulnerability in web servers", "https://isc.sans.edu/diary/12286"),
+        ],
+        "ud08-ficheros": [
+            i(S, "Una máquina de escribir dentro de tus ficheros",
+              "Windows termina cada línea con dos caracteres (CR y LF) y Linux con uno (LF). La pareja viene de los teletipos: uno devolvía el carro al principio y el otro avanzaba el papel.",
+              "Coding Horror · The Great Newline Schism", "https://blog.codinghorror.com/the-great-newline-schism"),
+            i(C, "Toy Story 2 se salvó por una copia en casa",
+              "Durante la producción, una orden de borrado eliminó casi toda la película de los servidores de Pixar, y las copias de seguridad no funcionaban bien. La salvó una trabajadora que tenía una copia en el ordenador de su casa.",
+              "The Next Web · How Pixar's Toy Story 2 was deleted twice", "https://thenextweb.com/media/2012/05/21/how-pixars-toy-story-2-was-deleted-twice-once-by-technology-and-again-for-its-own-good/amp/"),
+        ],
+        "ud09-bibliotecas-y-winforms": [
+            i(S, "El día que se acaban los segundos",
+              "Muchos sistemas cuentan el tiempo en segundos desde el 1 de enero de 1970. Si lo guardan en un entero de 32 bits, el contador se desborda el 19 de enero de 2038 y salta a 1901.",
+              "Columbia University · Y2038", "https://www.cs.columbia.edu/~smb/blog/2020-01/2020-01-19.html"),
+            i(C, "Una expresión regular tumbó media web",
+              "El 2 de julio de 2019 Cloudflare activó una regla con una expresión regular mal pensada. Agotó la CPU de sus servidores en todo el mundo y dejó caídas miles de webs durante casi media hora.",
+              "Cloudflare · Details of the outage on July 2, 2019", "https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019"),
+        ],
+        "ud10-serializacion": [
+            i(S, "JSON, prohibido para hacer el mal",
+              "La licencia que Douglas Crockford escribió para JSON incluye la frase «el software se usará para el Bien, no para el Mal». Parece una broma, pero algunas distribuciones de software libre la rechazan porque limita el uso.",
+              "SPDX · JSON License", "https://spdx.org/licenses/JSON"),
+            i(C, "Microsoft retiró su propio serializador",
+              "BinaryFormatter sirvió durante años para guardar objetos en .NET, pero abrir un fichero manipulado podía ejecutar código ajeno. Desde .NET 9 ya no se incluye. Deserializar datos que no controlas es peligroso.",
+              "Microsoft · BinaryFormatter removed from .NET 9", "https://devblogs.microsoft.com/dotnet/binaryformatter-removed-from-dotnet-9"),
+        ],
+        "ud11-bases-de-datos": [
+            i(S, "MySQL y MariaDB son dos hermanas",
+              "Michael Widenius llamó a MySQL como a su hija My. Cuando creó una versión alternativa, la llamó MariaDB por su otra hija, Maria.",
+              "MariaDB · Why is the software called MariaDB?", "https://mariadb.com/kb/en/why-is-the-software-called-mariadb/"),
+            i(C, "400 000 libras por una consulta mal hecha",
+              "En 2015 unos atacantes robaron datos de más de 150 000 clientes de la operadora TalkTalk con inyección SQL en unas páginas antiguas. El regulador británico la multó con 400 000 libras. Se evita con consultas con parámetros.",
+              "Wikipedia · 2015 TalkTalk data breach", "https://en.wikipedia.org/wiki/2015_TalkTalk_data_breach"),
+        ],
+    },
+    "lmsgi": {
+        "ud01-introduccion": [
+            i(S, "GML son tres apellidos",
+              "El primer lenguaje de marcas de IBM se llamó GML, de Generalized Markup Language. Las letras también son las iniciales de sus autores: Goldfarb, Mosher y Lorie. De GML salió SGML, y de ahí HTML y XML.",
+              "Wikipedia · IBM Generalized Markup Language", "https://en.wikipedia.org/wiki/IBM_Generalized_Markup_Language"),
+            i(C, "Un carácter que bloqueaba el iPhone",
+              "En febrero de 2018, recibir un mensaje con cierto carácter del idioma telugu cerraba las aplicaciones de iPhone y Mac. El sistema no sabía dibujar esa combinación de Unicode. Apple tuvo que publicar una actualización.",
+              "MacRumors · Apple releases iOS 11.2.6", "https://www.macrumors.com/2018/02/19/apple-releases-ios-11-2-6/"),
+        ],
+        "ud02-html": [
+            i(S, "La primera web sigue publicada",
+              "El CERN conserva en internet la primera página web, creada por Tim Berners-Lee. Mira su código fuente: ya hay títulos, enlaces y listas como los que escribes tú.",
+              "CERN · Restoring the first website", "https://first-website.web.cern.ch"),
+            i(C, "Pedir una pizza sin ver la pantalla",
+              "Guillermo Robles, una persona ciega, denunció a Domino's porque su lector de pantalla no podía usar la web para hacer un pedido. En 2019 el Tribunal Supremo de Estados Unidos rechazó el recurso de la empresa y el caso siguió adelante. La accesibilidad también es una obligación legal.",
+              "CNBC · Domino's y el Tribunal Supremo", "https://www.cnbc.com/2019/10/07/dominos-supreme-court.html"),
+        ],
+        "ud03-css": [
+            i(S, "CSS empezó como un mensaje de correo",
+              "Håkon Wium Lie propuso las hojas de estilo en cascada el 10 de octubre de 1994, cuando la web casi no tenía forma de cambiar colores ni letras. La propuesta original todavía se puede leer.",
+              "W3C · Cascading HTML style sheets, a proposal", "https://www.w3.org/People/howcome/p/cascade.html"),
+            i(C, "Un mismo HTML, cientos de diseños",
+              "En 2003 Dave Shea creó CSS Zen Garden: todos sus diseños comparten el mismo HTML y solo cambia el CSS. Convenció a muchos profesionales de separar contenido y aspecto. Ábrelo y prueba varios diseños.",
+              "CSS Zen Garden", "https://csszengarden.com/"),
+        ],
+        "ud04-xml": [
+            i(S, "Tus trabajos de Word son XML",
+              "Un fichero .docx es un ZIP con documentos XML dentro. Haz una copia, cambia la extensión a .zip, ábrela y busca word/document.xml: verás tu texto entre etiquetas.",
+              "FileFormat · What is a DOCX file?", "https://docs.fileformat.com/word-processing/docx"),
+            i(C, "El ataque de los mil millones de risas",
+              "Un XML de menos de 1 KB puede ocupar casi 3 GB de memoria: define una entidad con «lol» y otras que la repiten diez veces cada una, una dentro de otra. Por eso muchos programas desactivan las DTD en los ficheros que reciben.",
+              "Wikipedia · Billion laughs attack", "https://en.wikipedia.org/wiki/Billion_laughs_attack"),
+        ],
+        "ud05-javascript": [
+            i(S, "Diez días de mayo de 1995",
+              "Brendan Eich escribió el prototipo de JavaScript en diez días para el navegador Netscape. Se llamó Mocha y después LiveScript. El nombre final fue marketing: Java estaba de moda, pero son lenguajes distintos.",
+              "IEEE Computer Society · JavaScript: designing a language in 10 days", "https://www.computer.org/publications/tech-news/computing-conversations/javascript-designing-a-language-in-10-days"),
+            i(C, "Once líneas que rompieron internet",
+              "En marzo de 2016 un programador retiró del repositorio npm su paquete left-pad, que solo añadía espacios a la izquierda de un texto. Miles de proyectos dependían de él, directa o indirectamente, y dejaron de funcionar.",
+              "Wikipedia · npm left-pad incident", "https://en.wikipedia.org/wiki/Npm_left-pad_incident"),
+        ],
+        "ud06-php": [
+            i(S, "PHP nació para un currículum",
+              "Rasmus Lerdorf creó PHP para saber cuánta gente visitaba su currículum en la web. Las siglas eran Personal Home Page. Hoy significan PHP: Hypertext Preprocessor.",
+              "php.net · History of PHP", "https://www.php.net/manual/en/history.php.php"),
+            i(C, "Alguien intentó colar una puerta trasera en PHP",
+              "En marzo de 2021 aparecieron dos cambios maliciosos en el código oficial de PHP, firmados con el nombre de sus propios autores. Se detectaron en pocas horas, antes de publicarse, y el proyecto trasladó su código a GitHub.",
+              "WeLiveSecurity · Backdoor added to PHP source code", "https://welivesecurity.com/2021/03/30/backdoor-php-source-code-git-server-breach"),
+        ],
+    },
 }
 
 # Carpeta del repositorio de cada asignatura y su carpeta de contenido en castellano
@@ -1725,6 +1865,7 @@ REPOS = {
     "modelos-aa": ("Modelos-AA", "content.es"),
     "componentes-aa": ("Componentes-AA", "content.es"),
     "analitica": ("Analitica-Datos", "content.es"),
+    "pro": ("Programacion", "content.es"), "lmsgi": ("LM", "content.es"),
 }
 
 
@@ -1741,6 +1882,15 @@ def pagina(contenido, unidad):
 def main():
     aqui = os.path.dirname(os.path.abspath(__file__))
     base = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(aqui))
+    # Claves ya publicadas: si una web no está clonada, se conserva la página que tenía cada unidad
+    previo, ajenas = {}, {}
+    salida = os.path.join(aqui, "fp_curiosidades.json")
+    if os.path.exists(salida):
+        with open(salida, encoding="utf-8") as f:
+            anterior = json.load(f)
+        previo = {(sid, k.split("/")[0]): k for sid, ps in anterior.items() for k in ps}
+        # Las webs cuyas cajas se escriben en su propio repositorio no están en CURIOSIDADES: se mantienen
+        ajenas = {sid: ps for sid, ps in anterior.items() if sid not in CURIOSIDADES}
     todo = {}
     for sid, unidades in CURIOSIDADES.items():
         repo, cont = REPOS[sid]
@@ -1748,7 +1898,7 @@ def main():
         paginas = {}
         for u, items in unidades.items():
             assert len(items) % 2 == 0 and [x["tipo"] for x in items] == [S, C] * (len(items) // 2), (sid, u)
-            clave = pagina(os.path.join(raiz, cont), u) if raiz else u
+            clave = pagina(os.path.join(raiz, cont), u) if raiz else previo.get((sid, u), u)
             paginas[clave] = items
         todo[sid] = paginas
         if raiz:
@@ -1756,6 +1906,7 @@ def main():
             with open(os.path.join(raiz, "data", "fp_curiosidades.json"), "w", encoding="utf-8") as f:
                 json.dump({"paginas": paginas}, f, ensure_ascii=False, indent=1)
             print(f"{repo}: {len(paginas)} unidades")
+    todo.update(ajenas)
     with open(os.path.join(aqui, "fp_curiosidades.json"), "w", encoding="utf-8") as f:
         json.dump(todo, f, ensure_ascii=False, indent=1)
     # Para la portada del portal: cada caja con su asignatura y el enlace a la página donde aparece
