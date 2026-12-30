@@ -21,6 +21,12 @@ ASIGNATURAS = {
         "resumen": "Medios y modelos de red, cableado y wifi, direccionamiento IPv4 e IPv6, conmutadores y STP, routers, VLAN, RIP y OSPF, y NAT.",
         "temas": ["Direccionamiento IP", "Conmutadores", "VLAN", "Enrutamiento", "NAT"],
     },
+    "sri": {
+        "nombre": "Servicios de red e Internet", "codigo": "0375", "curso": "2.º ASIR", "horas": "120 h",
+        "web": GH + "SRI/",
+        "resumen": "DHCP, DNS, servidores web con HTTPS, transferencia de archivos, correo, mensajería, listas, audio, vídeo y videoconferencia, con el proyecto Ona Marjal.",
+        "temas": ["DHCP y DNS", "Web y HTTPS", "Correo", "Streaming"],
+    },
     "asgbd": {
         "nombre": "Administración de sistemas gestores de bases de datos", "codigo": "0377", "curso": "2.º ASIR", "horas": "2 h/semana",
         "web": GH + "ASGBD/",
@@ -50,6 +56,12 @@ ASIGNATURAS = {
         "web": GH + "Digitalizacion/",
         "resumen": "Transformación digital de los sectores productivos y tecnologías habilitadoras.",
         "temas": ["Transformación digital", "Nube", "Datos"],
+    },
+    "sostenibilidad": {
+        "nombre": "Sostenibilidad aplicada al sistema productivo", "codigo": "1708", "curso": "2.º DAM, DAW y ASIR", "horas": "",
+        "web": GH + "Sostenibilidad/",
+        "resumen": "Criterios ASG, ODS, economía circular y huella de carbono aplicados a la informática, con el proyecto Marjal Digital.",
+        "temas": ["ASG y ODS", "Economía circular", "Huella de carbono"],
     },
     "despliegue": {
         "nombre": "Despliegue de plataformas de ejecución de contenedores", "codigo": "5166", "curso": "Curso de especialización", "horas": "120 h",
@@ -212,13 +224,13 @@ ASIGNATURAS = {
 CICLOS = [
     {"id": "asir", "sigla": "ASIR", "icono": "🖥️", "color": "#2f6fb2",
      "nombre": "Administración de Sistemas Informáticos en Red", "tipo": "Ciclo de grado superior",
-     "grupos": [("1.º curso", ["redes", "gbd", "lmsgi"]), ("2.º curso", ["iaw", "asgbd", "sad", "digitalizacion"])]},
+     "grupos": [("1.º curso", ["redes", "gbd", "lmsgi"]), ("2.º curso", ["sri", "iaw", "asgbd", "sad", "digitalizacion", "sostenibilidad"])]},
     {"id": "dam", "sigla": "DAM", "icono": "💻", "color": "#8a4fb8",
      "nombre": "Desarrollo de Aplicaciones Multiplataforma", "tipo": "Ciclo de grado superior",
-     "grupos": [("1.º curso", ["bbdd", "pro", "lmsgi"]), ("2.º curso", ["acceso", "digitalizacion"])]},
+     "grupos": [("1.º curso", ["bbdd", "pro", "lmsgi"]), ("2.º curso", ["acceso", "digitalizacion", "sostenibilidad"])]},
     {"id": "daw", "sigla": "DAW", "icono": "🌐", "color": "#c46a1b",
      "nombre": "Desarrollo de Aplicaciones Web", "tipo": "Ciclo de grado superior",
-     "grupos": [("1.º curso", ["bbdd", "pro", "lmsgi"]), ("2.º curso", ["digitalizacion"])]},
+     "grupos": [("1.º curso", ["bbdd", "pro", "lmsgi"]), ("2.º curso", ["digitalizacion", "sostenibilidad"])]},
     {"id": "especializacion", "sigla": "Especialización", "icono": "🐳", "color": "#1f8a70",
      "nombre": "Cursos de especialización de FP", "tipo": "Grado superior · tras ASIR, DAM o DAW",
      "grupos": [("Ciberseguridad en entornos de las tecnologías de la información (RD 479/2020)", ["incidentes", "hacking", "normativa"]),
@@ -294,6 +306,8 @@ CONCEPTOS = [
         ("acceso", "ud02-conectores/ud02-teoria/#6-modificar-datos-preparedstatement", "UD02 · PreparedStatement frente a la inyección SQL"),
         ("redes-nube", "ud07-seguridad-perimetral/ud07-teoria/#3-waf-el-cortafuegos-de-aplicaciones-web", "UD07 · WAF y OWASP CRS")]),
     ("Servidores web, HTTPS y proxy inverso", "Un punto de entrada con TLS que reparte las peticiones entre aplicaciones.", [
+        ("sri", "ud03-web/ud03-teoria/#4-sitios-virtuales", "UD03 · Sitios virtuales con Apache"),
+        ("sri", "ud03-web/ud03-teoria/#6-https-certificados-y-cifrado", "UD03 · Certificados y HTTPS"),
         ("sad", "ud03/ud03-teoria/#7-protocolos-seguros-tls-https-y-acme", "UD03 · TLS, HTTPS y ACME"),
         ("iaw", "ud01-servidores-web/ud01-teoria/#5-apache-en-debian-ce-ra1c", "UD01 · Apache y hosts virtuales"),
         ("iaw", "ud04-implantacion-cms/ud04-teoria/#9-publicación-ce-ra2h", "UD04 · Apache como proxy inverso de WordPress"),
@@ -346,6 +360,8 @@ CONCEPTOS = [
         ("curso-docker", "ud05-datos/ud05-teoria/#3-volúmenes", "UD05 · Volúmenes y montajes"),
         ("curso-kubernetes", "ud06-almacenamiento/ud06-teoria/#2-pv-pvc-y-storageclass", "UD06 · PV, PVC y StatefulSet")]),
     ("Criptografía y borrado seguro", "Cifrar para proteger y destruir la clave para borrar.", [
+        ("sri", "ud05-correo/ud05-teoria/#7-cifrar-el-camino-y-la-carta", "UD05 · Firmar y cifrar el correo"),
+        ("sostenibilidad", "ud05-actividad-sostenible/ud05-teoria/#51-borrar-de-verdad", "UD05 · Borrar los discos antes de retirarlos"),
         ("incidentes", "ud03-investigacion/ud03-teoria/#2-recoger-evidencias-orden-de-volatilidad", "UD03 · Hashes y cadena de custodia"),
         ("sad", "ud03/", "UD03 · Criptografía"),
         ("iaw", "ud01-servidores-web/ud01-teoria/#82-https", "UD01 · HTTPS con mkcert y Let's Encrypt"),
@@ -397,6 +413,21 @@ CONCEPTOS = [
         ('despliegue', 'ud04-redes-almacenamiento/', 'UD04 · Redes y almacenamiento en Kubernetes'),
         ("redes-nube", "ud01-redes-virtuales/ud01-teoria/#2-la-vpc-y-su-rango-de-direcciones", "UD01 · La VPC y su plan de direcciones"),
         ("redes-nube", "ud06-redes-hibridas/ud06-teoria/#1-enrutamiento-estático-y-dinámico", "UD06 · OSPF y BGP con la nube")]),
+    ("DNS y DHCP", "Cómo consigue un equipo su dirección y cómo se convierte un nombre en una dirección.", [
+        ("redes", "ud04-routers/ud04-teoria/#8-el-router-como-servidor-dhcp", "UD04 · El router como servidor DHCP"),
+        ("sri", "ud01-dhcp/ud01-teoria/#2-cómo-se-consigue-una-dirección", "UD01 · Los cuatro mensajes de DHCP"),
+        ("sri", "ud02-dns/ud02-teoria/#3-cómo-se-resuelve-un-nombre", "UD02 · Cómo se resuelve un nombre"),
+        ("sri", "ud02-dns/ud02-teoria/#5-zonas-y-registros", "UD02 · Zonas y registros en BIND"),
+        ("redes-nube", "ud02-dns/ud02-teoria/#3-zonas-públicas-y-privadas", "UD02 · Zonas públicas y privadas en la nube"),
+    ]),
+    ("Correo, mensajería y streaming", "Los servicios con los que una organización se comunica: correo, chat, listas, radio, vídeo y videoconferencia.", [
+        ("sri", "ud05-correo/ud05-teoria/#1-el-camino-de-un-mensaje", "UD05 · El camino de un mensaje"),
+        ("sri", "ud05-correo/ud05-teoria/#6-demostrar-que-el-correo-es-tuyo", "UD05 · SPF, DKIM y DMARC"),
+        ("sri", "ud06-mensajeria/ud06-teoria/#1-tres-maneras-de-comunicarse", "UD06 · Chat, noticias y listas"),
+        ("sri", "ud07-audio/ud07-teoria/#3-icecast-el-servidor", "UD07 · Una radio con Icecast"),
+        ("sri", "ud08-video/ud08-teoria/#3-un-servidor-de-vídeo-con-nginx", "UD08 · Vídeo en directo con nginx"),
+        ("sri", "ud08-video/ud08-teoria/#6-videoconferencia", "UD08 · Videoconferencia"),
+    ]),
     ("Cortafuegos y segmentación de red", "Del cortafuegos perimetral a las políticas de red entre contenedores.", [
         ("hacking", "ud04-postexplotacion/ud04-teoria/#4-pivotaje", "UD04 · Pivotaje y segmentación"),
         ("incidentes", "ud03-investigacion/ud03-teoria/#5-contención", "UD03 · Aislar un equipo comprometido"),
@@ -515,6 +546,7 @@ CONCEPTOS = [
         ("redes-nube", "ud04-balanceo-escalado/ud04-teoria/#1-tipos-de-balanceador", "UD04 · Balanceadores de aplicación y de red"),
         ("redes-nube", "ud04-balanceo-escalado/ud04-teoria/#4-la-caché-perimetral-cdn", "UD04 · Caché perimetral (CDN)")]),
     ("SSH y acceso remoto seguro", "Entrar en un servidor sin contraseñas, con claves, y cerrar la puerta a los intentos de fuerza bruta.", [
+        ("sri", "ud04-archivos/ud04-teoria/#6-transferencias-seguras", "UD04 · SFTP con usuarios enjaulados"),
         ("hacking", "ud04-postexplotacion/ud04-teoria/#1-administración-remota-desde-la-línea-de-comandos", "UD04 · Administración remota y su abuso"),
         ("sad", "ud06/ud06-teoria/#9-acceso-remoto-seguro-y-aaa", "UD06 · Acceso remoto seguro y AAA"),
         ("sad", "ud04/ud04-practicas/#práctica-43--ssh-seguro-y-fail2ban", "UD04 · SSH seguro y Fail2ban"),
@@ -531,6 +563,7 @@ CONCEPTOS = [
         ("redes-nube", "ud06-redes-hibridas/ud06-teoria/#2-vpn-de-sitio-a-sitio-con-ipsec", "UD06 · VPN de sitio a sitio con IPsec"),
         ("redes-nube", "ud06-redes-hibridas/ud06-teoria/#3-vpn-de-punto-a-sitio", "UD06 · VPN de punto a sitio")]),
     ("Autenticación y MFA", "Demostrar quién eres: contraseñas, segundo factor y autenticación centralizada.", [
+        ("sri", "ud03-web/ud03-teoria/#5-autenticación-y-control-de-acceso", "UD03 · Autenticación en Apache"),
         ("hacking", "ud05-web/ud05-teoria/#2-autenticación-y-sesiones", "UD05 · Autenticación web y sus debilidades"),
         ("incidentes", "ud01-prevencion/ud01-teoria/#4-el-factor-humano-y-la-ingeniería-social", "UD01 · Phishing y fatiga de MFA"),
         ("gbd", "tema1-introduccion/teoria/#71-control-de-acceso-autenticación-y-cifrado", "Tema 1 · Control de acceso y autenticación"),
@@ -543,6 +576,7 @@ CONCEPTOS = [
         ("integracion", "ud01-repositorios/ud01-teoria/#4-autenticación-y-autorización-de-las-integraciones", "UD01 · Tokens y claves de las integraciones"),
         ("analitica", "ud01-plataforma/ud01-teoria/#3-usuarios-autenticación-y-proyectos", "UD01 · Usuarios y proyectos en JupyterHub")]),
     ("Registros (logs) y auditoría", "Qué ha pasado, cuándo y quién: leer, centralizar y conservar los registros.", [
+        ("sri", "ud03-web/ud03-teoria/#7-vigilar-el-servicio", "UD03 · Leer los registros de Apache"),
         ("incidentes", "ud03-investigacion/ud03-teoria/#3-analizar-las-evidencias", "UD03 · Analizar registros y reconstruir la línea temporal"),
         ("iaw", "ud01-servidores-web/ud01-ejemplos/#ejemplo-18--leer-una-línea-del-registro-de-errores", "UD01 · Leer el registro de errores"),
         ("iaw", "ud07-ofimatica-web/ud07-ejemplos/#ejemplo-711--buscar-en-el-registro-de-auditoría", "UD07 · Buscar en el registro de auditoría"),
@@ -630,6 +664,13 @@ CONCEPTOS = [
         ("integracion", "ud04-artefactos/ud04-teoria/#5-ciclo-de-vida-de-la-infraestructura", "UD04 · Ciclo de vida de la infraestructura"),
         ("bbdd-nube", "guia/entorno/#3-infraestructura-como-código-con-opentofu", "Entorno · Infraestructura como código con OpenTofu"),
         ("redes-nube", "ud01-redes-virtuales/ud01-teoria/#6-la-red-como-código", "UD01 · La red como código con OpenTofu")]),
+    ("Informática sostenible", "Gastar menos energía y alargar la vida de los equipos: medir, optimizar y retirar bien.", [
+        ("sostenibilidad", "ud04-economia-circular/ud04-teoria/#4-el-ciclo-de-vida-de-un-producto", "UD04 · El ciclo de vida de un producto"),
+        ("sostenibilidad", "ud04-economia-circular/ud04-teoria/#6-ecodiseño-de-software", "UD04 · Ecodiseño de software"),
+        ("sostenibilidad", "ud05-actividad-sostenible/ud05-teoria/#2-medir-la-huella-de-carbono", "UD05 · Medir la huella de carbono"),
+        ("sostenibilidad", "ud05-actividad-sostenible/ud05-teoria/#3-reducir-en-la-sala-de-servidores", "UD05 · Reducir en la sala de servidores"),
+        ("mantenimiento", "ud05-terminacion/", "UD05 · Retirar un servicio"),
+    ]),
     ("Inteligencia artificial y aprendizaje automático", "De qué es la IA a entrenar, evaluar y poner en servicio modelos con datos reales.", [
         ("ia-aa", "ud04-ia-debil-y-fuerte/ud04-teoria/#4-el-aprendizaje-automático-dentro-de-la-ia", "UD04 · El aprendizaje automático dentro de la IA"),
         ("ia-aa", "ud05-tipos-de-aprendizaje/ud05-teoria/#3-aprendizaje-supervisado", "UD05 · Aprendizaje supervisado"),

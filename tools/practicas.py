@@ -384,3 +384,32 @@ for _c, _ps in {
     'Integración y entrega continuas (CI/CD)': [('curso-git', 'ud06-equipo/ud06-practicas/#reto-66--main-protegida', 'Reto 6.6 · main protegida con un ruleset')],
 }.items():
     PRACTICAS.setdefault(_c, []).extend(_ps)
+
+# Sostenibilidad aplicada al sistema productivo
+for _c, _ps in {
+    'Criptografía y borrado seguro': [('sostenibilidad', 'ud05-actividad-sostenible/ud05-practicas/#práctica-53--jubilar-equipos-sin-dejar-rastro', 'Práctica 5.3 · Jubilar equipos sin dejar rastro')],
+    'Informática sostenible': [('sostenibilidad', 'ud04-economia-circular/ud04-practicas/#práctica-43--adelgaza-una-web', 'Práctica 4.3 · Adelgaza una web'),
+                               ('sostenibilidad', 'ud05-actividad-sostenible/ud05-practicas/#práctica-51--la-huella-de-una-empresa', 'Práctica 5.1 · La huella de una empresa'),
+                               ('sostenibilidad', 'ud05-actividad-sostenible/ud05-practicas/#práctica-52--código-que-gasta-menos', 'Práctica 5.2 · Código que gasta menos')],
+}.items():
+    PRACTICAS.setdefault(_c, []).extend(_ps)
+
+# Servicios de red e Internet
+for _c, _ps in {
+    'DNS y DHCP': [('sri', 'ud01-dhcp/ud01-practicas/#práctica-11--escuchar-la-conversación', 'Práctica 1.1 · Escuchar la conversación'),
+                ('sri', 'ud01-dhcp/ud01-practicas/#práctica-12--tu-primer-servidor-dhcp', 'Práctica 1.2 · Tu primer servidor DHCP'),
+                ('sri', 'ud02-dns/ud02-practicas/#práctica-21--seguir-la-pista-de-un-nombre', 'Práctica 2.1 · Seguir la pista de un nombre'),
+                ('sri', 'ud02-dns/ud02-practicas/#práctica-23--la-zona-de-la-emisora', 'Práctica 2.3 · La zona de la emisora'),
+                ('redes-nube', 'ud02-dns/ud02-practicas/#práctica-21--la-zona-privada-taquillainternal', 'Práctica 2.1 · La zona privada taquilla.internal')],
+    'Correo, mensajería y streaming': [('sri', 'ud05-correo/ud05-practicas/#práctica-54--que-nadie-use-nuestro-nombre', 'Práctica 5.4 · Que nadie use nuestro nombre'),
+                ('sri', 'ud06-mensajeria/ud06-practicas/#práctica-61--el-chat-de-la-redacción', 'Práctica 6.1 · El chat de la redacción'),
+                ('sri', 'ud07-audio/ud07-practicas/#práctica-72--en-el-aire', 'Práctica 7.2 · En el aire'),
+                ('sri', 'ud08-video/ud08-practicas/#práctica-82--la-tele-de-la-emisora', 'Práctica 8.2 · La tele de la emisora')],
+    'Servidores web, HTTPS y proxy inverso': [('sri', 'ud03-web/ud03-practicas/#práctica-33--varias-webs-un-servidor', 'Práctica 3.3 · Varias webs, un servidor'),
+                ('sri', 'ud03-web/ud03-practicas/#práctica-35--el-candado', 'Práctica 3.5 · El candado')],
+    'Criptografía y borrado seguro': [('sri', 'ud05-correo/ud05-practicas/#práctica-55--firmado-y-cerrado', 'Práctica 5.5 · Firmado y cerrado')],
+    'SSH y acceso remoto seguro': [('sri', 'ud04-archivos/ud04-practicas/#práctica-44--nada-a-la-vista', 'Práctica 4.4 · Nada a la vista')],
+    'Autenticación y MFA': [('sri', 'ud03-web/ud03-practicas/#práctica-34--la-intranet-no-es-para-todos', 'Práctica 3.4 · La intranet no es para todos')],
+    'Registros (logs) y auditoría': [('sri', 'ud03-web/ud03-practicas/#práctica-36--quién-nos-visita', 'Práctica 3.6 · ¿Quién nos visita?')],
+}.items():
+    PRACTICAS.setdefault(_c, []).extend(_ps)

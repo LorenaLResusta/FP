@@ -103,7 +103,7 @@
             },
             {
               "nombre": "Sostenibilidad aplicada al sistema productivo",
-              "a": "",
+              "a": "sostenibilidad",
               "corto": "Sostenibilidad"
             },
             {
@@ -218,7 +218,7 @@
             },
             {
               "nombre": "Sostenibilidad aplicada al sistema productivo",
-              "a": "",
+              "a": "sostenibilidad",
               "corto": "Sostenibilidad"
             },
             {
@@ -333,7 +333,7 @@
             },
             {
               "nombre": "Servicios de red e Internet",
-              "a": "",
+              "a": "sri",
               "corto": "SRI",
               "requiere": [
                 "PAR",
@@ -342,7 +342,7 @@
             },
             {
               "nombre": "Sostenibilidad aplicada al sistema productivo",
-              "a": "",
+              "a": "sostenibilidad",
               "corto": "Sostenibilidad"
             },
             {

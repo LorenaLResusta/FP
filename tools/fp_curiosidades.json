@@ -3109,6 +3109,234 @@
    }
   ]
  },
+ "sostenibilidad": {
+  "ud01-sostenibilidad-asg/ud01-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "La definición de sostenibilidad es de 1987",
+    "texto": "La Asamblea General de la ONU encargó un informe a una comisión que dirigía Gro Harlem Brundtland, primera ministra de Noruega. Se publicó en 1987 con el título «Nuestro futuro común», y su frase sobre las generaciones futuras es la que se sigue usando hoy.",
+    "fuente": "BBVA · Qué es el informe Brundtland",
+    "url": "https://www.bbva.com/es/sostenibilidad/nuestro-futuro-comun-que-es-el-informe-brundtland-y-como-creo-los-cimientos-del-desarrollo-sostenible/"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "25 millones de multa por presumir de verde",
+    "texto": "En abril de 2025, la fiscalía de Fráncfort multó con 25 millones de euros a DWS, la gestora de fondos de Deutsche Bank, por anunciarse como líder en inversión sostenible sin que la realidad lo respaldara. Los datos ASG se comprueban.",
+    "fuente": "The Irish Times · DWS fined over greenwashing",
+    "url": "https://www.irishtimes.com/business/2025/04/02/deutsche-banks-asset-manager-fined-25mn-over-greenwashing-scandal/"
+   }
+  ],
+  "ud02-retos/ud02-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "Una fila de camiones que da la vuelta al mundo",
+    "texto": "En 2022 se generaron 62 millones de toneladas de residuos electrónicos. Caben en 1,55 millones de camiones de 40 toneladas: puestos en fila, rodearían el ecuador.",
+    "fuente": "UIT · Global E-waste Monitor 2024",
+    "url": "https://www.itu.int/en/mediacentre/pages/pr-2024-03-20-e-waste-recycling.aspx"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "El agua que bebe la nube en Huesca",
+    "texto": "Una investigación de 2025 comparó el agua industrial de Huesca antes y después de abrir un centro de datos de Amazon. El consumo había subido 62 millones de litros al año, cuando la previsión era de 36.",
+    "fuente": "El País y Pulitzer Center · El consumo de agua de la IA",
+    "url": "https://pulitzercenter.org/es/stories/descifrando-el-consumo-de-agua-de-la-ia-asi-oculta-amazon-cuanto-bebe-su-nube-en-espana"
+   }
+  ],
+  "ud03-profesion/ud03-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "Quitar 20 kB también cuenta",
+    "texto": "Danny van Kooten mantiene complementos de WordPress instalados en más de dos millones de webs. Al quitar de uno una dependencia de JavaScript de 20 kB, calculó un ahorro de unos 59.000 kg de CO₂ al mes. Es una estimación suya, pero enseña el efecto de la escala.",
+    "fuente": "Danny van Kooten · CO2 emissions on the web",
+    "url": "https://dannyvankooten.com/website-carbon-emissions/"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "El programa que sabía cuándo lo examinaban",
+    "texto": "Volkswagen instaló en unos 11 millones de coches un software que detectaba la prueba de emisiones y solo entonces contaminaba menos. Se descubrió en 2015. Alguien escribió ese código: la ética también es parte del oficio.",
+    "fuente": "Wikipedia · Volkswagen emissions scandal",
+    "url": "https://en.wikipedia.org/wiki/Volkswagen_emissions_scandal"
+   }
+  ],
+  "ud04-economia-circular/ud04-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "Medallas hechas con móviles viejos",
+    "texto": "Las medallas de Tokio 2020 salieron de 78.985 toneladas de aparatos donados, entre ellos 6,21 millones de móviles. De ahí se sacaron 32 kg de oro, 3.500 kg de plata y 2.200 kg de bronce.",
+    "fuente": "El Independiente · Las medallas de Tokio",
+    "url": "https://www.elindependiente.com/deportes/2021/07/24/las-medallas-de-tokio-78-985-toneladas-de-basura-electronica-convertidas-en-oro-plata-y-bronce/"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "El iPhone que iba más lento sin avisar",
+    "texto": "En febrero de 2020 Francia multó a Apple con 25 millones de euros. Una actualización frenaba los iPhone con la batería gastada y la empresa no lo había dicho, así que mucha gente no sabía que bastaba con cambiar la batería.",
+    "fuente": "TechCrunch · Apple fined for throttling old iPhones",
+    "url": "https://techcrunch.com/2020/02/07/apple-fined-27-million-for-throttling-old-iphones-without-telling-users"
+   }
+  ],
+  "ud05-actividad-sostenible/ud05-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "Servidores que esperan a que salga el sol",
+    "texto": "Desde 2020, Google mueve tareas que no corren prisa, como procesar vídeos, a las horas del día con más energía eólica y solar. El trabajo es el mismo, pero con menos emisiones.",
+    "fuente": "Google · Our data centers now work harder when the sun shines and wind blows",
+    "url": "https://blog.google/inside-google/infrastructure/data-centers-work-harder-sun-shines-wind-blows"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Prometer es fácil, medir es otra cosa",
+    "texto": "Microsoft se propuso ser negativa en carbono en 2030. En un solo año sus emisiones subieron un 25,1 %, de 16,2 a 20,3 millones de toneladas, por los centros de datos para IA. Lo sabemos porque publica los datos.",
+    "fuente": "The Next Web · Microsoft emissions",
+    "url": "https://thenextweb.com/news/microsoft-emissions-25-percent-ai-data-centres"
+   }
+  ],
+  "ud06-plan-sostenibilidad/ud06-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "Hay un tope a lo que te pueden preguntar",
+    "texto": "Las grandes empresas piden datos de sostenibilidad a sus proveedores. La norma voluntaria europea pone un límite: a una empresa de hasta 1.000 personas no le pueden exigir más de lo que recoge esa norma.",
+    "fuente": "BOE · DOUE-L-2026-81429",
+    "url": "https://www.boe.es/buscar/doc.php?id=DOUE-L-2026-81429"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Un millón de euros por decir «ecológico» sin pruebas",
+    "texto": "En agosto de 2025, la autoridad italiana de la competencia multó con un millón de euros a la empresa que gestiona la web de Shein en Europa, por mensajes ambientales vagos, exagerados o engañosos.",
+    "fuente": "AGCM · Nota de prensa PS12709",
+    "url": "https://en.agcm.it/en/media/press-releases/2025/8/PS12709"
+   }
+  ]
+ },
+ "sri": {
+  "ud01-dhcp/ud01-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "Antes de DHCP hubo que esperar ocho años",
+    "texto": "BOOTP se publicó en 1985 para que un equipo sin disco pudiera averiguar su dirección al arrancar, pero alguien tenía que apuntarla antes a mano. DHCP llegó en 1993 con la idea que faltaba: prestar direcciones por un tiempo.",
+    "fuente": "RFC 951 · Bootstrap Protocol",
+    "url": "https://www.rfc-editor.org/rfc/rfc951"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Un DHCP que sacaba el tráfico de la VPN",
+    "texto": "En mayo de 2024 se publicó TunnelVision (CVE-2024-3661). Un servidor DHCP malicioso usa la opción 121, la de las rutas, para que el tráfico de la víctima salga fuera de su VPN sin que se corte la conexión.",
+    "fuente": "Zscaler · CVE-2024-3661",
+    "url": "https://www.zscaler.com/es/blogs/security-research/cve-2024-3661-k-tunnelvision-exposes-vpn-bypass-vulnerability"
+   }
+  ],
+  "ud02-dns/ud02-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "El primer .com no fue de ninguna tienda",
+    "texto": "El 15 de marzo de 1985 se registró symbolics.com, de una empresa de ordenadores de Massachusetts. Es el dominio .com más antiguo.",
+    "fuente": "NBC News · El primer .com",
+    "url": "https://www.nbcnews.com/news/amp/wbna35876688"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "El día que cayeron los nombres",
+    "texto": "El 21 de octubre de 2016, un ataque con miles de cámaras y routers infectados por Mirai saturó a Dyn, que daba DNS a Twitter, Netflix y otras muchas webs. Los servidores funcionaban, pero nadie encontraba su dirección.",
+    "fuente": "Wikipedia · DDoS attacks on Dyn",
+    "url": "https://en.wikipedia.org/wiki/DDoS_attacks_on_Dyn"
+   }
+  ],
+  "ud03-web/ud03-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "Existe un código para las teteras",
+    "texto": "El 1 de abril de 1998 se publicó en broma un protocolo para controlar cafeteras. Si se le pide café a una tetera, contesta 418: «soy una tetera». La broma sigue en la documentación de HTTP.",
+    "fuente": "MDN · 418 I'm a teapot",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/418"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "El certificado raíz que caducó en 2021",
+    "texto": "El 30 de septiembre de 2021 caducó la raíz en la que se apoyaba Let's Encrypt para los equipos antiguos. Los que no tenían su almacén de certificados al día empezaron a rechazar webs que estaban bien configuradas.",
+    "fuente": "Let's Encrypt · DST Root CA X3 expiration",
+    "url": "https://letsencrypt.org/docs/dst-root-ca-x3-expiration-september-2021/"
+   }
+  ],
+  "ud04-archivos/ud04-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "FTP es más antiguo que TCP/IP",
+    "texto": "La primera versión de FTP es de abril de 1971 y la escribió Abhay Bhushan para ARPANET, años antes de que existiera TCP/IP.",
+    "fuente": "RFC 114 · A File Transfer Protocol",
+    "url": "https://www.rfc-editor.org/rfc/rfc114"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "MOVEit: el programa seguro para enviar archivos",
+    "texto": "En 2023, el grupo Cl0p aprovechó una inyección SQL en MOVEit, un programa que las empresas usaban para enviar archivos confidenciales. Afectó a más de 2000 organizaciones. El cifrado no sirve de mucho si falla la aplicación que lo rodea.",
+    "fuente": "Wikipedia · 2023 MOVEit data breach",
+    "url": "https://en.wikipedia.org/wiki/2023_MOVEit_data_breach"
+   }
+  ],
+  "ud05-correo/ud05-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "La arroba la eligió Ray Tomlinson en 1971",
+    "texto": "Necesitaba separar el nombre de la persona del nombre del ordenador, y buscó en el teclado un signo que nadie usara en su nombre. Así envió el primer correo entre dos máquinas.",
+    "fuente": "Wikipedia · Ray Tomlinson",
+    "url": "https://en.wikipedia.org/wiki/Ray_Tomlinson"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Gmail cierra la puerta a quien no se identifica",
+    "texto": "Desde el 1 de febrero de 2024, Gmail exige SPF, DKIM y DMARC a quien envía más de 5000 mensajes al día a sus usuarios. Al resto le pide al menos SPF o DKIM.",
+    "fuente": "Google · Requisitos para remitentes",
+    "url": "https://support.google.com/mail/answer/81126?hl=es"
+   }
+  ],
+  "ud06-mensajeria/ud06-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "Septiembre de 1993 no ha terminado",
+    "texto": "Cada septiembre, los estudiantes nuevos llegaban a Usenet y tardaban unas semanas en aprender las costumbres. En 1993, AOL abrió la puerta a todos sus clientes y la llegada de gente nueva ya no paró. Se conoce como el septiembre eterno.",
+    "fuente": "Wikipedia · Eternal September",
+    "url": "https://en.wikipedia.org/wiki/Eternal_September"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Dos millones de conexiones en un servidor",
+    "texto": "En enero de 2012, WhatsApp contó que un solo servidor suyo mantenía más de dos millones de conexiones a la vez, con FreeBSD y Erlang.",
+    "fuente": "Blog de WhatsApp · 1 million is so 2011",
+    "url": "https://blog.whatsapp.com/1-million-is-so-2011"
+   }
+  ],
+  "ud07-audio/ud07-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "La palabra «podcasting» nació para rellenar una frase",
+    "texto": "En febrero de 2004, el periodista Ben Hammersley buscaba en The Guardian un nombre para la radio que se descarga y propuso varios. Uno de ellos era «podcasting».",
+    "fuente": "Podnews · History of the word podcast",
+    "url": "https://podnews.net/article/history-of-word-podcast"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Un certificado caducado deja en silencio a Spotify",
+    "texto": "El 30 de mayo de 2022 caducó un certificado de Megaphone, la plataforma de pódcast de Spotify. Sus programas estuvieron horas sin poder descargarse. Nadie había atacado nada: faltó renovarlo.",
+    "fuente": "NPR · A Spotify publisher was down",
+    "url": "https://www.npr.org/2022/05/31/1102320291/a-spotify-publisher-was-down-monday-night-the-culprit-a-lapsed-security-certific"
+   }
+  ],
+  "ud08-video/ud08-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "La primera cámara web vigilaba una cafetera",
+    "texto": "En 1991, en la Universidad de Cambridge, un grupo apuntó una cámara a la cafetera para no levantarse en vano. En 1993 pasó a la web y estuvo encendida hasta agosto de 2001.",
+    "fuente": "Wikipedia · Trojan Room coffee pot",
+    "url": "https://en.wikipedia.org/wiki/Trojan_Room_coffee_pot"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Cuando cualquiera podía entrar en la clase",
+    "texto": "En la primavera de 2020, con las clases en línea recién estrenadas, el FBI avisó de intrusos que entraban en videollamadas ajenas. Pedía no publicar los enlaces, poner contraseña y usar la sala de espera.",
+    "fuente": "FBI IC3 · Aviso del 1 de abril de 2020",
+    "url": "https://www.ic3.gov/media/2020/200401.aspx"
+   }
+  ]
+ },
  "modelos-ia": {
   "ud01-sistemas-inteligentes/ud01-teoria.md": [
    {
