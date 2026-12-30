@@ -51,6 +51,12 @@ ASIGNATURAS = {
         "resumen": "Transformación digital de los sectores productivos y tecnologías habilitadoras.",
         "temas": ["Transformación digital", "Nube", "Datos"],
     },
+    "sostenibilidad": {
+        "nombre": "Sostenibilidad aplicada al sistema productivo", "codigo": "1708", "curso": "2.º DAM, DAW y ASIR", "horas": "",
+        "web": GH + "Sostenibilidad/",
+        "resumen": "Criterios ASG, ODS, economía circular y huella de carbono aplicados a la informática, con el proyecto Marjal Digital.",
+        "temas": ["ASG y ODS", "Economía circular", "Huella de carbono"],
+    },
     "despliegue": {
         "nombre": "Despliegue de plataformas de ejecución de contenedores", "codigo": "5166", "curso": "Curso de especialización", "horas": "120 h",
         "web": GH + "Despliegue-Contenedores/",
@@ -212,13 +218,13 @@ ASIGNATURAS = {
 CICLOS = [
     {"id": "asir", "sigla": "ASIR", "icono": "🖥️", "color": "#2f6fb2",
      "nombre": "Administración de Sistemas Informáticos en Red", "tipo": "Ciclo de grado superior",
-     "grupos": [("1.º curso", ["redes", "gbd", "lmsgi"]), ("2.º curso", ["iaw", "asgbd", "sad", "digitalizacion"])]},
+     "grupos": [("1.º curso", ["redes", "gbd", "lmsgi"]), ("2.º curso", ["iaw", "asgbd", "sad", "digitalizacion", "sostenibilidad"])]},
     {"id": "dam", "sigla": "DAM", "icono": "💻", "color": "#8a4fb8",
      "nombre": "Desarrollo de Aplicaciones Multiplataforma", "tipo": "Ciclo de grado superior",
-     "grupos": [("1.º curso", ["bbdd", "pro", "lmsgi"]), ("2.º curso", ["acceso", "digitalizacion"])]},
+     "grupos": [("1.º curso", ["bbdd", "pro", "lmsgi"]), ("2.º curso", ["acceso", "digitalizacion", "sostenibilidad"])]},
     {"id": "daw", "sigla": "DAW", "icono": "🌐", "color": "#c46a1b",
      "nombre": "Desarrollo de Aplicaciones Web", "tipo": "Ciclo de grado superior",
-     "grupos": [("1.º curso", ["bbdd", "pro", "lmsgi"]), ("2.º curso", ["digitalizacion"])]},
+     "grupos": [("1.º curso", ["bbdd", "pro", "lmsgi"]), ("2.º curso", ["digitalizacion", "sostenibilidad"])]},
     {"id": "especializacion", "sigla": "Especialización", "icono": "🐳", "color": "#1f8a70",
      "nombre": "Cursos de especialización de FP", "tipo": "Grado superior · tras ASIR, DAM o DAW",
      "grupos": [("Ciberseguridad en entornos de las tecnologías de la información (RD 479/2020)", ["incidentes", "hacking", "normativa"]),
@@ -346,6 +352,7 @@ CONCEPTOS = [
         ("curso-docker", "ud05-datos/ud05-teoria/#3-volúmenes", "UD05 · Volúmenes y montajes"),
         ("curso-kubernetes", "ud06-almacenamiento/ud06-teoria/#2-pv-pvc-y-storageclass", "UD06 · PV, PVC y StatefulSet")]),
     ("Criptografía y borrado seguro", "Cifrar para proteger y destruir la clave para borrar.", [
+        ("sostenibilidad", "ud05-actividad-sostenible/ud05-teoria/#51-borrar-de-verdad", "UD05 · Borrar los discos antes de retirarlos"),
         ("incidentes", "ud03-investigacion/ud03-teoria/#2-recoger-evidencias-orden-de-volatilidad", "UD03 · Hashes y cadena de custodia"),
         ("sad", "ud03/", "UD03 · Criptografía"),
         ("iaw", "ud01-servidores-web/ud01-teoria/#82-https", "UD01 · HTTPS con mkcert y Let's Encrypt"),
@@ -630,6 +637,13 @@ CONCEPTOS = [
         ("integracion", "ud04-artefactos/ud04-teoria/#5-ciclo-de-vida-de-la-infraestructura", "UD04 · Ciclo de vida de la infraestructura"),
         ("bbdd-nube", "guia/entorno/#3-infraestructura-como-código-con-opentofu", "Entorno · Infraestructura como código con OpenTofu"),
         ("redes-nube", "ud01-redes-virtuales/ud01-teoria/#6-la-red-como-código", "UD01 · La red como código con OpenTofu")]),
+    ("Informática sostenible", "Gastar menos energía y alargar la vida de los equipos: medir, optimizar y retirar bien.", [
+        ("sostenibilidad", "ud04-economia-circular/ud04-teoria/#4-el-ciclo-de-vida-de-un-producto", "UD04 · El ciclo de vida de un producto"),
+        ("sostenibilidad", "ud04-economia-circular/ud04-teoria/#6-ecodiseño-de-software", "UD04 · Ecodiseño de software"),
+        ("sostenibilidad", "ud05-actividad-sostenible/ud05-teoria/#2-medir-la-huella-de-carbono", "UD05 · Medir la huella de carbono"),
+        ("sostenibilidad", "ud05-actividad-sostenible/ud05-teoria/#3-reducir-en-la-sala-de-servidores", "UD05 · Reducir en la sala de servidores"),
+        ("mantenimiento", "ud05-terminacion/", "UD05 · Retirar un servicio"),
+    ]),
     ("Inteligencia artificial y aprendizaje automático", "De qué es la IA a entrenar, evaluar y poner en servicio modelos con datos reales.", [
         ("ia-aa", "ud04-ia-debil-y-fuerte/ud04-teoria/#4-el-aprendizaje-automático-dentro-de-la-ia", "UD04 · El aprendizaje automático dentro de la IA"),
         ("ia-aa", "ud05-tipos-de-aprendizaje/ud05-teoria/#3-aprendizaje-supervisado", "UD05 · Aprendizaje supervisado"),

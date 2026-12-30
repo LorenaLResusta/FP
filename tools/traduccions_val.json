@@ -396,5 +396,17 @@
  "Los ficheros con los que se entienden las aplicaciones: leerlos, escribirlos, validarlos y convertirlos.": "Els fitxers amb què s'entenen les aplicacions: llegir-los, escriure'ls, validar-los i convertir-los.",
  "UD01 · XML con DOM, SAX, StAX y JAXB": "UD01 · XML amb DOM, SAX, StAX i JAXB",
  "UD01 · JSON con Jackson": "UD01 · JSON amb Jackson",
- "UD05 · Bases de datos nativas XML y XQuery": "UD05 · Bases de dades natives XML i XQuery"
+ "UD05 · Bases de datos nativas XML y XQuery": "UD05 · Bases de dades natives XML i XQuery",
+ "Informática sostenible": "Informàtica sostenible",
+ "Gastar menos energía y alargar la vida de los equipos: medir, optimizar y retirar bien.": "Gastar menys energia i allargar la vida dels equips: mesurar, optimitzar i retirar bé.",
+ "UD04 · El ciclo de vida de un producto": "UD04 · El cicle de vida d'un producte",
+ "UD04 · Ecodiseño de software": "UD04 · Ecodisseny de programari",
+ "UD05 · Medir la huella de carbono": "UD05 · Mesurar la petjada de carboni",
+ "UD05 · Reducir en la sala de servidores": "UD05 · Reduir en la sala de servidors",
+ "UD05 · Retirar un servicio": "UD05 · Retirar un servici",
+ "UD05 · Borrar los discos antes de retirarlos": "UD05 · Esborrar els discos abans de retirar-los",
+ "Práctica 5.3 · Jubilar equipos sin dejar rastro": "Pràctica 5.3 · Jubilar equips sense deixar rastre",
+ "Práctica 4.3 · Adelgaza una web": "Pràctica 4.3 · Aprima una web",
+ "Práctica 5.1 · La huella de una empresa": "Pràctica 5.1 · La petjada d'una empresa",
+ "Práctica 5.2 · Código que gasta menos": "Pràctica 5.2 · Codi que gasta menys"
 }
