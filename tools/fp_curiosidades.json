@@ -3207,6 +3207,136 @@
    }
   ]
  },
+ "sri": {
+  "ud01-dhcp/ud01-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "Antes de DHCP hubo que esperar ocho años",
+    "texto": "BOOTP se publicó en 1985 para que un equipo sin disco pudiera averiguar su dirección al arrancar, pero alguien tenía que apuntarla antes a mano. DHCP llegó en 1993 con la idea que faltaba: prestar direcciones por un tiempo.",
+    "fuente": "RFC 951 · Bootstrap Protocol",
+    "url": "https://www.rfc-editor.org/rfc/rfc951"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Un DHCP que sacaba el tráfico de la VPN",
+    "texto": "En mayo de 2024 se publicó TunnelVision (CVE-2024-3661). Un servidor DHCP malicioso usa la opción 121, la de las rutas, para que el tráfico de la víctima salga fuera de su VPN sin que se corte la conexión.",
+    "fuente": "Zscaler · CVE-2024-3661",
+    "url": "https://www.zscaler.com/es/blogs/security-research/cve-2024-3661-k-tunnelvision-exposes-vpn-bypass-vulnerability"
+   }
+  ],
+  "ud02-dns/ud02-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "El primer .com no fue de ninguna tienda",
+    "texto": "El 15 de marzo de 1985 se registró symbolics.com, de una empresa de ordenadores de Massachusetts. Es el dominio .com más antiguo.",
+    "fuente": "NBC News · El primer .com",
+    "url": "https://www.nbcnews.com/news/amp/wbna35876688"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "El día que cayeron los nombres",
+    "texto": "El 21 de octubre de 2016, un ataque con miles de cámaras y routers infectados por Mirai saturó a Dyn, que daba DNS a Twitter, Netflix y otras muchas webs. Los servidores funcionaban, pero nadie encontraba su dirección.",
+    "fuente": "Wikipedia · DDoS attacks on Dyn",
+    "url": "https://en.wikipedia.org/wiki/DDoS_attacks_on_Dyn"
+   }
+  ],
+  "ud03-web/ud03-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "Existe un código para las teteras",
+    "texto": "El 1 de abril de 1998 se publicó en broma un protocolo para controlar cafeteras. Si se le pide café a una tetera, contesta 418: «soy una tetera». La broma sigue en la documentación de HTTP.",
+    "fuente": "MDN · 418 I'm a teapot",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/418"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "El certificado raíz que caducó en 2021",
+    "texto": "El 30 de septiembre de 2021 caducó la raíz en la que se apoyaba Let's Encrypt para los equipos antiguos. Los que no tenían su almacén de certificados al día empezaron a rechazar webs que estaban bien configuradas.",
+    "fuente": "Let's Encrypt · DST Root CA X3 expiration",
+    "url": "https://letsencrypt.org/docs/dst-root-ca-x3-expiration-september-2021/"
+   }
+  ],
+  "ud04-archivos/ud04-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "FTP es más antiguo que TCP/IP",
+    "texto": "La primera versión de FTP es de abril de 1971 y la escribió Abhay Bhushan para ARPANET, años antes de que existiera TCP/IP.",
+    "fuente": "RFC 114 · A File Transfer Protocol",
+    "url": "https://www.rfc-editor.org/rfc/rfc114"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "MOVEit: el programa seguro para enviar archivos",
+    "texto": "En 2023, el grupo Cl0p aprovechó una inyección SQL en MOVEit, un programa que las empresas usaban para enviar archivos confidenciales. Afectó a más de 2000 organizaciones. El cifrado no sirve de mucho si falla la aplicación que lo rodea.",
+    "fuente": "Wikipedia · 2023 MOVEit data breach",
+    "url": "https://en.wikipedia.org/wiki/2023_MOVEit_data_breach"
+   }
+  ],
+  "ud05-correo/ud05-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "La arroba la eligió Ray Tomlinson en 1971",
+    "texto": "Necesitaba separar el nombre de la persona del nombre del ordenador, y buscó en el teclado un signo que nadie usara en su nombre. Así envió el primer correo entre dos máquinas.",
+    "fuente": "Wikipedia · Ray Tomlinson",
+    "url": "https://en.wikipedia.org/wiki/Ray_Tomlinson"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Gmail cierra la puerta a quien no se identifica",
+    "texto": "Desde el 1 de febrero de 2024, Gmail exige SPF, DKIM y DMARC a quien envía más de 5000 mensajes al día a sus usuarios. Al resto le pide al menos SPF o DKIM.",
+    "fuente": "Google · Requisitos para remitentes",
+    "url": "https://support.google.com/mail/answer/81126?hl=es"
+   }
+  ],
+  "ud06-mensajeria/ud06-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "Septiembre de 1993 no ha terminado",
+    "texto": "Cada septiembre, los estudiantes nuevos llegaban a Usenet y tardaban unas semanas en aprender las costumbres. En 1993, AOL abrió la puerta a todos sus clientes y la llegada de gente nueva ya no paró. Se conoce como el septiembre eterno.",
+    "fuente": "Wikipedia · Eternal September",
+    "url": "https://en.wikipedia.org/wiki/Eternal_September"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Dos millones de conexiones en un servidor",
+    "texto": "En enero de 2012, WhatsApp contó que un solo servidor suyo mantenía más de dos millones de conexiones a la vez, con FreeBSD y Erlang.",
+    "fuente": "Blog de WhatsApp · 1 million is so 2011",
+    "url": "https://blog.whatsapp.com/1-million-is-so-2011"
+   }
+  ],
+  "ud07-audio/ud07-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "La palabra «podcasting» nació para rellenar una frase",
+    "texto": "En febrero de 2004, el periodista Ben Hammersley buscaba en The Guardian un nombre para la radio que se descarga y propuso varios. Uno de ellos era «podcasting».",
+    "fuente": "Podnews · History of the word podcast",
+    "url": "https://podnews.net/article/history-of-word-podcast"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Un certificado caducado deja en silencio a Spotify",
+    "texto": "El 30 de mayo de 2022 caducó un certificado de Megaphone, la plataforma de pódcast de Spotify. Sus programas estuvieron horas sin poder descargarse. Nadie había atacado nada: faltó renovarlo.",
+    "fuente": "NPR · A Spotify publisher was down",
+    "url": "https://www.npr.org/2022/05/31/1102320291/a-spotify-publisher-was-down-monday-night-the-culprit-a-lapsed-security-certific"
+   }
+  ],
+  "ud08-video/ud08-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "La primera cámara web vigilaba una cafetera",
+    "texto": "En 1991, en la Universidad de Cambridge, un grupo apuntó una cámara a la cafetera para no levantarse en vano. En 1993 pasó a la web y estuvo encendida hasta agosto de 2001.",
+    "fuente": "Wikipedia · Trojan Room coffee pot",
+    "url": "https://en.wikipedia.org/wiki/Trojan_Room_coffee_pot"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Cuando cualquiera podía entrar en la clase",
+    "texto": "En la primavera de 2020, con las clases en línea recién estrenadas, el FBI avisó de intrusos que entraban en videollamadas ajenas. Pedía no publicar los enlaces, poner contraseña y usar la sala de espera.",
+    "fuente": "FBI IC3 · Aviso del 1 de abril de 2020",
+    "url": "https://www.ic3.gov/media/2020/200401.aspx"
+   }
+  ]
+ },
  "modelos-ia": {
   "ud01-sistemas-inteligentes/ud01-teoria.md": [
    {

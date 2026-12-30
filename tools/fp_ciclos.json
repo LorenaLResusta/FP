@@ -333,7 +333,7 @@
             },
             {
               "nombre": "Servicios de red e Internet",
-              "a": "",
+              "a": "sri",
               "corto": "SRI",
               "requiere": [
                 "PAR",
