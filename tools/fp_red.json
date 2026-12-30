@@ -53,6 +53,20 @@
    ]
   },
   {
+   "id": "sostenibilidad",
+   "corto": "Sostenibilidad",
+   "nombre": "Sostenibilidad aplicada al sistema productivo",
+   "curso": "2.º DAM, DAW y ASIR",
+   "url": "https://lorenalresusta.github.io/Sostenibilidad/",
+   "nivel": 2,
+   "val": false,
+   "ciclos": [
+    "asir",
+    "dam",
+    "daw"
+   ]
+  },
+  {
    "id": "iaw",
    "corto": "IAW",
    "nombre": "Implantación de aplicaciones web",
@@ -435,6 +449,11 @@
      "propio": true
     },
     {
+     "a": "sostenibilidad",
+     "grupo": "2.º curso",
+     "propio": true
+    },
+    {
      "a": "curso-git",
      "grupo": "Después del ciclo · Especialización",
      "propio": false
@@ -583,6 +602,11 @@
      "propio": true
     },
     {
+     "a": "sostenibilidad",
+     "grupo": "2.º curso",
+     "propio": true
+    },
+    {
      "a": "curso-git",
      "grupo": "Después del ciclo · Especialización",
      "propio": false
@@ -722,6 +746,11 @@
     },
     {
      "a": "digitalizacion",
+     "grupo": "2.º curso",
+     "propio": true
+    },
+    {
+     "a": "sostenibilidad",
      "grupo": "2.º curso",
      "propio": true
     },
@@ -2691,14 +2720,21 @@
     "c-cortafuegos-y-segmentacion-de-red",
     "c-registros-logs-y-auditoria",
     "c-servidores-web-https-y-proxy-inverso",
-    "c-copias-de-seguridad-y-recuperacion",
-    "c-fortificacion-y-control-de-acceso"
+    "c-informatica-sostenible",
+    "c-copias-de-seguridad-y-recuperacion"
    ],
    "nombre": "Criptografía y borrado seguro",
    "desc": "Cifrar para proteger y destruir la clave para borrar.",
    "nombre_val": "Criptografia i esborrat segur",
    "desc_val": "Xifrar per a protegir i destruir la clau per a esborrar.",
    "enlaces": [
+    {
+     "a": "sostenibilidad",
+     "ruta": "ud05-actividad-sostenible/ud05-teoria/#51-borrar-de-verdad",
+     "texto": "UD05 · Borrar los discos antes de retirarlos",
+     "texto_val": "UD05 · Esborrar els discos abans de retirar-los",
+     "nivel": 2
+    },
     {
      "a": "incidentes",
      "ruta": "ud03-investigacion/ud03-teoria/#2-recoger-evidencias-orden-de-volatilidad",
@@ -2770,6 +2806,13 @@
      "texto": "Práctica 5.2 · Borrado seguro de copias y registros y desintegración de la monitorización",
      "texto_val": "Práctica 5.2 · Borrado seguro de copias y registros y desintegración de la monitorización",
      "nivel": 3
+    },
+    {
+     "a": "sostenibilidad",
+     "ruta": "ud05-actividad-sostenible/ud05-practicas/#práctica-53--jubilar-equipos-sin-dejar-rastro",
+     "texto": "Práctica 5.3 · Jubilar equipos sin dejar rastro",
+     "texto_val": "Pràctica 5.3 · Jubilar equips sense deixar rastre",
+     "nivel": 2
     }
    ]
   },
@@ -6398,6 +6441,79 @@
      "texto": "Práctica 1.3 · La misma VPC con OpenTofu",
      "texto_val": "Práctica 1.3 · La misma VPC con OpenTofu",
      "nivel": 3
+    }
+   ]
+  },
+  {
+   "id": "c-informatica-sostenible",
+   "rel": [
+    "c-criptografia-y-borrado-seguro",
+    "c-volumenes-bloques-y-ficheros",
+    "c-riesgos-marco-legal-y-proteccion-de-datos",
+    "c-imagenes-de-contenedor-y-kubernetes"
+   ],
+   "nombre": "Informática sostenible",
+   "desc": "Gastar menos energía y alargar la vida de los equipos: medir, optimizar y retirar bien.",
+   "nombre_val": "Informàtica sostenible",
+   "desc_val": "Gastar menys energia i allargar la vida dels equips: mesurar, optimitzar i retirar bé.",
+   "enlaces": [
+    {
+     "a": "sostenibilidad",
+     "ruta": "ud04-economia-circular/ud04-teoria/#4-el-ciclo-de-vida-de-un-producto",
+     "texto": "UD04 · El ciclo de vida de un producto",
+     "texto_val": "UD04 · El cicle de vida d'un producte",
+     "nivel": 2
+    },
+    {
+     "a": "sostenibilidad",
+     "ruta": "ud04-economia-circular/ud04-teoria/#6-ecodiseño-de-software",
+     "texto": "UD04 · Ecodiseño de software",
+     "texto_val": "UD04 · Ecodisseny de programari",
+     "nivel": 2
+    },
+    {
+     "a": "sostenibilidad",
+     "ruta": "ud05-actividad-sostenible/ud05-teoria/#2-medir-la-huella-de-carbono",
+     "texto": "UD05 · Medir la huella de carbono",
+     "texto_val": "UD05 · Mesurar la petjada de carboni",
+     "nivel": 2
+    },
+    {
+     "a": "sostenibilidad",
+     "ruta": "ud05-actividad-sostenible/ud05-teoria/#3-reducir-en-la-sala-de-servidores",
+     "texto": "UD05 · Reducir en la sala de servidores",
+     "texto_val": "UD05 · Reduir en la sala de servidors",
+     "nivel": 2
+    },
+    {
+     "a": "mantenimiento",
+     "ruta": "ud05-terminacion/",
+     "texto": "UD05 · Retirar un servicio",
+     "texto_val": "UD05 · Retirar un servici",
+     "nivel": 3
+    }
+   ],
+   "practicas": [
+    {
+     "a": "sostenibilidad",
+     "ruta": "ud04-economia-circular/ud04-practicas/#práctica-43--adelgaza-una-web",
+     "texto": "Práctica 4.3 · Adelgaza una web",
+     "texto_val": "Pràctica 4.3 · Aprima una web",
+     "nivel": 2
+    },
+    {
+     "a": "sostenibilidad",
+     "ruta": "ud05-actividad-sostenible/ud05-practicas/#práctica-51--la-huella-de-una-empresa",
+     "texto": "Práctica 5.1 · La huella de una empresa",
+     "texto_val": "Pràctica 5.1 · La petjada d'una empresa",
+     "nivel": 2
+    },
+    {
+     "a": "sostenibilidad",
+     "ruta": "ud05-actividad-sostenible/ud05-practicas/#práctica-52--código-que-gasta-menos",
+     "texto": "Práctica 5.2 · Código que gasta menos",
+     "texto_val": "Pràctica 5.2 · Codi que gasta menys",
+     "nivel": 2
     }
    ]
   },

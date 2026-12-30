@@ -384,3 +384,12 @@ for _c, _ps in {
     'Integración y entrega continuas (CI/CD)': [('curso-git', 'ud06-equipo/ud06-practicas/#reto-66--main-protegida', 'Reto 6.6 · main protegida con un ruleset')],
 }.items():
     PRACTICAS.setdefault(_c, []).extend(_ps)
+
+# Sostenibilidad aplicada al sistema productivo
+for _c, _ps in {
+    'Criptografía y borrado seguro': [('sostenibilidad', 'ud05-actividad-sostenible/ud05-practicas/#práctica-53--jubilar-equipos-sin-dejar-rastro', 'Práctica 5.3 · Jubilar equipos sin dejar rastro')],
+    'Informática sostenible': [('sostenibilidad', 'ud04-economia-circular/ud04-practicas/#práctica-43--adelgaza-una-web', 'Práctica 4.3 · Adelgaza una web'),
+                               ('sostenibilidad', 'ud05-actividad-sostenible/ud05-practicas/#práctica-51--la-huella-de-una-empresa', 'Práctica 5.1 · La huella de una empresa'),
+                               ('sostenibilidad', 'ud05-actividad-sostenible/ud05-practicas/#práctica-52--código-que-gasta-menos', 'Práctica 5.2 · Código que gasta menos')],
+}.items():
+    PRACTICAS.setdefault(_c, []).extend(_ps)
